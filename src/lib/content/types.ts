@@ -151,10 +151,21 @@ export type SiteShell = {
 
 export type ImageRef = { src: string; alt: string };
 
+export type CtaLink = { label: string; href: string };
+
+export type HeroChapter = {
+  title: string;
+  text: string;
+  primary?: CtaLink;
+  secondary?: CtaLink;
+  /** Muestra la próxima hora libre en este capítulo. */
+  showNextSlot?: boolean;
+};
+
 export type HomeContent = {
   hero: {
-    title: string;
-    subtitle: string;
+    /** Capítulos que cambian mientras el video avanza con el scroll. */
+    chapters: HeroChapter[];
     skipLabel: string;
     /** Servicio con el que se calcula la "próxima hora libre". */
     nextSlotService: string;

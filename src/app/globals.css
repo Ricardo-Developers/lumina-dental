@@ -188,6 +188,7 @@
   --font-sans: var(--font-text);
   --font-heading: var(--font-display);
   --font-display: var(--font-display);
+  --font-serif: var(--font-newsreader), Georgia, serif;
 
   --text-small: var(--step-small);
   --text-body: var(--step-body);
@@ -346,6 +347,23 @@ html[data-motion="on"] [data-reveal="image"] video {
 html[data-motion="on"] [data-reveal="image"]:not([data-revealed]) img,
 html[data-motion="on"] [data-reveal="image"]:not([data-revealed]) video {
   transform: scale(1.06);
+}
+
+/* Capítulos de la portada: uno visible a la vez; cambian con el avance del video */
+.hero-chapter {
+  transition:
+    opacity 500ms var(--ease-out),
+    transform 500ms var(--ease-out),
+    visibility 0s linear 0s;
+}
+.hero-chapter:not([data-active]) {
+  opacity: 0;
+  transform: translateY(18px);
+  visibility: hidden;
+  transition:
+    opacity 300ms var(--ease-out),
+    transform 300ms var(--ease-out),
+    visibility 0s linear 300ms;
 }
 
 /* Titular de la portada: sube al cargar (CSS puro, no depende de JavaScript) */

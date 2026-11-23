@@ -6,8 +6,25 @@ import type { HomeContent } from "@/lib/content/types";
 
 export const seedHome: HomeContent = {
   hero: {
-    title: "Odontología precisa, trato humano.",
-    subtitle: "Diagnóstico digital y especialistas que te explican todo antes de empezar. En Miraflores y San Isidro.",
+    chapters: [
+      {
+        title: "Odontología precisa, trato humano.",
+        text: "Clínica dental en Miraflores y San Isidro, con un equipo que te explica cada paso antes de empezar.",
+        primary: { label: "Agenda tu evaluación", href: "/reservar?servicio=evaluacion" },
+        secondary: { label: "Ver servicios", href: "/servicios" },
+      },
+      {
+        title: "Luz natural y tecnología al día.",
+        text: "Consultorios pensados para que estés tranquilo desde que te sientas.",
+      },
+      {
+        title: "Tu próxima cita, en dos minutos.",
+        text: "Elige servicio, dentista y hora. Queda confirmada al instante.",
+        primary: { label: "Reservar mi cita", href: "/reservar" },
+        secondary: { label: "Ver servicios", href: "/servicios" },
+        showNextSlot: true,
+      },
+    ],
     skipLabel: "Saltar la intro",
     nextSlotService: "evaluacion",
     imageAlt: "Consultorio de Lumina Dental: sillón dental junto a una ventana grande con luz de día",

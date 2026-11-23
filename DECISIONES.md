@@ -50,3 +50,6 @@ Una línea por decisión: qué se decidió y por qué.
 - 2026-11-23 · Animaciones de Inicio adelantadas a pedido del cliente: entradas con CSS (transiciones) activadas por un controlador ligero, sin instalar librerías de animación.
 - 2026-11-23 · El controlador de entradas espera a que la página cargue y el navegador quede libre: modificar el HTML antes de la hidratación de React causaba errores.
 - 2026-11-23 · Entradas basadas en scroll (no solo IntersectionObserver): al saltar con Fin o enlaces internos, los elementos ya pasados se revelan; ninguno queda invisible.
+- 2026-11-23 · Portada vuelve a pantalla completa con tres capítulos de texto sincronizados con el video (pedido del cliente con imágenes de referencia). El botón verde del primer capítulo ("Agenda tu evaluación") es distinto al del último ("Reservar mi cita").
+- 2026-11-23 · Titulares de la portada en Newsreader (serifa editorial, Google Fonts autoalojada). Temporalmente conviven tres familias (Newsreader, Clash Grotesk, Satoshi): pendiente decidir con el cliente si la serifa pasa a todos los titulares.
+- 2026-11-23 · Capítulos inactivos con `inert` y `aria-hidden`: no se enfocan con teclado ni los leen lectores de pantalla.

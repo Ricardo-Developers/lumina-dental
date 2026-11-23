@@ -7,6 +7,8 @@ type FrameSet = { count: number; width: number; height: number; path: string };
 type Props = {
   desktop: FrameSet;
   mobile: FrameSet;
+  /** Cantidad de capítulos de texto que se alternan con el avance del video. */
+  chapters?: number;
   /** Altura total de la portada mientras el video avanza (en alturas de pantalla). */
   lengthDesktop?: number;
   lengthMobile?: number;
@@ -39,7 +41,7 @@ function loadOrder(count: number): number[] {
  * scroll normal. Este componente solo actúa si hay JavaScript, el usuario no
  * pidió movimiento reducido ni ahorro de datos, y los fotogramas cargan bien.
  */
-export function HeroSequence({ desktop, mobile, lengthDesktop = 2.6, lengthMobile = 2.2 }: Props) {
+export function HeroSequence({ desktop, mobile, chapters = 1, lengthDesktop = 2.6, lengthMobile = 2.2 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -57,6 +59,22 @@ export function HeroSequence({ desktop, mobile, lengthDesktop = 2.6, lengthMobil
     let frames: (HTMLImageElement | null)[] = new Array(set.count).fill(null);
     let generation = 0;
     let current = -1;
+    let activeChapter = 0;
+    const chapterEls = [...section.querySelectorAll<HTMLElement>("[data-chapter]")];
+
+    // Capítulo visible según el avance: cada uno ocupa un tramo igual del recorrido
+    function setChapter(progress: number) {
+      if (chapters < 2 || chapterEls.length < 2) return;
+      const next = Math.min(chapters - 1, Math.floor(progress * chapters * 0.9999));
+      if (next === activeChapter) return;
+      activeChapter = next;
+      chapterEls.forEach((el, i) => {
+        const on = i === next;
+        el.toggleAttribute("data-active", on);
+        el.toggleAttribute("inert", !on);
+        el.setAttribute("aria-hidden", String(!on));
+      });
+    }
     let raf = 0;
     let failures = 0;
     let disposed = false;
@@ -90,6 +108,7 @@ export function HeroSequence({ desktop, mobile, lengthDesktop = 2.6, lengthMobil
       const rect = section!.getBoundingClientRect();
       const total = section!.offsetHeight - window.innerHeight;
       const progress = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
+      setChapter(progress);
       const target = Math.round(progress * (set.count - 1));
       const index = nearestLoaded(target);
       if (index < 0 || index === current) return;
@@ -181,8 +200,14 @@ export function HeroSequence({ desktop, mobile, lengthDesktop = 2.6, lengthMobil
       portraitMq.removeEventListener("change", onOrientation);
       section.style.height = "";
       delete section.dataset.enhanced;
+      // Al desmontar, volver al primer capítulo (estado sin JavaScript)
+      chapterEls.forEach((el, i) => {
+        el.toggleAttribute("data-active", i === 0);
+        el.toggleAttribute("inert", i !== 0);
+        el.setAttribute("aria-hidden", String(i !== 0));
+      });
     };
-  }, [desktop, mobile, lengthDesktop, lengthMobile]);
+  }, [desktop, mobile, chapters, lengthDesktop, lengthMobile]);
 
   return (
     <canvas

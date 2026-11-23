@@ -99,7 +99,7 @@ Titulares de dos líneas como máximo en cualquier ancho. Alineación a la izqui
 El cliente vio la página en una pantalla de ~2000 px y la percibió desordenada: secciones sin título y composiciones asimétricas que en pantallas anchas dejaban huecos. Se corrigió así:
 - **Ancho máximo** `.page-container` de 90 rem: todo el contenido (salvo fotos a sangre) queda centrado.
 - **Toda sección tiene título visible.**
-- **Portada luminosa:** video nítido sin velos arriba; abajo una franja sólida esmalte con el titular grande (hasta 120 px) y la acción. La franja da el contraste.
+- **Portada (versión final del cliente):** video a pantalla completa controlado por scroll (3 pantallas) con tres capítulos de texto que cambian con el avance: "Odontología precisa, trato humano." (botón "Agenda tu evaluación") → "Luz natural y tecnología al día." → "Tu próxima cita, en dos minutos." (próxima hora libre + "Reservar mi cita"). Titular en serifa Newsreader; velo claro solo del lado del texto. Capítulos editables en `pages.inicio.hero.chapters`.
 - Intro: título + párrafo en dos columnas y una foto panorámica debajo.
 - Servicios: título a todo lo ancho; columna izquierda fija (texto, enlace, foto) mientras se recorre la lista con precio "desde" y duración.
 - Tecnología: primer plano con ficha verde. Equipo: clip en bucle + campo verde con especialistas + datos.

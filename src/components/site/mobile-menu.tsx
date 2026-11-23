@@ -34,11 +34,11 @@ export function MobileMenu({ siteName, tagline, nav, categories, services, phone
         </Button>
       </SheetTrigger>
       <SheetContent side="right" closeLabel={labels.closeMenu} className="w-full max-w-md overflow-y-auto px-6 pt-5 pb-10 sm:max-w-md">
-        <SheetTitle className="font-display text-2xl font-normal tracking-[-0.02em]">{siteName}</SheetTitle>
+        <SheetTitle className="font-display text-2xl font-normal tracking-[-0.01em]">{siteName}</SheetTitle>
         <SheetDescription className="text-small text-ink-soft">{tagline}</SheetDescription>
 
         <nav aria-label={labels.primaryNavLabel} className="mt-6">
-          <ul className="space-y-1 font-display text-sub leading-tight tracking-[-0.02em]">
+          <ul className="space-y-1 font-display text-sub leading-tight tracking-[-0.01em]">
             {nav.map((item) => (
               <li key={item.href}>
                 <NavLink href={item.href} onNavigate={close}>

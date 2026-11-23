@@ -68,7 +68,7 @@ Reglas: el dorado nunca es texto sobre fondo claro. Las superficies se separan p
 
 | Rol | Familia | Peso | Notas |
 |---|---|---|---|
-| Display (titulares, nombre) | **Clash Grotesk** | 400 / 500 | tracking −0.03em, interlineado 0.95–1.05 |
+| Display (titulares, nombre) | **Newsreader** (serifa) | 400 | tracking −0.015em, interlineado 1.05 |
 | Texto, interfaz, panel | **Satoshi** | 400 / 500 / 700 | interlineado 1.5, cifras tabulares en precios y horas |
 
 Ambas de Fontshare (ITF Free Font License, uso comercial gratuito), alojadas en el proyecto con `next/font/local` (`src/fonts/`).
@@ -90,7 +90,8 @@ Titulares de dos líneas como máximo en cualquier ancho. Alineación a la izqui
 - **Fotos:** esquinas rectas. **Paneles y tarjetas de visita:** 6 px. **Botones:** píldora (totalmente redondeados), 48 px de alto (52–56 px en móvil para la acción principal).
 - Iconos: `lucide-react`, solo junto a texto y nunca dentro de cuadritos.
 
-## 5b. Estructura global (fase 1)
+## 5b. Estructura global
+- **Barra (versión del cliente):** símbolo del logo (sol naciendo sobre una sonrisa, `LogoMark`) + nombre en serifa a la izquierda; enlaces centrados a 16 px en tinta suave (Servicios con desplegable, Equipo, Sedes, Precios, Nosotros, Blog); teléfono con icono (desde 1280 px) y "Reservar cita" en píldora con flecha en círculo.
 - **Cabecera:** aviso superior en campo verde (editable, se puede apagar) · barra fija en `--paper` con nombre, navegación y "Reservar cita". Servicios abre un panel a todo el ancho en `--paper-2`, una columna por categoría.
 - **Teléfono:** menú lateral (Radix Dialog: foco atrapado, Escape, bloqueo de scroll) + barra inferior fija con Llamar, WhatsApp y Reservar (56 px de alto, área segura del iPhone).
 - **Pie:** "el reverso de la tarjeta": panel claro con festón superior sobre el campo verde, sedes con "Abierto ahora" en vivo, servicios, legales y el nombre corto a todo lo ancho (tamaño calculado por número de letras).

@@ -30,8 +30,7 @@ export const satoshi = localFont({
 });
 
 /**
- * Serifa editorial para los titulares de la portada (Google Fonts, licencia
- * SIL OFL). next/font la descarga al compilar y la sirve desde el propio sitio.
+ * Serifa editorial de todos los titulares (Google Fonts, licencia SIL OFL). next/font la descarga al compilar y la sirve desde el propio sitio.
  */
 export const newsreader = Newsreader({
   subsets: ["latin"],
@@ -52,7 +51,7 @@ export const FONT_OPTIONS = {
 export type FontKey = keyof typeof FONT_OPTIONS;
 
 export const DEFAULT_FONTS: { display: FontKey; text: FontKey } = {
-  display: "clash-grotesk",
+  display: "newsreader",
   text: "satoshi",
 };
 

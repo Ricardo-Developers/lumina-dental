@@ -54,3 +54,5 @@ Una línea por decisión: qué se decidió y por qué.
 - 2026-11-23 · Titulares de la portada en Newsreader (serifa editorial, Google Fonts autoalojada). Temporalmente conviven tres familias (Newsreader, Clash Grotesk, Satoshi): pendiente decidir con el cliente si la serifa pasa a todos los titulares.
 - 2026-11-23 · Capítulos inactivos con `inert` y `aria-hidden`: no se enfocan con teclado ni los leen lectores de pantalla.
 - 2026-11-23 · El contenido de las páginas se completa con la semilla cuando falta una clave (`withDefaults`): una compilación usó una copia en caché anterior a los capítulos de la portada y falló.
+- 2026-11-23 · Newsreader pasa a ser la fuente de todos los titulares (pedido del cliente); Clash Grotesk deja de cargarse. Dos familias: Newsreader (títulos) y Satoshi (texto). Espaciado de letras −0,015 em y altura de línea 1,05 para la serifa; el nombre del pie se recalculó a 0,55 em por letra.
+- 2026-11-23 · Barra de navegación según referencia del cliente: símbolo de logo en SVG con los tokens de marca (reemplazable desde el panel), enlaces centrados, teléfono visible desde 1280 px y botón con flecha en círculo. Se agregó "Blog" a la navegación.

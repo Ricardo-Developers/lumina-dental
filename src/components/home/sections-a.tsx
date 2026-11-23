@@ -14,7 +14,7 @@ export function IntroSection({ content }: { content: HomeContent["intro"] }) {
     <section aria-labelledby="inicio-intro" className="page-gutter py-(--section)">
       <div className="page-container">
         <div className="grid gap-6 md:grid-cols-12 md:gap-8">
-          <h2 id="inicio-intro" data-reveal className="text-head leading-[0.98] md:col-span-5">
+          <h2 id="inicio-intro" data-reveal className="text-head leading-[1.05] md:col-span-5">
             {content.heading}
           </h2>
           <p data-reveal className="text-lead leading-[1.3] tracking-[-0.01em] md:col-span-7">{content.text}</p>
@@ -54,7 +54,7 @@ export function ServicesSection({
   return (
     <section aria-labelledby="inicio-servicios" className="page-gutter pb-(--section)">
       <div className="page-container">
-        <h2 id="inicio-servicios" data-reveal className="max-w-[22ch] text-head leading-[0.98]">
+        <h2 id="inicio-servicios" data-reveal className="max-w-[22ch] text-head leading-[1.05]">
           {content.heading}
         </h2>
       </div>
@@ -130,7 +130,7 @@ export function TechnologySection({ content, serviceSlug }: { content: HomeConte
           data-reveal
           className="col-span-4 flex flex-col gap-4 rounded-t-md bg-brand p-6 text-brand-ink md:col-span-2 md:col-start-2 md:min-h-[52svh] md:rounded-md md:p-7 lg:col-span-1 lg:min-w-[19rem]"
         >
-          <h2 id="inicio-tecnologia" className="text-sub leading-none tracking-[-0.03em]">
+          <h2 id="inicio-tecnologia" className="text-sub leading-[1.05] tracking-[-0.01em]">
             {content.heading}
           </h2>
           <div className="flex gap-4 md:flex-col">

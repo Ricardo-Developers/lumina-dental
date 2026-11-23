@@ -37,11 +37,11 @@ function Chapter({
       data-active={active ? "" : undefined}
       inert={!active}
       aria-hidden={!active}
-      className="hero-chapter flex max-w-[40rem] flex-col items-start [grid-area:1/1]"
+      className="hero-chapter flex max-w-[58rem] flex-col items-start [grid-area:1/1]"
     >
       <Title
         id={index === 0 ? "portada-titulo" : undefined}
-        className={`${rise(80).className}font-serif text-[clamp(2.125rem,8.8vw,3.5rem)] leading-[1.02] text-balance font-normal tracking-[-0.02em] text-ink md:text-[clamp(3.5rem,6.6vw,6.75rem)]`}
+        className={`${rise(80).className}font-display text-[clamp(2.125rem,8.8vw,3.5rem)] leading-[1.02] text-balance font-normal tracking-[-0.02em] text-ink md:text-[clamp(3.25rem,5.4vw,6rem)]`}
         style={rise(80).style}
       >
         {chapter.title}

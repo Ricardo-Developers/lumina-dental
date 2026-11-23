@@ -47,7 +47,7 @@ export function SiteFooter({ shell, year }: { shell: SiteShell; year: number }) 
         <div className="footer-card mx-auto max-w-[88rem] bg-paper text-ink">
           <div className="grid gap-12 px-6 pt-14 pb-10 sm:px-10 lg:grid-cols-12 lg:gap-8 lg:px-14 lg:pt-20 lg:pb-14">
             <div className="lg:col-span-5">
-              <p className="font-display text-head leading-none tracking-[-0.03em]">{footer.signoff}</p>
+              <p className="font-display text-head leading-[1.05] tracking-[-0.03em]">{footer.signoff}</p>
               <p className="mt-5 max-w-[42ch]">{footer.message}</p>
               <ul className="mt-8 space-y-1 text-body">
                 <li>
@@ -77,7 +77,7 @@ export function SiteFooter({ shell, year }: { shell: SiteShell; year: number }) 
             <div className="grid gap-10 sm:grid-cols-2 lg:col-span-7">
               {locations.map((loc) => (
                 <section key={loc.slug} aria-labelledby={`sede-${loc.slug}`}>
-                  <h2 id={`sede-${loc.slug}`} className="font-display text-sub tracking-[-0.02em]">
+                  <h2 id={`sede-${loc.slug}`} className="font-display text-sub tracking-[-0.01em]">
                     <Link href={`/sedes/${loc.slug}`} className="underline-offset-4 hover:underline">
                       {loc.name}
                     </Link>
@@ -174,11 +174,11 @@ export function SiteFooter({ shell, year }: { shell: SiteShell; year: number }) 
 
       {/* El nombre vuelve a todo lo ancho, como cierre */}
       <div className="page-gutter overflow-hidden pb-[calc(var(--mobile-bar)+env(safe-area-inset-bottom)+1.5rem)] md:pb-8">
-        {/* Tamaño según la cantidad de letras: cualquier nombre llena el ancho (≈0.48 em por letra en Clash Grotesk) */}
+        {/* Tamaño según la cantidad de letras: cualquier nombre llena el ancho (≈0.55 em por letra en Newsreader) */}
         <p
           aria-hidden
           style={{ "--chars": Math.max(settings.shortName.length, 4) } as React.CSSProperties}
-          className="-ml-[0.04em] font-display text-[calc((100vw-2*var(--gutter))/(var(--chars)*0.48))] leading-[0.78] tracking-[-0.055em] whitespace-nowrap"
+          className="-ml-[0.04em] font-display text-[calc((100vw-2*var(--gutter))/(var(--chars)*0.55))] leading-[0.78] tracking-[-0.03em] whitespace-nowrap"
         >
           {settings.shortName}
         </p>

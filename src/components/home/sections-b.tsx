@@ -14,7 +14,7 @@ export function TeamSection({ content, dentists }: { content: HomeContent["team"
   return (
     <section aria-labelledby="inicio-equipo" className="page-gutter py-(--section)">
       <div className="page-container">
-      <h2 id="inicio-equipo" data-reveal className="text-head leading-none">
+      <h2 id="inicio-equipo" data-reveal className="text-head leading-[1.05]">
         {content.heading}
       </h2>
       <p data-reveal className="mt-6 max-w-[48ch] text-lead leading-snug">{content.lead}</p>
@@ -42,7 +42,7 @@ export function TeamSection({ content, dentists }: { content: HomeContent["team"
               {dentists.map((d) => (
                 <li key={d.slug}>
                   <Link href={`/equipo/${d.slug}`} className="group block min-h-11">
-                    <span className="block font-display text-sub leading-tight tracking-[-0.02em] group-hover:underline group-hover:underline-offset-4">
+                    <span className="block font-display text-sub leading-tight tracking-[-0.01em] group-hover:underline group-hover:underline-offset-4">
                       {d.title} {d.name}
                     </span>
                     <span className="block text-small text-brand-muted">{d.specialty}</span>
@@ -77,7 +77,7 @@ export function HowItWorksSection({ content }: { content: HomeContent["howItWork
   return (
     <section aria-labelledby="inicio-como" className="page-gutter py-(--section)">
       <div className="page-container">
-        <h2 id="inicio-como" data-reveal className="max-w-[16ch] text-head leading-none">
+        <h2 id="inicio-como" data-reveal className="max-w-[16ch] text-head leading-[1.05]">
           {content.heading}
         </h2>
         <ol className="mt-12 grid gap-10 md:mt-16 md:grid-cols-3 md:gap-6 lg:gap-8">
@@ -87,7 +87,7 @@ export function HowItWorksSection({ content }: { content: HomeContent["howItWork
                 <MediaImage image={step.image} ratio="4/5" sizes="(min-width: 768px) 33vw, 100vw" />
               </div>
               <p className="mt-5 max-w-[34ch]">
-                <strong className="block text-sub font-display font-normal leading-tight tracking-[-0.02em]">{step.runIn}</strong>
+                <strong className="block text-sub font-display font-normal leading-tight tracking-[-0.01em]">{step.runIn}</strong>
                 <span className="mt-2 block">{step.text}</span>
               </p>
             </li>
@@ -109,7 +109,7 @@ export function TestimonialSection({ content, testimonials }: { content: HomeCon
   return (
     <section aria-labelledby="inicio-testimonios" className="page-gutter bg-paper-2 py-(--section)">
       <div className="page-container">
-        <h2 id="inicio-testimonios" data-reveal className="max-w-[18ch] text-head leading-none">
+        <h2 id="inicio-testimonios" data-reveal className="max-w-[18ch] text-head leading-[1.05]">
           {content.heading}
         </h2>
         <div className="mt-12 grid gap-12 md:mt-16 md:grid-cols-12 md:gap-8">

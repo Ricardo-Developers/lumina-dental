@@ -25,7 +25,7 @@ export function ServicesMenu({ label, allLabel, allHref, categories, services }:
 
   return (
     <Nav.Item>
-      <Nav.Trigger className="group inline-flex min-h-11 items-center gap-1 underline-offset-[6px] decoration-2 hover:underline data-[state=open]:underline">
+      <Nav.Trigger className="group inline-flex min-h-11 items-center gap-1 underline-offset-[6px] decoration-2 transition-colors duration-(--dur-tap) hover:text-ink hover:underline data-[state=open]:text-ink data-[state=open]:underline">
         {label}
         <ChevronDown
           aria-hidden

@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { NavigationMenu as Nav } from "radix-ui";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { SiteShell } from "@/lib/content/types";
+import { telHref } from "@/lib/content/format";
 import { HeaderShell } from "./header-shell";
+import { LogoMark } from "./logo-mark";
 import { MobileMenu } from "./mobile-menu";
 import { NavLink } from "./nav-link";
 import { ServicesMenu } from "./services-menu";
@@ -49,15 +51,15 @@ export function SiteHeader({ shell }: { shell: SiteShell }) {
       <AnnouncementBar shell={shell} />
       <HeaderShell>
         <Nav.Root aria-label={labels.primaryNavLabel} className="relative">
-          <div className="page-gutter flex h-(--header-h) items-center gap-8">
-            <Link
-              href="/"
-              className="mr-auto font-display text-[1.5rem] leading-none tracking-[-0.02em]"
-            >
-              {settings.name}
+          <div className="page-gutter flex h-(--header-h) items-center gap-6 xl:gap-8">
+            <Link href="/" className="mr-auto flex shrink-0 items-center gap-3 lg:mr-0">
+              <LogoMark className="size-9 lg:size-10" />
+              <span className="font-display text-[1.5rem] leading-none tracking-[-0.01em] lg:text-[1.625rem]">{settings.name}</span>
             </Link>
 
-            <Nav.List className="hidden items-center gap-7 lg:flex">
+            {/* Enlaces centrados en el espacio libre entre el logo y las acciones */}
+            <div className="hidden flex-1 justify-center lg:flex">
+            <Nav.List className="flex items-center gap-6 text-[1rem] text-ink-soft xl:gap-8">
               {settings.nav.map((item) =>
                 item.menu === "services" ? (
                   <ServicesMenu
@@ -75,9 +77,23 @@ export function SiteHeader({ shell }: { shell: SiteShell }) {
                 ),
               )}
             </Nav.List>
+            </div>
 
-            <Button asChild size="sm" className="hidden sm:inline-flex">
-              <Link href="/reservar">{labels.book}</Link>
+            <a
+              href={telHref(settings.contact.phone)}
+              className="hidden min-h-11 shrink-0 items-center gap-2 whitespace-nowrap underline-offset-4 hover:underline xl:inline-flex"
+            >
+              <Phone aria-hidden className="size-4" />
+              <span className="tabular">{settings.contact.phoneDisplay}</span>
+            </a>
+
+            <Button asChild size="sm" className="hidden shrink-0 gap-2.5 pr-1.5 pl-5 sm:inline-flex">
+              <Link href="/reservar">
+                {labels.book}
+                <span aria-hidden className="grid size-8 place-items-center rounded-full bg-white/15">
+                  <ArrowUpRight className="size-4" />
+                </span>
+              </Link>
             </Button>
 
             <div className="lg:hidden">

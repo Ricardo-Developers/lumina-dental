@@ -35,6 +35,7 @@ export const seedSettings: SiteSettings = {
     { label: "Sedes", href: "/sedes" },
     { label: "Precios", href: "/precios" },
     { label: "Nosotros", href: "/nosotros" },
+    { label: "Blog", href: "/blog" },
   ],
   social: [
     { network: "instagram", label: "Instagram", url: "https://instagram.com/" },

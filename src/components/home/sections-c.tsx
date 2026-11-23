@@ -32,7 +32,7 @@ export function PricingSection({
     <section aria-labelledby="inicio-precios" className="page-gutter py-(--section)">
       <div className="grid grid-cols-12 gap-x-4 gap-y-10">
         <div className="col-span-12 md:col-span-3">
-          <h2 id="inicio-precios" className="text-head leading-none">
+          <h2 id="inicio-precios" className="text-head leading-[1.05]">
             {content.heading}
           </h2>
           <p className="mt-4 max-w-[34ch] text-ink-soft">{content.note}</p>
@@ -109,7 +109,7 @@ export function LocationsSection({
   return (
     <section aria-labelledby="inicio-sedes" className="relative">
       <div className="page-gutter pt-(--section) pb-10 md:pb-14">
-        <h2 id="inicio-sedes" data-reveal className="page-container text-head leading-none">
+        <h2 id="inicio-sedes" data-reveal className="page-container text-head leading-[1.05]">
           {content.title}
         </h2>
       </div>
@@ -182,7 +182,7 @@ export function FaqSection({ content, faqs, settings }: { content: HomeContent["
           </div>
         </div>
         <div data-reveal className="col-span-12 md:col-span-5 md:row-start-1 md:pt-(--section)">
-          <h2 id="inicio-faq" className="text-head leading-none">
+          <h2 id="inicio-faq" className="text-head leading-[1.05]">
             {content.heading}
           </h2>
           <ul className="mt-6 space-y-2 text-body">
@@ -232,7 +232,7 @@ export function CtaSection({ content, settings }: { content: HomeContent["cta"];
         data-reveal
         className="page-gutter bg-brand py-12 text-brand-ink md:absolute md:inset-y-0 md:right-0 md:flex md:w-[62%] md:flex-col lg:w-1/2 md:justify-end md:bg-transparent md:pb-[12svh] md:text-ink"
       >
-        <h2 id="inicio-cierre" className="max-w-[18ch] text-head leading-none">
+        <h2 id="inicio-cierre" className="max-w-[18ch] text-head leading-[1.05]">
           {content.heading}
         </h2>
         <p className="mt-5 max-w-[40ch]">{content.text}</p>

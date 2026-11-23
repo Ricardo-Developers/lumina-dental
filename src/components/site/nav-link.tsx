@@ -25,7 +25,7 @@ export function NavLink({
       aria-current={active ? "page" : undefined}
       onClick={onNavigate}
       className={cn(
-        "relative inline-flex min-h-11 items-center underline-offset-[6px] decoration-2 transition-colors duration-(--dur-tap) hover:underline aria-[current=page]:underline",
+        "relative inline-flex min-h-11 items-center underline-offset-[6px] decoration-2 transition-colors duration-(--dur-tap) hover:text-ink hover:underline aria-[current=page]:text-ink aria-[current=page]:underline",
         className,
       )}
     >

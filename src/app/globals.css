@@ -30,8 +30,38 @@
 
   /* Velo para texto sobre fotos */
   --scrim: rgb(8 18 13 / 0.5);
+  --chart-1: #133621;
+  --chart-2: #4f8a63;
+  --chart-3: #e9c85a;
+  --chart-4: #8a9a8f;
+  --chart-5: #a3271b;
+}
 
-  /* Roles que usa shadcn/ui */
+/* Modo oscuro del panel administrativo */
+.dark {
+  --brand: #8fc2a0;
+  --brand-ink: #0d1712;
+  --paper: #0d1712;
+  --paper-2: #16241c;
+  --paper-3: #1e2f25;
+  --ink: #e8ece4;
+  --ink-soft: #a2b0a6;
+  --line: #4c5d53;
+  --danger: #f0857a;
+  --chart-1: #8fc2a0;
+  --chart-2: #4f8a63;
+  --chart-4: #6b7c71;
+  --chart-5: #f0857a;
+  color-scheme: dark;
+}
+
+/*
+ * Roles que usa shadcn/ui. Se declaran en :root y otra vez en .dark para que
+ * se recalculen con los valores oscuros (una variable que apunta a otra se
+ * resuelve donde se declara, no donde se usa).
+ */
+:root,
+.dark {
   --background: var(--paper);
   --foreground: var(--ink);
   --card: var(--paper-2);
@@ -50,11 +80,6 @@
   --border: var(--paper-3);
   --input: var(--line);
   --ring: var(--brand);
-  --chart-1: #133621;
-  --chart-2: #4f8a63;
-  --chart-3: #e9c85a;
-  --chart-4: #8a9a8f;
-  --chart-5: #a3271b;
   --sidebar: var(--paper-2);
   --sidebar-foreground: var(--ink);
   --sidebar-primary: var(--brand);
@@ -63,7 +88,9 @@
   --sidebar-accent-foreground: var(--ink);
   --sidebar-border: var(--paper-3);
   --sidebar-ring: var(--brand);
+}
 
+:root {
   /* Forma */
   --radius: 0.375rem;        /* 6 px: paneles y campos */
 
@@ -88,23 +115,6 @@
 
   /* Barra inferior móvil (se reserva espacio para que no tape el contenido) */
   --mobile-bar: 4.5rem;
-}
-
-/* Modo oscuro del panel administrativo */
-.dark {
-  --brand: #8fc2a0;
-  --brand-ink: #0d1712;
-  --paper: #0d1712;
-  --paper-2: #16241c;
-  --paper-3: #1e2f25;
-  --ink: #e8ece4;
-  --ink-soft: #a2b0a6;
-  --line: #4c5d53;
-  --danger: #f0857a;
-  --chart-1: #8fc2a0;
-  --chart-2: #4f8a63;
-  --chart-4: #6b7c71;
-  --chart-5: #f0857a;
 }
 
 @theme inline {
@@ -183,6 +193,18 @@
     @apply font-sans;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
+    /* Que la cabecera fija y la barra móvil nunca tapen lo enfocado (WCAG 2.4.11) */
+    scroll-padding-top: 5.5rem;
+    scroll-padding-bottom: calc(var(--mobile-bar) + env(safe-area-inset-bottom) + 1rem);
+    /* Superficies del navegador con la paleta propia */
+    accent-color: var(--brand);
+    caret-color: var(--brand);
+    scrollbar-color: var(--line) var(--paper);
+  }
+  @media (min-width: 48rem) {
+    html {
+      scroll-padding-bottom: 1rem;
+    }
   }
   body {
     @apply bg-background text-foreground antialiased;
@@ -222,6 +244,28 @@
   canvas {
     display: block;
     max-width: 100%;
+  }
+}
+
+@layer components {
+  /* Borde superior festoneado de la tarjeta del pie (máscara, sin imágenes) */
+  .footer-card {
+    --scallop: 3rem;
+    --scallop-mask: radial-gradient(circle at 50% 0, transparent calc(var(--scallop) / 2), #000 calc(var(--scallop) / 2 + 0.5px));
+    -webkit-mask-image: var(--scallop-mask);
+    mask-image: var(--scallop-mask);
+    -webkit-mask-size: var(--scallop) 100%;
+    mask-size: var(--scallop) 100%;
+    -webkit-mask-repeat: repeat-x;
+    mask-repeat: repeat-x;
+    -webkit-mask-position: 50% 0;
+    mask-position: 50% 0;
+    padding-top: calc(var(--scallop) / 2);
+  }
+  @media (min-width: 64rem) {
+    .footer-card {
+      --scallop: 6rem;
+    }
   }
 }
 

@@ -1,0 +1,141 @@
+/**
+ * Forma del contenido editable del sitio.
+ * Todo lo que ve el visitante (textos, contactos, horarios, menús) tiene un
+ * tipo aquí. En la fase 2 estas formas se guardan en Supabase y se editan
+ * desde el panel; los componentes solo reciben estos objetos por props.
+ */
+
+/** Día de la semana: 0 = domingo … 6 = sábado (igual que Date.getDay). */
+export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+
+/** Una franja de atención en hora local de la clínica, "HH:MM" 24 h. */
+export type TimeRange = { start: string; end: string };
+
+/** Horario semanal: cada día puede tener varias franjas (turno partido) o ninguna. */
+export type WeeklyHours = Record<Weekday, TimeRange[]>;
+
+/** Cierre puntual (feriado, vacaciones de sede). Fechas locales "YYYY-MM-DD", ambas incluidas. */
+export type Closure = { from: string; to: string; reason: string };
+
+export type NavLink = {
+  label: string;
+  href: string;
+  /** "services" despliega el menú de servicios en este enlace. */
+  menu?: "services";
+};
+
+export type Announcement = {
+  enabled: boolean;
+  text: string;
+  href?: string;
+  linkLabel?: string;
+};
+
+export type ContactInfo = {
+  /** Número en formato internacional para enlaces tel: (+51…). */
+  phone: string;
+  /** Cómo se muestra el número. */
+  phoneDisplay: string;
+  /** Número de WhatsApp solo con dígitos, con código de país (51…). */
+  whatsapp: string;
+  /** Mensaje inicial que se precarga al abrir WhatsApp. */
+  whatsappMessage: string;
+  email: string;
+};
+
+export type SocialLink = { network: "instagram" | "facebook" | "tiktok" | "youtube" | "linkedin"; label: string; url: string };
+
+/**
+ * Textos cortos de la interfaz (botones, etiquetas, avisos de accesibilidad).
+ * También son contenido: se editan desde el panel.
+ * Las llaves {time} y {year} se reemplazan al mostrar.
+ */
+export type UiLabels = {
+  book: string;
+  bookShort: string;
+  call: string;
+  whatsapp: string;
+  menu: string;
+  closeMenu: string;
+  services: string;
+  allServices: string;
+  skipToContent: string;
+  openNow: string;
+  closedNow: string;
+  closedToday: string;
+  closesAt: string;
+  opensAt: string;
+  opensDayAt: string;
+  locationsHeading: string;
+  contactHeading: string;
+  servicesHeading: string;
+  legalHeading: string;
+  directions: string;
+  primaryNavLabel: string;
+  mobileBarLabel: string;
+  dismissAnnouncement: string;
+  weekdaysShort: [string, string, string, string, string, string, string];
+  /** Palabra que une rangos: "lun a vie", "09:00 a 13:00". */
+  rangeSeparator: string;
+};
+
+export type FooterContent = {
+  signoff: string;
+  message: string;
+  legalLinks: NavLink[];
+  /** Línea final tipo imprenta. Admite {year}. */
+  imprint: string;
+};
+
+export type SiteSettings = {
+  name: string;
+  shortName: string;
+  tagline: string;
+  description: string;
+  timezone: string;
+  locale: string;
+  currency: string;
+  contact: ContactInfo;
+  announcement: Announcement;
+  nav: NavLink[];
+  social: SocialLink[];
+  footer: FooterContent;
+  labels: UiLabels;
+};
+
+export type ServiceCategory = { slug: string; name: string; order: number };
+
+export type ServiceSummary = {
+  slug: string;
+  name: string;
+  categorySlug: string;
+  /** Frase corta para menús y listas (máx. ~90 caracteres). */
+  summary: string;
+  durationMinutes: number;
+  /** Precio orientativo "desde", en la moneda del sitio. null = a evaluar. */
+  priceFrom: number | null;
+  order: number;
+};
+
+export type LocationSummary = {
+  slug: string;
+  name: string;
+  district: string;
+  address: string;
+  reference: string;
+  phone: string;
+  phoneDisplay: string;
+  lat: number;
+  lng: number;
+  hours: WeeklyHours;
+  closures: Closure[];
+  order: number;
+};
+
+/** Todo lo que necesitan la cabecera, el pie y la barra móvil. */
+export type SiteShell = {
+  settings: SiteSettings;
+  categories: ServiceCategory[];
+  services: ServiceSummary[];
+  locations: LocationSummary[];
+};

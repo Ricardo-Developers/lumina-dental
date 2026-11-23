@@ -1,0 +1,260 @@
+{
+  "/media/motion/team-at-work-poster.webp": {
+    "width": 1280,
+    "height": 720,
+    "bytes": 41528,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACwAQCdASoQAAkAA4BaJaQAAvZ1O/1gAP7wWmvMB+CKdbfBxn4kfo4FVh8UkvWzuK2RnE9ipVE/xxPlRRzMW9PLp6Ps5TOm5XFbY4joAAA="
+  },
+  "/media/motion/team-at-work.webp": {
+    "width": 640,
+    "height": 360,
+    "bytes": 13618,
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAQCdASoQAAkAA4BaJaQAAvpHXiNkMAD+8Fpry4nZNiOmI/zPiR+pGhujH9JhJFPouLVXpz11GyMSd/zipV7ZKDP/nBoJVqGmGJW7T2gAAA=="
+  },
+  "/media/site/clinic-operatory-chair.webp": {
+    "width": 2400,
+    "height": 1350,
+    "bytes": 90822,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAkAA4BaJZwAAurQUhQeiwAA/tUDIi16mfabh1Na0QHgGiqNn7J22qOucGo5L4YbILRqNkMHpzPQTZfVuZAA"
+  },
+  "/media/site/clinic-operatory-wide.webp": {
+    "width": 2400,
+    "height": 1350,
+    "bytes": 79262,
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAkAA4BaJZwAAxZhdLOD3YAA/uDBNT1qVCE2hjO5l5eiXcblV+nuxD5syUlb6jRI5/R0yn2AAAAA"
+  },
+  "/media/site/clinic-operatory-window.webp": {
+    "width": 2400,
+    "height": 1350,
+    "bytes": 93742,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAkAA4BaJZwAAsZM15kk/sAA/vAUIA/KfitBt+RMdwUWnWiTh64XD8C+2hHhOL06GQe8i5Si7Q3RZmJ9pQgA"
+  },
+  "/media/site/kid-thumbs-up.webp": {
+    "width": 2000,
+    "height": 2000,
+    "bytes": 131036,
+    "blurDataURL": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADwAQCdASoQABAAA4BaJagC7AEKGgSxfQAA/vcIb41vuqc6E1/m7EqM+2JpMz24T/v8eYvYzi9X85ZZbwvl3fCwV7pVRoRjA885lq51Wb56Toz89bf6t+p2qnszgSCwKgLboAwF8xceVbiotVoY0Jlb4L3T3KzmosijgAAA"
+  },
+  "/media/site/operatory-xray-screen.webp": {
+    "width": 2000,
+    "height": 2000,
+    "bytes": 93618,
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAQCdASoQABAAA4BaJZwAApvEpSEAAP7nWCh9SZXYvZswUhqjlEVsbKLDv86kiUzlQvmgIB4mxGmjRVxORGHrmzfZwNai2konAEAA"
+  },
+  "/media/site/patient-checkup-blue-gloves.webp": {
+    "width": 2000,
+    "height": 2000,
+    "bytes": 218954,
+    "blurDataURL": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABQAgCdASoQABAAA4BaJZACdAYuRbXYrNs1GSgA/uoxp19TfFUcCIWilne6NVVqk61z8Co0XyDUa1WmWhIWBUGgAPTivqncDqOIKFc54hQiKhHnjsUmbXHKvsvd8aHBRgfD9RPK/Kp78AqFdj/Oy2kqj5mZbGiqS2a3mlnisBuw/tgwAAA="
+  },
+  "/media/site/patient-smile-exam.webp": {
+    "width": 2000,
+    "height": 2000,
+    "bytes": 98678,
+    "blurDataURL": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAABQAgCdASoQABAAA4BaJZgCsAYwxWTqOr0TeQAA/rQtH+m5nN77lp3pmnXn9dO8Nd8/5pLvOuuaMa1qqKSdN9fMosHflc+VsAGkLiufVRy8gDycMcZahc7jES4pByX3X7aaCcJw35iHYNAA"
+  },
+  "/media/site/smile-mirror-closeup.webp": {
+    "width": 2000,
+    "height": 2000,
+    "bytes": 156382,
+    "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwAgCdASoQABAAA4BaJZgCdAEOggT1LZINgAD+55AvAvQHKnnVHtG7znew+t5o1dsJKKkcguOS3qR4fKj4q/15mvv5IzG2ryOFUhZoU3IjyZ4AAAA="
+  },
+  "/media/site/team-treatment-close.webp": {
+    "width": 1920,
+    "height": 1080,
+    "bytes": 123048,
+    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAQCdASoQAAkAA4BaJYwC7AC1yLRpAcAA/u2ODlpwEgDrjul33hAsznh1JCMPnQII66VpoZg7irmqwMek+rQMJH5gUxwUG1/3x39HL+wTylUY7wD4D1GIAAA="
+  },
+  "/media/site/team-treatment-wide.webp": {
+    "width": 1920,
+    "height": 1080,
+    "bytes": 100472,
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoQAAkAA4BaJaQAAvZs2IjXwAAA/vBafzNnKrVdQ79e9eyMNAb3UKt6AM9y1/N5JY/H0VTzBLY6fkr/hJMh76SJmFTPLdJidQAAAA=="
+  },
+  "/media/stock/aligner-being-placed.webp": {
+    "width": 2000,
+    "height": 1333,
+    "bytes": 63706,
+    "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAQCdASoQAAsAA4BaJbACdAYs3rpaUAAA/pgD0OoKltVYFeFdDU3H7yWK72VDlBxaIr0RaF1hDN1J4xH8NIuNadhPDe7341J7zjtw0xts1tw1d4d/EpleOHCqFgXfxQ81toWYgAA="
+  },
+  "/media/stock/aligners-and-case.webp": {
+    "width": 2000,
+    "height": 1428,
+    "bytes": 49094,
+    "blurDataURL": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwAgCdASoQAAsAA4BaJYgCdAEQUKLyFUncAAD+9NP4l9qjqkSvCNMarrnUiMOQUWn8U/nBvMsXMEg4zc8/wK9avTF2PQqvVabvSQwsBJfQU244gLFYOkZu+bZSnnWqqAAAAA=="
+  },
+  "/media/stock/aligners-vs-braces-models.webp": {
+    "width": 2000,
+    "height": 1500,
+    "bytes": 71284,
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAQCdASoQAAwAA4BaJQBOgCHwVb9ZwAD+8l6OdcW2ivJvtF0oXoIhXw3alzCuje1ojD1r3Cqw/GCMZzd0g0gjV9INWncrGmPb9kI0el54mZ7ZxNSIjgAA"
+  },
+  "/media/stock/bamboo-toothbrushes.webp": {
+    "width": 2000,
+    "height": 2000,
+    "bytes": 81436,
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAQAgCdASoQABAAA4BaJZQAD4wQbtaGCvwQAP7yEmN62ZWo5/k3MOU73eWL4RLNiBgpQdP37eTt8nevMd2jbBiQIAA="
+  },
+  "/media/stock/braces-checkup.webp": {
+    "width": 2000,
+    "height": 1333,
+    "bytes": 50594,
+    "blurDataURL": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADQAQCdASoQAAsAA4BaJQBOgBj4HGxOYAD+7N7daR8gFEExsjqIUVzJPPZr+Hz0WXgWELRNYBhhWNWDS8gYB5+gWGumtVlbN7fzVQ5btaIdAXk2N6hrlvm4vhiV0KLgf4fAAA=="
+  },
+  "/media/stock/bright-smile-closeup.webp": {
+    "width": 1066,
+    "height": 1600,
+    "bytes": 64798,
+    "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABQAgCdASoLABAAA4BaJaACdAYxjc/C8UINUAAA/pSyKRGxSZ3SckuO89+v3WPQsc1yPYnlcKqnoy9W5tZnxHrXCEgeBinhOJ5m3EEPZk2qRpRgwISGONMnYYTADSqy3xPPZ+AA"
+  },
+  "/media/stock/bright-smile-profile.webp": {
+    "width": 2000,
+    "height": 1333,
+    "bytes": 118376,
+    "blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoQAAsAA4BaJZAC7ADHUJqgIAD++Lk5KQ7gb8BrmPpWGzEiDHF/zdW4oDMLVTJQznF6zpQpYAA="
+  },
+  "/media/stock/dental-3d-scan.webp": {
+    "width": 2000,
+    "height": 1333,
+    "bytes": 164000,
+    "blurDataURL": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABQAgCdASoQAAsAA4BaJQBOj+AQUI09dmJC6AAA/P3zjtralxw+/v0+0TCFkl29RDxZzEz6p5uXShaRIT0H+8V9lLLqV92AEn3UuRKm74ts5CbJfAzs9XdnFoCvvUn3GI8lwAusmuEhub5AYICj5yAR+o/1yeVpcY43AAAA"
+  },
+  "/media/stock/dental-chair-by-window.webp": {
+    "width": 1066,
+    "height": 1600,
+    "bytes": 48328,
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoLABAAA4BaJZwAAtx9XmrCFAD+7VoPpLdv7wnOE03GrpeGA2ENPhFOWfxmlpmZANDGC+M8APec1cztO0swAA=="
+  },
+  "/media/stock/dentist-at-work.webp": {
+    "width": 1066,
+    "height": 1600,
+    "bytes": 56218,
+    "blurDataURL": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwAgCdASoLABAAA4BaJbACdAYuRq2xSiOWAAD+Wamqtp7zDDZFrEbPTLzztZeijDT2bgkwYh/d0WAeA0L5tDGyLHWW6wnfGArABl0OM7/+ylv9jCabyRht0Ha0vB81pSMF/HoXeO61mRmoAAA="
+  },
+  "/media/stock/dentist-reviewing-xrays.webp": {
+    "width": 2000,
+    "height": 1333,
+    "bytes": 91508,
+    "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAABwAgCdASoQAAsAA4BaJZQCw7YqDwS0lfU47HAAAP7Yd2jP43rbNQf6UB0WbqHP7apWQbU3SlGo3IVI1H8RyvuQuaqjcVPpDElNRJBZNvCY4nD3/62ACa58XeY15Sf8tir/U9k7PPgAAA=="
+  },
+  "/media/stock/gum-probing.webp": {
+    "width": 1066,
+    "height": 1600,
+    "bytes": 81332,
+    "blurDataURL": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQAgCdASoLABAAA4BaJbACdAEWtV3PghoQAP7SA1LCvLsTb4TjMevWBe3PrC98rVIya/W+m4R57m25ppi/LxIWOeLGn6gdkdJGhfA/xH+n/TCeJY5MmTWkmpoYLiwjjc7gGUvFjIQQbx+3xiklkkNUr4Ii4AAA"
+  },
+  "/media/stock/implant-anatomy-model.webp": {
+    "width": 2000,
+    "height": 1333,
+    "bytes": 76220,
+    "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAQCdASoQAAsAA4BaJbACdADbR4BmTAAA/vRffBy+Ac8/UOFn+e23+l69eDAP55nepQB8GSlvCT0GJtcfSzxvDaeI+S6jiR18vYdA2QhMhqRwBZsjz6UTJhHzW4Nl5N7O61fSMgAAAA=="
+  },
+  "/media/stock/implant-with-crown.webp": {
+    "width": 1066,
+    "height": 1600,
+    "bytes": 36760,
+    "blurDataURL": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAwAgCdASoLABAAA4BaJZwAD5LPN0NOu9Z6AAD+tgkKTjKPJP/P34KFQoYov0euHulu/LOp8pLKeE7qOd9g5im6tZuNIVJyL65wC/j/MTId963zvstxUvrvx7iGQoAA"
+  },
+  "/media/stock/mirror-and-explorer.webp": {
+    "width": 1200,
+    "height": 1600,
+    "bytes": 26838,
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAQCdASoMABAAA4BaJZwAAlrvKckkgAD+zvYy/DrhmUAPzQrR7W5pKji5lR8pZGXKNjob5pxqgxhllEotZk8eKH4hIVN6mma0tfdmDoR/QgAA"
+  },
+  "/media/stock/operatory-teal-cabinets.webp": {
+    "width": 2000,
+    "height": 1337,
+    "bytes": 114638,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAwAgCdASoQAAsAA4BaJQBOgCKxSlG0/U57gAD+a+4oR10OkI8PdQmOxMW6fTHlFOlY4jf65vLEoii59WQbFP0aNWMwGiSv1MhjOT2cAAA="
+  },
+  "/media/stock/operatory-wood-floor.webp": {
+    "width": 2000,
+    "height": 1333,
+    "bytes": 116162,
+    "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAsAA4BaJQBdgCFQtdV1XMAA/u4jhi0G5EoOczRMUJX2Pk34bCCIaaxHf3DJZDZtxbwHi0d3BSVOQ93j2kAA"
+  },
+  "/media/stock/patient-relaxed-exam.webp": {
+    "width": 2000,
+    "height": 1333,
+    "bytes": 129578,
+    "blurDataURL": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABwAgCdASoQAAsAA4BaJQBOj+AQVBjyuXdZsR8wAP63byL/cwVtVK977S+xcdMc7b76rPTtF0jZY0FUvsw568U+2tnSkLzupn9HWnE3ZnXgIeniDy4QzRGJRtVHaZUCn7R3S89LqZhiHJ+AAAA="
+  },
+  "/media/stock/prosthesis-handcrafted.webp": {
+    "width": 2000,
+    "height": 1333,
+    "bytes": 68538,
+    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAABQAgCdASoQAAsAA4BaJQBOgMWlxpmNDYHGoSAA/cUVM+wuGAB9dVRWqNkWZfCBHvCIEa5oNNtcbqbfIsUAhXza/H93kTPwmP7lSdc46ghbiDXBrZrGG45TAAA="
+  },
+  "/media/stock/reception-desk.webp": {
+    "width": 1066,
+    "height": 1600,
+    "bytes": 25390,
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACwAQCdASoLABAAA4BaJZQCdAEDcOgAAP6+WTExpl8GebH8kJ4aAFLHuGL3dQ0QwnHc3s5kFVDxDUfuuQL37FAA"
+  },
+  "/media/stock/scaling-with-mirror.webp": {
+    "width": 2000,
+    "height": 1500,
+    "bytes": 110090,
+    "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAwAgCdASoQAAwAA4BaJbACdAEXal+wpJ12AAD+2amDa1wHMY2NiAIcXE+LlQv0EP69qvx5yV0TMq5EyRzfxvtKSyWTvgednkvnV9zmbI17zcLprCVU61ZcC+uFs3I64daxIP7mkKIAAA=="
+  },
+  "/media/stock/toothache-cold-compress.webp": {
+    "width": 2000,
+    "height": 1333,
+    "bytes": 84992,
+    "blurDataURL": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQAgCdASoQAAsAA4BaJYgCsIExDnbRbNgAAP74tbi9hiaFN0/uAVa5Vkpbve5xcb8kKORxedUSiPoo2Jxgb09EL2qzvw3UjPwweebtbK/LjtlvpawdHo4JWnqlL4N+AAAAAA=="
+  },
+  "/media/stock/toothache-jaw-pain.webp": {
+    "width": 2000,
+    "height": 1333,
+    "bytes": 118528,
+    "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAwAgCdASoQAAsAA4BaJYwCdAEWoGxlfUyeAAD+Y1RXDorf2AAVjLLpIRo/fCznx1RSrJTBWtaLPHDEdsII5UKk9g67TTc3N74cCgTEAaq7IxMcXAAAAA=="
+  },
+  "/media/stock/two-dentists-procedure.webp": {
+    "width": 1066,
+    "height": 1600,
+    "bytes": 69174,
+    "blurDataURL": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoLABAAA4BaJZQAAxdCiWn1lwQA/vBB7YhayMWqM8e5XRS3u6pWtlg97Kc035rsmifYPTxt+ZEvaLyZQlgnUS0Mb2FzRpuIoAA="
+  },
+  "/media/stock/waiting-room-olive-tree.webp": {
+    "width": 1367,
+    "height": 1600,
+    "bytes": 124572,
+    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADQAQCdASoOABAAA4BaJZQC7ADy+QsdgAD+53vtG2hXJUn6s5Ur1eBd3Au1eTVXngx5E8HWeMEVtJFnpMZ+BH+w6YDXs56mBttXqIs1aLBSwBzZ7Tj3cXWhcAA="
+  },
+  "/media/stock/waiting-room-teal-sofa.webp": {
+    "width": 2000,
+    "height": 1298,
+    "bytes": 110882,
+    "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoQAAoAA4BaJZACdAC2yfUOrEjAAP6Q+oZTQ4exYk672Ya3+HpHLqs3p6Jtgpo1y6Z5lzJ9WEE/eMGgEfvF083FhCRT9SUdFWLxVtt+AV0ysRAA"
+  },
+  "/media/stock/woman-laughing.webp": {
+    "width": 2000,
+    "height": 1333,
+    "bytes": 56136,
+    "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoQAAsAA4BaJZACdADDjsSorgAA/pwNQGxI9cY74nq8QiKVuKDlRTzjRGxLEzwOPuSu67Ec/8glQLkTaNTp1ouJq/0CwiJe88ZwAA=="
+  },
+  "/media/stock/woman-smiling-outdoors.webp": {
+    "width": 1280,
+    "height": 1600,
+    "bytes": 79370,
+    "blurDataURL": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADQAQCdASoNABAAA4BaJbACdBpgAk3MAAD2KB4piG5X6y8IUfqqY3GyhIsPDzgWSXhxIK07DVZvT1uebCFlSXbu0jXWoX/QxuMCHcjjg5vyqVonT/v5ZDqI7JvPz5GOf6HG1vDSyEcP0AAA"
+  },
+  "/media/team/dr-andres-salazar.webp": {
+    "width": 1200,
+    "height": 1500,
+    "bytes": 64770,
+    "blurDataURL": "data:image/webp;base64,UklGRgABAABXRUJQVlA4WAoAAAAQAAAADAAADwAAQUxQSHAAAAABcFpt27I8v+BQHRobEF3mYAevJG9W//xHou/h0Mga9df3nSEiJgD2Epjy9ltlxDTtyoj/tXeS8l60k4dCR9uAjPUf2lctCwB8s59mOwIcc418OTHUmOnch9NSNW47t70p1BRuZ5CqAAhQKQAJQhEAVlA4IGoAAAAQAgCdASoNABAAA4BaJYwCdAYu5OTb+uQAAP0hmoQfi3Z9Mt9zYfZGBK11jjToPjJT5XcOFBqhl/qf7LNgusWxh09hC1HcbqbKk4Z/ITzLEvvh3m8i+QB7r6LFW8o1kzpp8zoRkhYWPwAA"
+  },
+  "/media/team/dra-camila-figueroa.webp": {
+    "width": 1200,
+    "height": 1500,
+    "bytes": 107650,
+    "blurDataURL": "data:image/webp;base64,UklGRvYAAABXRUJQVlA4WAoAAAAQAAAADAAADwAAQUxQSG0AAAABcFNt27K8//8jBdwCuK5WgI2RkQA0cJ1dOthMAhKQwF0C/J9/X4WImABQd6z3PatoiRCqCew/hNDbxssituBh4hVOOcGEmpxpiSnuTOY5BIDwCQm7AEsk/utwkECZoClTXSDZ7U3qspL6D6SOAFZQOCBiAAAAkAEAnQEqDQAQAAOAWiUAXYAbqJdsAP6mChTI8aVRP2ldb/njcPT4r7c8pco63vQMvAFEO9N3TyeZDu00E/g1KHdvGrmiFtSBcbP+UecPrLbXPWeVxo/xJ/QvIU++FyWngAA="
+  },
+  "/media/team/dra-valentina-rojas.webp": {
+    "width": 1200,
+    "height": 1500,
+    "bytes": 106392,
+    "blurDataURL": "data:image/webp;base64,UklGRu4AAABXRUJQVlA4WAoAAAAQAAAADAAADwAAQUxQSG0AAAABcFpt27I8uCwAG7AFjOC+hq9AJUL0bJXzR5xEd6hkfbAHVoiICcD/pvKyYlJZkjE1J1lTdZJ54c6cefEIc8Dgw/fNP7qS3Je8AOwnfl9ZgBR1EBj+MACq4sEuUBJrdoCsuNMAwoLsAK6lOKQBAFZQOCBaAAAA0AEAnQEqDQAQAAOAWiUAXYAgfkJluAAA73K4bjYtDbqM0Dh9m/Hse4hS9npNkD2ZY/KwXWrvyqYMvz8NlCRVTBaq4ZbqF5Xr3VfopmUb+QBRDa9Jui9PAAAA"
+  }
+}

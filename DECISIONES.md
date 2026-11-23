@@ -21,3 +21,11 @@ Una línea por decisión: qué se decidió y por qué.
 - 2026-11-23 · shadcn/ui sobre Radix (preset Nova, iconos Lucide): la base más probada en accesibilidad de teclado y lectores de pantalla, clave para el calendario de reservas.
 - 2026-11-23 · Botones en forma de píldora, 48 px de alto (mínimo 44 px táctil); fotos con esquinas rectas; paneles con 6 px de radio.
 - 2026-11-23 · Muestrario interno en `/sistema` (solo en desarrollo, 404 en producción) para revisar tokens y componentes en el navegador.
+- 2026-11-23 · Las imágenes "antes y después" de `media/cases` no se usan: son retoques de una sola foto, no casos reales; mostrarlas sería publicidad engañosa. Los casos reales se subirán desde el panel con consentimiento.
+- 2026-11-23 · Fotos optimizadas con `scripts/build-images.mjs` (sharp, WebP q78, lado mayor 2400/1600 px, sin metadatos) + `src/config/media-manifest.json` con medidas y miniatura borrosa para reservar espacio y evitar saltos.
+- 2026-11-23 · Contenido por una sola puerta: `getSiteShell()` con `"use cache"` + `cacheTag("site")`. Hoy lee la semilla; en la fase 2 leerá Supabase sin cambiar los componentes. El panel invalidará la etiqueta al guardar para ver el cambio en segundos.
+- 2026-11-23 · Hasta los textos de botones y avisos de accesibilidad son contenido (`settings.labels`), editables desde el panel.
+- 2026-11-23 · "Abierto ahora" se calcula en el navegador del visitante (con la zona horaria de la clínica), no en el servidor: así la página puede servirse pre-generada desde caché sin mostrar un estado viejo.
+- 2026-11-23 · Rangos escritos con "a" ("lun a vie", "09:00 a 13:00") en lugar de guiones: el guion de rango se ve como raya larga en estas fuentes.
+- 2026-11-23 · El nombre del pie se dimensiona por número de letras (`--chars`), para que cualquier nombre editado llene el ancho sin desbordar.
+- 2026-11-23 · Panel lateral sin desenfoque de fondo (regla "sin vidrio"); sombra solo en lo que flota (menú desplegable, panel lateral, barra móvil).

@@ -4,7 +4,7 @@
     {
       "name": "lumina-dev",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": ["--prefix", "/Users/oscarpacheco/Developer/lumina-dental", "run", "dev"],
       "port": 3700
     }
   ]

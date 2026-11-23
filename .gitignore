@@ -38,3 +38,6 @@ npm-debug.log*
 
 # capturas del inspector de diseño
 /.taste-skill/inspect/
+
+# antes/después ilustrativos: no se publican (ver CREDITS.md)
+/public/media/cases/

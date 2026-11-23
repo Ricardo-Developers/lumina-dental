@@ -24,11 +24,14 @@ Marca las casillas al terminar cada tarea. Al cerrar una fase se hace un commit.
 - [x] Dirección visual con design-taste-frontend + ui-ux-pro-max (`DESIGN.md`)
 - [x] Tokens en variables CSS: un color de marca, un acento, neutros tintados, contraste AA
 - [x] Tipografía con carácter: Clash Grotesk + Satoshi en `src/fonts`
-- [x] shadcn/ui (Radix) instalado; botón restilizado · [ ] resto de componentes al usarlos
-- [ ] Ver el muestrario `/sistema` en teléfono, tablet y computadora
-- [ ] Estructura global: cabecera, menú de servicios, aviso superior, pie, barra inferior móvil
-- [ ] Optimizar fotos de `assets-source/` hacia `public/` con script
-- [ ] Revisión con impeccable (critique/audit) · commit
+- [x] shadcn/ui (Radix) instalado; botón, menú de navegación y panel lateral restilizados (el resto se agrega al usarlo)
+- [x] Muestrario `/sistema` revisado en teléfono, tablet y computadora
+- [x] Capa de contenido: tipos (`src/lib/content/types.ts`), semilla (`src/seed/site.ts`), `getSiteShell()` con caché etiquetada `site`
+- [x] "Abierto ahora" por sede en la zona horaria de la clínica (`src/lib/time/opening.ts`), probado con turno partido y feriados
+- [x] Estructura global: cabecera, menú de servicios, aviso superior, menú móvil, pie y barra inferior móvil
+- [x] Optimizar fotos de `assets-source/` hacia `public/` (`npm run build:images`) y `CREDITS.md`
+- [x] Revisión con impeccable (detector limpio; arreglos de foco tapado y superficies del navegador) · commit
+- Pendiente para fase 3: cabecera transparente sobre la portada y separación al hacer scroll; eslogan en 2 líneas en teléfono
 
 ## Fase 2. Datos
 - [x] Proyecto gratis de Supabase `lumina-dental` creado (ref `njmolsoodlhiuacuegjo`, us-east-1, Postgres 17)
@@ -43,6 +46,7 @@ Marca las casillas al terminar cada tarea. Al cerrar una fase se hace un commit.
 - [ ] Script para crear el primer usuario del panel · datos de ejemplo · commit
 
 ## Fase 3. Portada e Inicio
+- [ ] Cabecera en modo "sobre la foto" en la portada y sombra suave al hacer scroll
 - [ ] Script de extracción de fotogramas (escritorio y móvil)
 - [ ] Portada con `<canvas>` y scroll: primer fotograma prioritario, carga por detrás, botón para saltar intro
 - [ ] Respaldo: movimiento reducido, sin JavaScript o error → imagen fija

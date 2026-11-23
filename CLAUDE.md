@@ -35,6 +35,7 @@ El avance está en `PLAN.md`, las decisiones en `DECISIONES.md` y el diseño en 
 | `npm run start` | Sirve la versión compilada en el puerto 3700 |
 | `npm run lint` | Revisa el estilo del código |
 | `npm run typecheck` | Revisa los tipos de TypeScript |
+| `npm run build:images` | Optimiza las fotos de `assets-source/` hacia `public/media/` |
 | http://localhost:3700/sistema | Muestrario del sistema de diseño (solo en desarrollo) |
 
 (Se irán sumando: pruebas, semillas, creación del primer usuario, fotogramas de portada, modelos de IA.)
@@ -63,6 +64,11 @@ El avance está en `PLAN.md`, las decisiones en `DECISIONES.md` y el diseño en 
 - Evitar: azul de hospital, degradados morado-azul, la misma tarjeta repetida, iconos en cuadritos, emojis como iconos, sombras pesadas, Inter/Roboto protagonistas, frases vacías.
 - Movimiento corto, sin rebotes, respetando `prefers-reduced-motion`.
 - Sin rayas largas (—) en los textos.
+
+## Trucos del entorno
+- Si un cambio en `globals.css` no aparece en el navegador, reinicia el servidor de desarrollo: el compilador de Tailwind a veces se queda con una copia vieja.
+- La vista previa del navegador integrado usa `.claude/launch.json` con `--prefix ~/Developer/lumina-dental`.
+- Contenido: los componentes reciben todo por props desde `getSiteShell()` (`src/lib/content/site.ts`). Para un texto nuevo, agrégalo a los tipos y a la semilla, nunca al JSX.
 
 ## Verificar de verdad
 Compilar no es verificar. Abre el sitio, recorre los flujos y míralo en teléfono, tablet y computadora antes de dar algo por terminado.

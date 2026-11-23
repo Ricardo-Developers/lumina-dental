@@ -45,20 +45,22 @@ Fuente de verdad visual del proyecto. Los valores de color y tipografía de abaj
 
 Un color de marca, un acento, neutros tintados de verde. Contraste medido (ver `DECISIONES.md`).
 
-| Token | Claro | Oscuro (panel) | Uso |
+| Token CSS | Claro | Oscuro (panel) | Uso |
 |---|---|---|---|
-| `--bg` | `#F3F4EF` | `#0D1712` | Fondo general ("esmalte") |
-| `--surface` | `#E7EAE2` | `#16241C` | Un paso de tono: paneles, filas alternas |
-| `--surface-2` | `#DCE0D6` | `#1E2F25` | Segundo paso (hover de filas, chips) |
+| `--paper` | `#F3F4EF` | `#0D1712` | Fondo general ("esmalte") |
+| `--paper-2` | `#E7EAE2` | `#16241C` | Un paso de tono: paneles, menú de servicios |
+| `--paper-3` | `#DCE0D6` | `#1E2F25` | Segundo paso (hover de filas, chips) |
 | `--ink` | `#10231A` | `#E8ECE4` | Todo el texto corrido (14.9:1) |
-| `--muted` | `#4A5A51` | `#A2B0A6` | Notas secundarias (6.6:1) |
-| `--brand` | `#133621` | `#8FC2A0` | Verde botella: campos, botón principal, enlaces |
+| `--ink-soft` | `#4A5A51` | `#A2B0A6` | Notas secundarias (6.6:1) |
+| `--brand` | `#133621` | `#8FC2A0` | Verde botella: campos, botón principal, foco |
 | `--brand-ink` | `#F3F4EF` | `#0D1712` | Texto sobre `--brand` (12:1) |
 | `--brand-muted` | `#B9C7BC` | n/a | Texto secundario sobre campo verde (7.6:1) |
-| `--accent` | `#E9C85A` | `#E9C85A` | Dorado: botón sobre campos verdes, punto "abierto", foco sobre verde |
-| `--accent-ink` | `#10231A` | `#10231A` | Texto sobre dorado (10:1) |
+| `--gold` | `#E9C85A` | `#E9C85A` | Dorado: botón sobre campos verdes, punto "abierto", foco sobre verde, selección |
+| `--gold-ink` | `#10231A` | `#10231A` | Texto sobre dorado (10:1) |
 | `--line` | `#7D8A81` | `#4C5D53` | Solo bordes de campos de formulario y tablas (3.3:1) |
 | `--danger` | `#A3271B` | `#F0857A` | Errores (siempre con texto, nunca solo color) |
+
+Los roles de shadcn/ui (`--background`, `--primary`, `--muted`…) apuntan a estos tokens en `src/app/globals.css`. En Tailwind se usan como `bg-paper`, `text-ink`, `bg-brand`, `text-gold-ink`, etc.
 
 Reglas: el dorado nunca es texto sobre fondo claro. Las superficies se separan por un paso de tono, nunca por líneas ni sombras. Sombra solo en lo que flota (menús, diálogos). Sin degradados (excepto el velo neutro bajo texto sobre foto).
 
@@ -84,7 +86,12 @@ Titulares de dos líneas como máximo en cualquier ancho. Alineación a la izqui
 - Rejilla de 12 columnas, márgenes laterales `clamp(16px, 5vw, 72px)`.
 - Separación entre secciones: 120–200 px en escritorio, 80–112 px en teléfono. Siempre mayor que cualquier separación interna.
 - **Fotos:** esquinas rectas. **Paneles y tarjetas de visita:** 6 px. **Botones:** píldora (totalmente redondeados), 48 px de alto (52–56 px en móvil para la acción principal).
-- Iconos: `lucide-react`, trazo 1.75, solo junto a texto y nunca dentro de cuadritos.
+- Iconos: `lucide-react`, solo junto a texto y nunca dentro de cuadritos.
+
+## 5b. Estructura global (fase 1)
+- **Cabecera:** aviso superior en campo verde (editable, se puede apagar) · barra fija en `--paper` con nombre, navegación y "Reservar cita". Servicios abre un panel a todo el ancho en `--paper-2`, una columna por categoría.
+- **Teléfono:** menú lateral (Radix Dialog: foco atrapado, Escape, bloqueo de scroll) + barra inferior fija con Llamar, WhatsApp y Reservar (56 px de alto, área segura del iPhone).
+- **Pie:** "el reverso de la tarjeta": panel claro con festón superior sobre el campo verde, sedes con "Abierto ahora" en vivo, servicios, legales y el nombre corto a todo lo ancho (tamaño calculado por número de letras).
 
 ## 6. Movimiento
 - Duraciones: 160 ms (respuesta a un toque), 240 ms (aparecer), 600 ms (entrada de sección), 1600 ms (crossfade).

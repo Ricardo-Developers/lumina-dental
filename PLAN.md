@@ -45,7 +45,8 @@ Marca las casillas al terminar cada tarea. Al cerrar una fase se hace un commit.
 - [x] Pruebas: 21 del motor (turnos partidos, vacaciones, feriados, colchones, reglas, 4 zonas horarias) + 5 contra la base real (reservas simultáneas, cualquier dentista, fuera de horario, enlace secreto, acceso anónimo)
 - [x] Datos de ejemplo cargados (`npm run db:seed`) y la web ya lee de Supabase
 - [x] Script del primer usuario (`npm run seed:admin`)
-- [ ] Tú: completar ADMIN_EMAIL / ADMIN_PASSWORD y desactivar el registro público en Supabase · crear el usuario · commit
+- [x] Registro público desactivado en Supabase (verificado: "Signups not allowed")
+- [x] Usuario dueño creado y verificado (inicia sesión, rol owner, ve citas) · commit
 
 ## Fase 3. Portada e Inicio
 - [ ] Cabecera en modo "sobre la foto" en la portada y sombra suave al hacer scroll

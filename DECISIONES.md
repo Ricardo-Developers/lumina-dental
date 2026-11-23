@@ -36,3 +36,4 @@ Una línea por decisión: qué se decidió y por qué.
 - 2026-11-23 · Reservar desde la web nunca sobrescribe datos de un paciente existente (se reutiliza por teléfono): nadie puede renombrar a otro sabiendo su número.
 - 2026-11-23 · Ayudantes de RLS movidos al esquema `private` (aviso del asesor de seguridad de Supabase).
 - 2026-11-23 · Semilla con una sola fuente (`src/seed/*.ts`): genera `seed.sql`/`setup.sql` y también se carga por API (`npm run db:seed`). Solo actúa con la base vacía.
+- 2026-11-23 · En .env.local los valores con # o & van entre comillas dobles: sin comillas, # se interpreta como comentario y corta el valor (pasó con ADMIN_PASSWORD).

@@ -77,6 +77,11 @@ export type UiLabels = {
   weekdaysShort: [string, string, string, string, string, string, string];
   /** Palabra que une rangos: "lun a vie", "09:00 a 13:00". */
   rangeSeparator: string;
+  nextSlot: string;
+  nextSlotNone: string;
+  today: string;
+  tomorrow: string;
+  weekdaysLong: [string, string, string, string, string, string, string];
 };
 
 export type FooterContent = {
@@ -138,4 +143,42 @@ export type SiteShell = {
   categories: ServiceCategory[];
   services: ServiceSummary[];
   locations: LocationSummary[];
+};
+
+/* ---------------------------------------------------------------------------
+ * Página de Inicio (tabla pages, slug "inicio", columna sections)
+ * ------------------------------------------------------------------------- */
+
+export type ImageRef = { src: string; alt: string };
+
+export type HomeContent = {
+  hero: {
+    title: string;
+    subtitle: string;
+    skipLabel: string;
+    /** Servicio con el que se calcula la "próxima hora libre". */
+    nextSlotService: string;
+    imageAlt: string;
+  };
+  intro: { text: string; note: string; image: ImageRef };
+  services: { heading: string; tableLabel: string; linkLabel: string; durationUnit: string; fromLabel: string; image: ImageRef };
+  technology: {
+    heading: string;
+    background: ImageRef;
+    card: { title: string; line: string; fact: string; image: ImageRef; actionLabel: string };
+  };
+  team: {
+    heading: string;
+    lead: string;
+    image: ImageRef;
+    overlay: string;
+    facts: { label: string; value: string }[];
+    linkLabel: string;
+  };
+  howItWorks: { heading: string; steps: { runIn: string; text: string; image: ImageRef }[] };
+  testimonial: { image: ImageRef; detailImage: ImageRef };
+  pricing: { heading: string; note: string; linkLabel: string; image: ImageRef };
+  locations: { image: ImageRef; title: string; hoursLabel: string };
+  faq: { heading: string; facts: string[]; linkLabel: string; tallImage: ImageRef; squareImage: ImageRef; limit: number };
+  cta: { heading: string; text: string; image: ImageRef };
 };

@@ -10,6 +10,7 @@ import { createClient } from "@supabase/supabase-js";
 import { zonedToUtc } from "../src/lib/booking/zoned-time";
 import { addDays } from "../src/lib/time/opening";
 import { seedFaqs, seedTestimonials } from "../src/seed/content";
+import { seedPages } from "../src/seed/pages";
 import { seedCategories, seedLocations, seedServices, seedSettings } from "../src/seed/site";
 import { seedDentists, seedServiceBuffers } from "../src/seed/team";
 import { loadEnv } from "./env";
@@ -30,10 +31,42 @@ async function must<T>(label: string, p: PromiseLike<{ data: T; error: { message
   return (data ?? []) as NonNullable<T>;
 }
 
+/** Agrega a `target` las claves que falten de `defaults` (sin pisar lo existente). */
+function mergeMissing(defaults: unknown, target: unknown): unknown {
+  if (Array.isArray(defaults) || typeof defaults !== "object" || defaults === null) return target === undefined ? defaults : target;
+  const t = (typeof target === "object" && target !== null && !Array.isArray(target) ? target : {}) as Record<string, unknown>;
+  const out: Record<string, unknown> = { ...t };
+  for (const [k, v] of Object.entries(defaults)) out[k] = mergeMissing(v, t[k]);
+  return out;
+}
+
+/**
+ * Actualización segura de una base que ya tiene datos: agrega etiquetas y
+ * páginas nuevas de la semilla, sin tocar nada de lo que ya existe.
+ */
+async function upgrade() {
+  const { timezone, ...settingsData } = seedSettings;
+  void timezone;
+  const current = await must("leer ajustes", db.from("site_settings").select("data").eq("id", 1).single());
+  const merged = mergeMissing(settingsData, current.data);
+  if (JSON.stringify(merged) !== JSON.stringify(current.data)) {
+    await must("completar ajustes", db.from("site_settings").update({ data: merged }).eq("id", 1));
+    console.log("✓ Ajustes del sitio: se agregaron textos nuevos (lo existente no se tocó).");
+  }
+  const pages = await must("leer páginas", db.from("pages").select("slug"));
+  const have = new Set(pages.map((p: { slug: string }) => p.slug));
+  const missing = seedPages.filter((p) => !have.has(p.slug));
+  if (missing.length) {
+    await must("páginas", db.from("pages").insert(missing));
+    console.log(`✓ Páginas agregadas: ${missing.map((p) => p.slug).join(", ")}.`);
+  }
+}
+
 async function main() {
   const existing = await must("leer ajustes", db.from("site_settings").select("id"));
   if (existing.length > 0) {
-    console.log("La base ya tiene datos: no se carga la semilla.");
+    console.log("La base ya tiene datos: solo se agrega lo que falte.");
+    await upgrade();
     return;
   }
 
@@ -184,6 +217,8 @@ async function main() {
     "testimonios",
     db.from("testimonials").insert(seedTestimonials.map((t, i) => ({ ...t, is_sample: true, sort_order: i + 1 }))),
   );
+
+  await must("páginas", db.from("pages").insert(seedPages));
 
   console.log(
     `✓ Semilla cargada: ${services.length} servicios, ${locations.length} sedes, ${dentists.length} dentistas, ${seedFaqs.length} preguntas, ${seedTestimonials.length} testimonios de ejemplo.`,

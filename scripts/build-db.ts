@@ -13,6 +13,7 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { seedFaqs, seedTestimonials } from "../src/seed/content";
+import { seedPages } from "../src/seed/pages";
 import { seedCategories, seedLocations, seedServices, seedSettings } from "../src/seed/site";
 import { seedDentists, seedServiceBuffers } from "../src/seed/team";
 
@@ -104,6 +105,10 @@ function buildSeed(): string {
     );
   });
 
+  const pages = seedPages.map(
+    (p) => `insert into public.pages (slug, title, sections, seo) values (${lit(p.slug)}, ${lit(p.title)}, ${json(p.sections)}, ${json(p.seo)}) on conflict (slug) do nothing;`,
+  );
+
   return [
     "-- =============================================================================",
     "-- Lumina Dental · Datos iniciales de EJEMPLO (generado por scripts/build-db.ts)",
@@ -120,6 +125,9 @@ function buildSeed(): string {
     ...out.map((s) => `  ${s.replace(/\n\s*/g, "\n    ")}`),
     "end",
     "$seed$;",
+    "",
+    "-- Páginas: se agregan las que falten, sin tocar las existentes",
+    ...pages,
     "",
   ].join("\n");
 }

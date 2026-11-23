@@ -1,0 +1,108 @@
+/**
+ * TEXTOS DE LAS PÁGINAS (contenido de ejemplo, editable desde el panel).
+ * Se guardan en la tabla `pages` (columna `sections`).
+ */
+import type { HomeContent } from "@/lib/content/types";
+
+export const seedHome: HomeContent = {
+  hero: {
+    title: "Odontología precisa, trato humano.",
+    subtitle: "Diagnóstico digital y especialistas que te explican todo antes de empezar. En Miraflores y San Isidro.",
+    skipLabel: "Saltar la intro",
+    nextSlotService: "evaluacion",
+    imageAlt: "Consultorio de Lumina Dental: sillón dental junto a una ventana grande con luz de día",
+  },
+  intro: {
+    text: "Lima pasa ocho meses bajo un cielo gris. Por eso nuestros consultorios tienen ventanas grandes, y por eso atendemos sin zonas de sombra: ves tus radiografías en pantalla, entiendes tu plan de tratamiento y conoces el precio antes de sentarte en el sillón.",
+    note: "Primera evaluación de 45 minutos, con fotos y plan por escrito. Atendemos a adultos y a niños desde los 2 años.",
+    image: { src: "/media/site/clinic-operatory-window.webp", alt: "Sillón dental frente a la ventana del consultorio" },
+  },
+  services: {
+    heading: "Lo que hacemos, explicado sin rodeos",
+    tableLabel: "Tratamientos",
+    linkLabel: "Ver todos los servicios",
+    durationUnit: "min",
+    fromLabel: "desde",
+    image: { src: "/media/stock/dental-chair-by-window.webp", alt: "Sillón dental junto a una ventana" },
+  },
+  technology: {
+    heading: "Ves lo mismo que tu dentista",
+    background: { src: "/media/site/operatory-xray-screen.webp", alt: "Radiografía panorámica en la pantalla del consultorio" },
+    card: {
+      title: "Diagnóstico digital",
+      line: "Radiografía panorámica y escáner intraoral 3D",
+      fact: "Tus imágenes en pantalla en segundos, y una copia para ti",
+      image: { src: "/media/stock/dental-3d-scan.webp", alt: "Modelo 3D de una dentadura en la pantalla del escáner" },
+      actionLabel: "Reservar evaluación",
+    },
+  },
+  team: {
+    heading: "Quién te atiende",
+    lead: "Tres especialistas que comparten historias clínicas y se consultan entre sí. Si tu caso necesita a otro de ellos, lo sabrás en la primera cita, no en la quinta.",
+    image: { src: "/media/site/team-treatment-wide.webp", alt: "Dos especialistas de Lumina Dental atendiendo a un paciente" },
+    overlay: "Cada plan de tratamiento lo revisan al menos dos especialistas antes de dártelo.",
+    facts: [
+      { label: "Especialidades", value: "Ortodoncia, implantes, estética y niños" },
+      { label: "Idiomas", value: "Español e inglés" },
+      { label: "Sedes", value: "Miraflores y San Isidro" },
+      { label: "Horario", value: "Lunes a sábado" },
+    ],
+    linkLabel: "Conocer al equipo",
+  },
+  howItWorks: {
+    heading: "Reservar toma tres minutos",
+    steps: [
+      {
+        runIn: "Eliges",
+        text: "el tratamiento, el dentista o cualquiera disponible, la sede y la hora. Solo ves horas realmente libres.",
+        image: { src: "/media/site/patient-smile-exam.webp", alt: "Paciente sonriendo durante una revisión" },
+      },
+      {
+        runIn: "Confirmas",
+        text: "con tu nombre y tu teléfono. Recibes un código de cita y un enlace para verla, cambiarla o cancelarla.",
+        image: { src: "/media/site/smile-mirror-closeup.webp", alt: "Primer plano de una sonrisa frente a un espejo dental" },
+      },
+      {
+        runIn: "Llegas",
+        text: "y te atendemos a tu hora. Si algo cambia, reprogramas tú mismo hasta 24 horas antes, sin llamadas.",
+        image: { src: "/media/site/clinic-operatory-chair.webp", alt: "Consultorio listo para recibir al paciente" },
+      },
+    ],
+  },
+  testimonial: {
+    image: { src: "/media/stock/aligners-and-case.webp", alt: "Alineadores transparentes junto a su estuche" },
+    detailImage: { src: "/media/stock/aligner-being-placed.webp", alt: "Persona colocándose un alineador" },
+  },
+  pricing: {
+    heading: "Precios orientativos",
+    note: "Precios desde, en dólares. El presupuesto exacto te lo damos por escrito después de la evaluación, antes de empezar nada.",
+    linkLabel: "Ver todos los precios",
+    image: { src: "/media/stock/woman-smiling-outdoors.webp", alt: "Mujer sonriendo al aire libre" },
+  },
+  locations: {
+    image: { src: "/media/stock/reception-desk.webp", alt: "Recepción luminosa de una clínica" },
+    title: "Ven a vernos",
+    hoursLabel: "Horario",
+  },
+  faq: {
+    heading: "Antes de llamar",
+    facts: [
+      "Puedes cambiar o cancelar tu cita hasta 24 horas antes.",
+      "Aceptamos tarjetas, Yape y Plin. Cuotas sin intereses en tratamientos largos.",
+      "Urgencias el mismo día: llámanos o escríbenos por WhatsApp.",
+    ],
+    linkLabel: "Ver todas las preguntas",
+    tallImage: { src: "/media/stock/patient-relaxed-exam.webp", alt: "Paciente tranquila durante una revisión" },
+    squareImage: { src: "/media/stock/bamboo-toothbrushes.webp", alt: "Cepillos de dientes de bambú" },
+    limit: 5,
+  },
+  cta: {
+    heading: "Tu próxima hora libre te espera",
+    text: "Elige el día y la hora en línea. Si prefieres hablar con alguien antes, escríbenos por WhatsApp: respondemos el mismo día.",
+    image: { src: "/media/site/clinic-operatory-wide.webp", alt: "Consultorio amplio de Lumina Dental con luz natural" },
+  },
+};
+
+export const seedPages: { slug: string; title: string; sections: unknown; seo: { title?: string; description?: string } }[] = [
+  { slug: "inicio", title: "Inicio", sections: seedHome, seo: {} },
+];

@@ -3,6 +3,7 @@ import { NavigationMenu as Nav } from "radix-ui";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { SiteShell } from "@/lib/content/types";
+import { HeaderShell } from "./header-shell";
 import { MobileMenu } from "./mobile-menu";
 import { NavLink } from "./nav-link";
 import { ServicesMenu } from "./services-menu";
@@ -12,7 +13,7 @@ function AnnouncementBar({ shell }: { shell: SiteShell }) {
   const a = shell.settings.announcement;
   if (!a.enabled || !a.text) return null;
   return (
-    <div data-field="brand" className="bg-brand text-brand-ink">
+    <div data-field="brand" data-announcement className="bg-brand text-brand-ink">
       <p className="page-gutter flex min-h-10 flex-wrap items-center gap-x-3 py-2 text-small">
         <span>{a.text}</span>
         {a.href && a.linkLabel ? (
@@ -46,9 +47,9 @@ export function SiteHeader({ shell }: { shell: SiteShell }) {
         {labels.skipToContent}
       </a>
       <AnnouncementBar shell={shell} />
-      <header className="sticky top-0 z-40 bg-paper text-ink">
+      <HeaderShell>
         <Nav.Root aria-label={labels.primaryNavLabel} className="relative">
-          <div className="page-gutter flex h-16 items-center gap-8 lg:h-[4.5rem]">
+          <div className="page-gutter flex h-(--header-h) items-center gap-8">
             <Link
               href="/"
               className="mr-auto font-display text-[1.375rem] leading-none tracking-[-0.02em] lg:text-[1.5rem]"
@@ -100,7 +101,7 @@ export function SiteHeader({ shell }: { shell: SiteShell }) {
             </div>
           ) : null}
         </Nav.Root>
-      </header>
+      </HeaderShell>
     </>
   );
 }

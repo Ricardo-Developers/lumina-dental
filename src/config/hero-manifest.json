@@ -1,0 +1,20 @@
+{
+  "version": "v1",
+  "source": "hero-frames",
+  "desktop": {
+    "count": 134,
+    "width": 1600,
+    "height": 900,
+    "bytes": 6631282,
+    "path": "/hero/v1/desktop",
+    "blurDataURL": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAwCdASoYAA4APu1iqk4ppaQiMAgBMB2JZQAASoLwyHMGvXmIwqAA/skXSPiSDFujLqKkCe5Yy6xhxd0DjrGKF5uHArthl0MQ+cwN3Pcw9bN4mzNQOoDYh12DUaPF/NjG1QYUDAAAAA=="
+  },
+  "mobile": {
+    "count": 90,
+    "width": 720,
+    "height": 1260,
+    "bytes": 3393604,
+    "path": "/hero/v1/mobile",
+    "blurDataURL": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAACQBQCdASoYACoAPu1wrFKppiOipWsxMB2JZwDMWd0LUqxsl0/WitJxHbmjQTcBUeTMu3EIQAD+3n8vz2+WSLzDXT35YEIrYdtq40H88Y8Loen+Wmq7HEESob/MU/Qccge+tZ+/jD2e4yGmUr/EaMULb/RDkSl/eITSy8nWn8iCPhJqlaL/vFhTVCNkhpMn17xtaiRn4c0vc4earM3NtwNwSkIyuBK8QNC7Rhs89YirgvMavQHWwwB0Xwj1d1DCUOmcAAAA"
+  }
+}

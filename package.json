@@ -13,7 +13,8 @@
     "test:watch": "vitest",
     "db:build": "tsx scripts/build-db.ts",
     "db:seed": "tsx scripts/seed-db.ts",
-    "seed:admin": "tsx scripts/seed-admin.ts"
+    "seed:admin": "tsx scripts/seed-admin.ts",
+    "build:hero": "node scripts/build-hero-frames.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

@@ -76,6 +76,11 @@ export const seedSettings: SiteSettings = {
     dismissAnnouncement: "Ocultar aviso",
     weekdaysShort: ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"],
     rangeSeparator: "a",
+    nextSlot: "Próxima hora libre",
+    nextSlotNone: "Ver horas disponibles",
+    today: "hoy",
+    tomorrow: "mañana",
+    weekdaysLong: ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"],
   },
 };
 

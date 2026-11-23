@@ -115,6 +115,25 @@
 
   /* Barra inferior móvil (se reserva espacio para que no tape el contenido) */
   --mobile-bar: 4.5rem;
+  /* Alto de la cabecera fija (la portada se mete debajo de ella) */
+  --header-h: 4rem;
+  /* Alto del aviso superior (lo afina el navegador; esto es la estimación inicial) */
+  --announce-h: 0px;
+}
+
+:root:has([data-announcement]) {
+  --announce-h: 3.5rem;
+}
+@media (min-width: 48rem) {
+  :root:has([data-announcement]) {
+    --announce-h: 2.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --header-h: 4.5rem;
+  }
 }
 
 @theme inline {
@@ -204,6 +223,11 @@
   @media (min-width: 48rem) {
     html {
       scroll-padding-bottom: 1rem;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
     }
   }
   body {

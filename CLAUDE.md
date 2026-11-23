@@ -80,6 +80,7 @@ El avance está en `PLAN.md`, las decisiones en `DECISIONES.md` y el diseño en 
 ## Trucos del entorno
 - Si un cambio en `globals.css` no aparece en el navegador, reinicia el servidor de desarrollo: el compilador de Tailwind a veces se queda con una copia vieja.
 - La vista previa del navegador integrado usa `.claude/launch.json` con `--prefix ~/Developer/lumina-dental`.
+- El contenido de las páginas pasa por `withDefaults` (semilla como respaldo): un dato ausente o de una versión anterior nunca rompe la página.
 - Contenido en caché (`use cache` + `cacheTag`): un cambio hecho directo en la base no aparece hasta revalidar la etiqueta o reiniciar el servidor. El panel invalidará `site` / `page:<slug>` / `availability` al guardar.
 - Contenido: los componentes reciben todo por props desde `getSiteShell()` (`src/lib/content/site.ts`). Para un texto nuevo, agrégalo a los tipos y a la semilla, nunca al JSX.
 
@@ -87,4 +88,5 @@ El avance está en `PLAN.md`, las decisiones en `DECISIONES.md` y el diseño en 
 Compilar no es verificar. Abre el sitio, recorre los flujos y míralo en teléfono, tablet y computadora antes de dar algo por terminado.
 
 ## Commits
+Antes de cada commit: `npm run typecheck`, `npm run lint` y `npm run build` deben terminar con código 0 (revisar el código de salida, no solo la salida filtrada).
 Uno al cerrar cada fase. No subir a GitHub ni publicar sin preguntar.

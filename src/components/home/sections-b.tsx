@@ -13,6 +13,7 @@ import type { HomeContent } from "@/lib/content/types";
 export function TeamSection({ content, dentists }: { content: HomeContent["team"]; dentists: DentistCard[] }) {
   return (
     <section aria-labelledby="inicio-equipo" className="page-gutter py-(--section)">
+      <div className="page-container">
       <h2 id="inicio-equipo" className="text-head leading-none">
         {content.heading}
       </h2>
@@ -63,84 +64,77 @@ export function TeamSection({ content, dentists }: { content: HomeContent["team"
           </dl>
         </div>
       </div>
-    </section>
-  );
-}
-
-type StepContent = HomeContent["howItWorks"]["steps"][number];
-
-function Step({ step, className }: { step: StepContent; className?: string }) {
-  return (
-    <p className={className}>
-      <strong className="font-medium">{step.runIn}</strong> {step.text}
-    </p>
-  );
-}
-
-/**
- * Cómo reservar: "Photographs down a diagonal". Tres fotos de tamaños
- * distintos que bajan en diagonal; cada texto abre con una frase que da
- * el orden (sin numeraciones).
- */
-export function HowItWorksSection({ content }: { content: HomeContent["howItWorks"] }) {
-  const [a, b, c] = content.steps;
-  if (!a || !b || !c) return null;
-
-  return (
-    <section aria-labelledby="inicio-como" className="page-gutter py-(--section)">
-      <div className="grid grid-cols-12 gap-x-4 gap-y-6">
-        {/* Primera etapa + titular */}
-        <div className="col-span-12 md:col-span-4">
-          <MediaImage image={a.image} ratio="3/4" sizes="(min-width: 768px) 33vw, 100vw" />
-        </div>
-        <div className="col-span-12 md:col-span-6 md:col-start-6 md:flex md:flex-col md:justify-between lg:col-span-5 lg:col-start-7">
-          <h2 id="inicio-como" className="order-first text-head leading-none max-md:-mt-2 md:mb-10">
-            {content.heading}
-          </h2>
-          <Step step={a} className="max-w-[36ch] md:mb-auto" />
-        </div>
-
-        {/* Segunda etapa: cuadrada, más abajo y más a la derecha */}
-        <div className="col-span-8 col-start-5 mt-10 md:col-span-3 md:col-start-6 md:mt-[140px]">
-          <MediaImage image={b.image} ratio="1/1" sizes="(min-width: 768px) 25vw, 66vw" />
-        </div>
-        <Step step={b} className="col-span-12 max-w-[36ch] md:col-span-3 md:col-start-9 md:mt-[140px]" />
-
-        {/* Tercera etapa: horizontal, al final de la diagonal; el texto a su izquierda */}
-        <Step step={c} className="col-span-12 max-w-[36ch] md:col-span-3 md:col-start-5 md:row-start-4 md:mt-[100px] md:self-start md:text-right" />
-        <div className="col-span-10 mt-10 md:col-span-5 md:col-start-8 md:row-start-4 md:mt-[100px]">
-          <MediaImage image={c.image} ratio="16/10" sizes="(min-width: 768px) 42vw, 80vw" />
-        </div>
       </div>
     </section>
   );
 }
 
 /**
- * Testimonio: "Portrait and offset quotation". Una foto vertical del
- * tratamiento (nunca la cara de un desconocido presentada como el paciente)
- * y la cita, desplazada hacia abajo; una foto pequeña de detalle debajo.
+ * Cómo reservar: tres columnas iguales, una por paso. Cada una con foto
+ * vertical y su texto, que abre con el verbo que da el orden.
  */
-export function TestimonialSection({ content, testimonial }: { content: HomeContent["testimonial"]; testimonial: Testimonial | undefined }) {
-  if (!testimonial) return null;
+export function HowItWorksSection({ content }: { content: HomeContent["howItWorks"] }) {
   return (
-    <section className="page-gutter py-(--section)">
-      <div className="grid grid-cols-12 gap-x-4 gap-y-8">
-        <div className="col-span-9 md:col-span-4 md:col-start-2">
-          <MediaImage image={content.image} ratio="3/4" sizes="(min-width: 768px) 33vw, 75vw" />
+    <section aria-labelledby="inicio-como" className="page-gutter py-(--section)">
+      <div className="page-container">
+        <h2 id="inicio-como" className="max-w-[16ch] text-head leading-none">
+          {content.heading}
+        </h2>
+        <ol className="mt-12 grid gap-10 md:mt-16 md:grid-cols-3 md:gap-6 lg:gap-8">
+          {content.steps.map((step) => (
+            <li key={step.runIn}>
+              <MediaImage image={step.image} ratio="4/5" sizes="(min-width: 768px) 33vw, 100vw" />
+              <p className="mt-5 max-w-[34ch]">
+                <strong className="block text-sub font-display font-normal leading-tight tracking-[-0.02em]">{step.runIn}</strong>
+                <span className="mt-2 block">{step.text}</span>
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Testimonios: sobre un paso de tono, una cita grande a la izquierda y las
+ * demás a la derecha. Sin fotos: una cara o un producto ajeno junto a una
+ * opinión sería engañoso.
+ */
+export function TestimonialSection({ content, testimonials }: { content: HomeContent["testimonial"]; testimonials: Testimonial[] }) {
+  const [main, ...rest] = testimonials;
+  if (!main) return null;
+  return (
+    <section aria-labelledby="inicio-testimonios" className="page-gutter bg-paper-2 py-(--section)">
+      <div className="page-container">
+        <h2 id="inicio-testimonios" className="max-w-[18ch] text-head leading-none">
+          {content.heading}
+        </h2>
+        <div className="mt-12 grid gap-12 md:mt-16 md:grid-cols-12 md:gap-8">
+          <figure className="md:col-span-7">
+            <blockquote className="text-lead leading-[1.25] tracking-[-0.015em]">
+              <p>{main.quote}</p>
+            </blockquote>
+            <figcaption className="mt-6">
+              <span className="block font-medium">{main.author}</span>
+              <span className="block text-ink-soft">{main.context}</span>
+            </figcaption>
+          </figure>
+          {rest.length > 0 ? (
+            <div className="space-y-10 md:col-span-4 md:col-start-9">
+              {rest.slice(0, 2).map((t) => (
+                <figure key={t.id}>
+                  <blockquote>
+                    <p className="leading-relaxed">{t.quote}</p>
+                  </blockquote>
+                  <figcaption className="mt-3 text-small">
+                    <span className="font-medium">{t.author}</span> <span className="text-ink-soft">· {t.context}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          ) : null}
         </div>
-        <figure className="col-span-12 md:col-span-6 md:col-start-7 md:mt-[120px]">
-          <blockquote className="max-w-[26ch] text-lead leading-[1.2] tracking-[-0.015em]">
-            <p>{testimonial.quote}</p>
-          </blockquote>
-          <figcaption className="mt-8">
-            <span className="block font-medium">{testimonial.author}</span>
-            <span className="block text-ink-soft">{testimonial.context}</span>
-          </figcaption>
-          <div className="mt-12 ml-auto w-[44%] md:mt-24 md:ml-[50%] md:w-1/3">
-            <MediaImage image={content.detailImage} ratio="1/1" sizes="(min-width: 768px) 16vw, 44vw" />
-          </div>
-        </figure>
       </div>
     </section>
   );

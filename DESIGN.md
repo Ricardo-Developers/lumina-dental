@@ -95,9 +95,18 @@ Titulares de dos líneas como máximo en cualquier ancho. Alineación a la izqui
 - **Teléfono:** menú lateral (Radix Dialog: foco atrapado, Escape, bloqueo de scroll) + barra inferior fija con Llamar, WhatsApp y Reservar (56 px de alto, área segura del iPhone).
 - **Pie:** "el reverso de la tarjeta": panel claro con festón superior sobre el campo verde, sedes con "Abierto ahora" en vivo, servicios, legales y el nombre corto a todo lo ancho (tamaño calculado por número de letras).
 
-## 5c. Inicio (fase 3)
-- Portada: secuencia de fotogramas en canvas (2 pantallas en escritorio, 1,8 en teléfono). Texto en tinta (el blanco no alcanza AA sobre este video) con velo claro solo bajo el texto.
-- Secciones: intro (párrafo a la derecha, foto colgante) · servicios (tabla empujada a la derecha) · tecnología (primer plano con ficha) · equipo (clip + campo verde + datos) · cómo reservar (fotos en diagonal) · testimonio (foto del tratamiento, nunca la cara de un desconocido) · precios (carta) · sedes (tarjetas sobre foto) · preguntas (campo verde, `<details>`) · cierre (foto con texto a la derecha).
+## 5c. Inicio (rediseño tras revisión del cliente)
+El cliente vio la página en una pantalla de ~2000 px y la percibió desordenada: secciones sin título y composiciones asimétricas que en pantallas anchas dejaban huecos. Se corrigió así:
+- **Ancho máximo** `.page-container` de 90 rem: todo el contenido (salvo fotos a sangre) queda centrado.
+- **Toda sección tiene título visible.**
+- **Portada luminosa:** video nítido sin velos arriba; abajo una franja sólida esmalte con el titular grande (hasta 120 px) y la acción. La franja da el contraste.
+- Intro: título + párrafo en dos columnas y una foto panorámica debajo.
+- Servicios: título a todo lo ancho; columna izquierda fija (texto, enlace, foto) mientras se recorre la lista con precio "desde" y duración.
+- Tecnología: primer plano con ficha verde. Equipo: clip en bucle + campo verde con especialistas + datos.
+- Cómo reservar: tres columnas iguales (foto vertical + verbo + texto).
+- Testimonios: sobre `--paper-2`, una cita grande y dos pequeñas, sin fotos.
+- Precios sale de Inicio (los servicios ya muestran el precio "desde"); vive en `/precios`.
+- Sedes: título visible y tarjetas de visita sobre la foto. Preguntas en campo verde. Cierre con foto y texto a la derecha.
 
 ## 6. Movimiento
 - Duraciones: 160 ms (respuesta a un toque), 240 ms (aparecer), 600 ms (entrada de sección), 1600 ms (crossfade).

@@ -160,8 +160,8 @@ export type HomeContent = {
     nextSlotService: string;
     imageAlt: string;
   };
-  intro: { text: string; note: string; image: ImageRef };
-  services: { heading: string; tableLabel: string; linkLabel: string; durationUnit: string; fromLabel: string; image: ImageRef };
+  intro: { heading: string; text: string; note: string; image: ImageRef };
+  services: { heading: string; text: string; tableLabel: string; linkLabel: string; durationUnit: string; fromLabel: string; image: ImageRef };
   technology: {
     heading: string;
     background: ImageRef;
@@ -178,7 +178,7 @@ export type HomeContent = {
     linkLabel: string;
   };
   howItWorks: { heading: string; steps: { runIn: string; text: string; image: ImageRef }[] };
-  testimonial: { image: ImageRef; detailImage: ImageRef };
+  testimonial: { heading: string };
   pricing: { heading: string; note: string; linkLabel: string; image: ImageRef };
   locations: { image: ImageRef; title: string; hoursLabel: string };
   faq: { heading: string; facts: string[]; linkLabel: string; tallImage: ImageRef; squareImage: ImageRef; limit: number };

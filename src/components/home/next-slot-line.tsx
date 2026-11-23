@@ -49,9 +49,11 @@ export function NextSlotLine({ slot, serviceSlug, timeZone, labels }: Props) {
 
   return (
     <Link href={href} className="group inline-flex min-h-11 items-center gap-3 underline-offset-4">
-      <span aria-hidden className="size-2 shrink-0 rounded-full bg-brand" />
       <span className="leading-snug">
-        <span className="text-ink-soft">{labels.nextSlot} </span>
+        <span className="text-ink-soft">
+          <span aria-hidden className="mr-2 inline-block size-2 rounded-full bg-brand align-middle" />
+          {labels.nextSlot}{" "}
+        </span>
         <span className="whitespace-nowrap font-medium group-hover:underline">
           {day ? `${day} ` : ""}
           <span className="tabular">{slot.time}</span> · {slot.locationName}

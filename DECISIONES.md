@@ -44,3 +44,6 @@ Una línea por decisión: qué se decidió y por qué.
 - 2026-11-23 · Escala tipográfica de seis escalones (display, head, lead, sub, body, small): el inspector de design-taste contó 20 tamaños; quedaron 11 incluidos los de botones y el nombre del pie.
 - 2026-11-23 · Excepciones defendidas del inspector: velos bajo texto sobre foto (degradado neutro permitido), sombras solo en lo que flota (cabecera fija, barra móvil, menú) y el titular de la portada fijo sobre el video (es el recorrido de la portada, limitado a 2 pantallas).
 - 2026-11-23 · Animaciones de entrada por sección se dejan para la fase 8 (orden de trabajo: revisar → animar).
+- 2026-11-23 · Rediseño de Inicio tras la revisión del cliente: ancho máximo de 90 rem, título visible en cada sección, portada luminosa con franja sólida (sin velos), servicios con columna fija, pasos en tres columnas y testimonios sin fotos. Las composiciones muy asimétricas se leían como desorden en pantallas anchas.
+- 2026-11-23 · Se quitó la foto de stock con la marca "CANDID" visible: no se muestran marcas ajenas en el sitio.
+- 2026-11-23 · Precios sale de Inicio: repetía la lista de servicios. Queda para la página /precios.

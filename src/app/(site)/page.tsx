@@ -1,7 +1,7 @@
 import { HomeHero } from "@/components/home/home-hero";
 import { IntroSection, ServicesSection, TechnologySection } from "@/components/home/sections-a";
 import { HowItWorksSection, TeamSection, TestimonialSection } from "@/components/home/sections-b";
-import { CtaSection, FaqSection, LocationsSection, PricingSection } from "@/components/home/sections-c";
+import { CtaSection, FaqSection, LocationsSection } from "@/components/home/sections-c";
 import { getDentistCards, getFaqs, getHomeContent, getTestimonials } from "@/lib/content/home";
 import { getSiteShell } from "@/lib/content/site";
 
@@ -24,8 +24,7 @@ export default async function HomePage() {
       <TechnologySection content={home.technology} serviceSlug={home.hero.nextSlotService} />
       <TeamSection content={home.team} dentists={dentists} />
       <HowItWorksSection content={home.howItWorks} />
-      <TestimonialSection content={home.testimonial} testimonial={testimonials[0]} />
-      <PricingSection content={home.pricing} categories={categories} services={services} settings={settings} />
+      <TestimonialSection content={home.testimonial} testimonials={testimonials} />
       <LocationsSection content={home.locations} locations={locations} settings={settings} />
       <FaqSection content={home.faq} faqs={faqs} settings={settings} />
       <CtaSection content={home.cta} settings={settings} />

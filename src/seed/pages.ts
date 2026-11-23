@@ -13,17 +13,19 @@ export const seedHome: HomeContent = {
     imageAlt: "Consultorio de Lumina Dental: sillón dental junto a una ventana grande con luz de día",
   },
   intro: {
+    heading: "Una clínica hecha de luz",
     text: "Lima pasa ocho meses bajo un cielo gris. Aquí no hay zonas de sombra: ves tus radiografías, entiendes tu plan y conoces el precio antes de empezar.",
     note: "Primera evaluación de 45 minutos, con fotos y plan por escrito. Atendemos a adultos y a niños desde los 2 años.",
-    image: { src: "/media/site/clinic-operatory-window.webp", alt: "Sillón dental frente a la ventana del consultorio" },
+    image: { src: "/media/stock/operatory-wood-floor.webp", alt: "Consultorio dental blanco y luminoso con piso de madera" },
   },
   services: {
     heading: "Lo que hacemos, explicado sin rodeos",
+    text: "Doce tratamientos, cada uno con su duración y su precio orientativo. Si no sabes cuál necesitas, empieza por una evaluación: sales con un plan por escrito.",
     tableLabel: "Tratamientos",
     linkLabel: "Ver todos los servicios",
     durationUnit: "min",
     fromLabel: "desde",
-    image: { src: "/media/stock/dental-chair-by-window.webp", alt: "Sillón dental junto a una ventana" },
+    image: { src: "/media/site/patient-checkup-blue-gloves.webp", alt: "Revisión dental con guantes azules" },
   },
   technology: {
     heading: "Ves lo mismo que tu dentista",
@@ -76,8 +78,7 @@ export const seedHome: HomeContent = {
     ],
   },
   testimonial: {
-    image: { src: "/media/stock/aligners-and-case.webp", alt: "Alineadores transparentes junto a su estuche" },
-    detailImage: { src: "/media/stock/aligner-being-placed.webp", alt: "Persona colocándose un alineador" },
+    heading: "Lo que cuentan nuestros pacientes",
   },
   pricing: {
     heading: "Precios orientativos",
@@ -87,7 +88,7 @@ export const seedHome: HomeContent = {
   },
   locations: {
     image: { src: "/media/stock/reception-desk.webp", alt: "Recepción luminosa de una clínica" },
-    title: "Ven a vernos",
+    title: "Dos sedes en Lima",
     hoursLabel: "Horario",
   },
   faq: {

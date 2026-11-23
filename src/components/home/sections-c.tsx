@@ -108,14 +108,17 @@ export function LocationsSection({
 }) {
   return (
     <section aria-labelledby="inicio-sedes" className="relative">
+      <div className="page-gutter pt-(--section) pb-10 md:pb-14">
+        <h2 id="inicio-sedes" className="page-container text-head leading-none">
+          {content.title}
+        </h2>
+      </div>
+      <div className="relative">
       <div className="relative h-[70svh] overflow-hidden md:h-[100svh] md:min-h-[44rem]">
         <MediaImage image={content.image} fill sizes="100vw" />
       </div>
       <div className="page-gutter relative -mt-20 md:absolute md:inset-x-0 md:top-15 md:mt-0">
-        <h2 id="inicio-sedes" className="sr-only">
-          {content.title}
-        </h2>
-        <div className="flex flex-col gap-4 md:flex-row md:justify-end">
+        <div className="page-container flex flex-col gap-4 md:flex-row md:justify-end">
           {locations.map((loc) => (
             <article key={loc.slug} className="flex w-full flex-col rounded-md bg-paper p-6 md:w-[22rem] md:p-8">
               <h3 className="text-sub leading-none">
@@ -156,6 +159,7 @@ export function LocationsSection({
           ))}
         </div>
       </div>
+      </div>
     </section>
   );
 }
@@ -168,8 +172,8 @@ export function LocationsSection({
 export function FaqSection({ content, faqs, settings }: { content: HomeContent["faq"]; faqs: Faq[]; settings: SiteSettings }) {
   return (
     <section aria-labelledby="inicio-faq" data-field="brand" className="bg-brand text-brand-ink">
-      <div className="page-gutter grid grid-cols-12 gap-x-4 gap-y-12 pb-(--section) md:pt-0">
-        <div className="relative col-span-12 md:col-span-6 md:col-start-7 md:row-start-1 md:-mt-24 md:mb-20">
+      <div className="page-gutter"><div className="page-container grid grid-cols-12 gap-x-4 gap-y-12 pb-(--section) md:pt-0">
+        <div className="relative col-span-12 pt-(--section) md:col-span-6 md:col-start-7 md:row-start-1 md:mb-20">
           <MediaImage image={content.tallImage} ratio="3/4" sizes="(min-width: 768px) 50vw, 100vw" />
           <div className="absolute -bottom-10 -left-10 hidden w-1/3 md:block">
             <MediaImage image={content.squareImage} ratio="1/1" sizes="16vw" />
@@ -204,7 +208,7 @@ export function FaqSection({ content, faqs, settings }: { content: HomeContent["
             </Link>
           </div>
         </div>
-      </div>
+      </div></div>
     </section>
   );
 }

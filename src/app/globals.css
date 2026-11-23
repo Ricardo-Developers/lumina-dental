@@ -302,6 +302,12 @@
   .page-gutter {
     padding-inline: var(--gutter);
   }
+  /* Ancho máximo del contenido: en pantallas grandes todo queda centrado */
+  .page-container {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+  }
 }
 
 /* Movimiento reducido: sin desplazamientos ni transiciones largas */

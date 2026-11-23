@@ -3,6 +3,8 @@
 Sitio web premium para una clínica dental en Lima, con reservas en línea, panel administrativo y asistente de IA.
 Marca las casillas al terminar cada tarea. Al cerrar una fase se hace un commit.
 
+**Carpeta del proyecto:** `~/Developer/lumina-dental` (fuera de iCloud).
+
 **Datos fijos:** Lumina Dental · "Odontología precisa, trato humano." · Lima, Perú · zona horaria `America/Lima` · moneda USD · español latinoamericano, tono cálido.
 
 ---
@@ -19,10 +21,11 @@ Marca las casillas al terminar cada tarea. Al cerrar una fase se hace un commit.
 - [x] Commit "fase 0"
 
 ## Fase 1. Diseño
-- [ ] Dirección visual con design-taste-frontend + ui-ux-pro-max (`DESIGN.md`)
-- [ ] Tokens en variables CSS: un color de marca, un acento, neutros tintados, contraste AA
-- [ ] Tipografía con carácter (nada de Inter/Roboto como protagonistas)
-- [ ] shadcn/ui instalado y restilizado con los tokens
+- [x] Dirección visual con design-taste-frontend + ui-ux-pro-max (`DESIGN.md`)
+- [x] Tokens en variables CSS: un color de marca, un acento, neutros tintados, contraste AA
+- [x] Tipografía con carácter: Clash Grotesk + Satoshi en `src/fonts`
+- [x] shadcn/ui (Radix) instalado; botón restilizado · [ ] resto de componentes al usarlos
+- [ ] Ver el muestrario `/sistema` en teléfono, tablet y computadora
 - [ ] Estructura global: cabecera, menú de servicios, aviso superior, pie, barra inferior móvil
 - [ ] Optimizar fotos de `assets-source/` hacia `public/` con script
 - [ ] Revisión con impeccable (critique/audit) · commit
@@ -30,7 +33,7 @@ Marca las casillas al terminar cada tarea. Al cerrar una fase se hace un commit.
 ## Fase 2. Datos
 - [x] Proyecto gratis de Supabase `lumina-dental` creado (ref `njmolsoodlhiuacuegjo`, us-east-1, Postgres 17)
 - [x] URL y clave pública en `.env.local`
-- [ ] Pedirte la clave secreta (`SUPABASE_SECRET_KEY`) y que la pegues en `.env.local`
+- [x] Clave secreta (`SUPABASE_SECRET_KEY`) en `.env.local`, verificada contra Supabase
 - [ ] Migraciones: sedes, dentistas, servicios, horarios, bloqueos, feriados, pacientes, citas, contenido del sitio, usuarios y roles, mensajes, registro de actividad
 - [ ] RLS en todas las tablas; la web pública nunca lee citas ni pacientes
 - [ ] Restricción de exclusión en Postgres + función transaccional para reservar

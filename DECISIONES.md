@@ -13,3 +13,11 @@ Una línea por decisión: qué se decidió y por qué.
 - 2026-11-23 · Los fotogramas de portada ya vienen extraídos del video original (134 para computadora y 90 para teléfono). Se usarán como fuente y el script de extracción quedará listo por si se cambia el video.
 - 2026-11-23 · Supabase en `us-east-1` (Virginia): es la región por defecto de las funciones de Vercel, así servidor y base de datos quedan cerca.
 - 2026-11-23 · Claves nuevas de Supabase (`sb_publishable_…` y `sb_secret_…`) en vez de `anon`/`service_role`: Supabase las recomienda y se pueden rotar por separado. Variables: `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` y `SUPABASE_SECRET_KEY`.
+- 2026-11-23 · Proyecto movido a `~/Developer/lumina-dental`: el Escritorio y Documentos se sincronizan con iCloud y, con el disco al 99 %, iCloud vaciaba `node_modules` y las herramientas se colgaban. El respaldo será git/GitHub.
+- 2026-11-23 · Dirección visual "The place carries it" (design-taste-frontend, semilla 1547439139): el video del consultorio es el argumento; detalle en `DESIGN.md`.
+- 2026-11-23 · Paleta verde botella `#133621` + dorado `#E9C85A` sobre fondo claro "esmalte" `#F3F4EF` (no toda la página en verde): la marca es luz y el video es luminoso. 22 pares de color medidos, todos AA.
+- 2026-11-23 · Se descarta la paleta azul y las fuentes redondeadas que propuso ui-ux-pro-max: contradicen el brief ("nada de azul hospital"); se adoptan sus reglas de accesibilidad.
+- 2026-11-23 · Clash Grotesk (titulares) + Satoshi (texto y panel), alojadas en el proyecto con `next/font/local`: sin peticiones externas, sin saltos de diseño; Satoshi da mejor lectura a tamaños pequeños.
+- 2026-11-23 · shadcn/ui sobre Radix (preset Nova, iconos Lucide): la base más probada en accesibilidad de teclado y lectores de pantalla, clave para el calendario de reservas.
+- 2026-11-23 · Botones en forma de píldora, 48 px de alto (mínimo 44 px táctil); fotos con esquinas rectas; paneles con 6 px de radio.
+- 2026-11-23 · Muestrario interno en `/sistema` (solo en desarrollo, 404 en producción) para revisar tokens y componentes en el navegador.

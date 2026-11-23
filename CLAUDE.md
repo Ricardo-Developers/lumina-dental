@@ -1,7 +1,9 @@
 # Lumina Dental
 
 Sitio web premium de una clínica dental en Lima (marca de ejemplo), con reservas en línea, panel administrativo y asistente de IA.
-El avance está en `PLAN.md` y las decisiones en `DECISIONES.md`. Léelos al empezar una sesión nueva.
+El avance está en `PLAN.md`, las decisiones en `DECISIONES.md` y el diseño en `DESIGN.md`. Léelos al empezar una sesión nueva.
+
+**Ubicación:** `~/Developer/lumina-dental`. No mover a Escritorio ni Documentos: se sincronizan con iCloud y el disco está casi lleno, lo que vacía `node_modules` y cuelga las herramientas.
 
 @AGENTS.md
 
@@ -33,10 +35,12 @@ El avance está en `PLAN.md` y las decisiones en `DECISIONES.md`. Léelos al emp
 | `npm run start` | Sirve la versión compilada en el puerto 3700 |
 | `npm run lint` | Revisa el estilo del código |
 | `npm run typecheck` | Revisa los tipos de TypeScript |
+| http://localhost:3700/sistema | Muestrario del sistema de diseño (solo en desarrollo) |
 
 (Se irán sumando: pruebas, semillas, creación del primer usuario, fotogramas de portada, modelos de IA.)
 
 ## Carpetas
+- `src/fonts/` fuentes alojadas · `src/config/fonts.ts` familias disponibles
 - `src/app/` páginas y rutas · `src/components/` componentes · `src/lib/` lógica (reservas, supabase, contenido)
 - `supabase/` migraciones y `setup.sql` · `scripts/` utilidades · `tests/` pruebas
 - `assets-source/` materiales originales del cliente. **No va al repositorio.** Los optimizados van a `public/`.

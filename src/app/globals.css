@@ -1,26 +1,247 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
+/* El modo oscuro se activa con la clase .dark (solo el panel lo usa). */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * TOKENS DE LUMINA DENTAL
+ * Estos son los valores por defecto. En producción, <ThemeStyle> los
+ * sobrescribe con los colores guardados en la base de datos (editables
+ * desde el panel). Ver DESIGN.md para el porqué de cada valor.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Marca */
+  --brand: #133621;          /* verde botella */
+  --brand-ink: #f3f4ef;      /* texto sobre verde */
+  --brand-muted: #b9c7bc;    /* texto secundario sobre verde */
+  --gold: #e9c85a;           /* acento dorado */
+  --gold-ink: #10231a;       /* texto sobre dorado */
+
+  /* Neutros tintados de verde */
+  --paper: #f3f4ef;          /* fondo "esmalte" */
+  --paper-2: #e7eae2;        /* un paso de tono */
+  --paper-3: #dce0d6;        /* dos pasos */
+  --ink: #10231a;            /* texto corrido */
+  --ink-soft: #4a5a51;       /* texto secundario */
+  --line: #7d8a81;           /* solo bordes de campos y tablas */
+  --danger: #a3271b;
+
+  /* Velo para texto sobre fotos */
+  --scrim: rgb(8 18 13 / 0.5);
+
+  /* Roles que usa shadcn/ui */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper-2);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-ink);
+  --secondary: var(--paper-2);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-2);
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--paper-3);
+  --accent-foreground: var(--ink);
+  --destructive: var(--danger);
+  --border: var(--paper-3);
+  --input: var(--line);
+  --ring: var(--brand);
+  --chart-1: #133621;
+  --chart-2: #4f8a63;
+  --chart-3: #e9c85a;
+  --chart-4: #8a9a8f;
+  --chart-5: #a3271b;
+  --sidebar: var(--paper-2);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: var(--brand-ink);
+  --sidebar-accent: var(--paper-3);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--paper-3);
+  --sidebar-ring: var(--brand);
+
+  /* Forma */
+  --radius: 0.375rem;        /* 6 px: paneles y campos */
+
+  /* Tipografía (las familias llegan desde next/font en layout.tsx) */
+  --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
+  --step-display: clamp(2.75rem, 1.6rem + 4.6vw, 6rem);
+
+  /* Espacio */
+  --gutter: clamp(1rem, 5vw, 4.5rem);
+  --section: clamp(5rem, 3rem + 9vw, 12.5rem);
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --dur-tap: 160ms;
+  --dur-in: 240ms;
+  --dur-section: 600ms;
+  --dur-fade: 1600ms;
+
+  /* Barra inferior móvil (se reserva espacio para que no tape el contenido) */
+  --mobile-bar: 4.5rem;
+}
+
+/* Modo oscuro del panel administrativo */
+.dark {
+  --brand: #8fc2a0;
+  --brand-ink: #0d1712;
+  --paper: #0d1712;
+  --paper-2: #16241c;
+  --paper-3: #1e2f25;
+  --ink: #e8ece4;
+  --ink-soft: #a2b0a6;
+  --line: #4c5d53;
+  --danger: #f0857a;
+  --chart-1: #8fc2a0;
+  --chart-2: #4f8a63;
+  --chart-4: #6b7c71;
+  --chart-5: #f0857a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Colores propios de Lumina disponibles como utilidades (bg-brand, text-ink...) */
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-muted: var(--brand-muted);
+  --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-danger: var(--danger);
+
+  --font-sans: var(--font-text);
+  --font-heading: var(--font-display);
+  --font-display: var(--font-display);
+
+  --text-small: var(--step-small);
+  --text-body: var(--step-body);
+  --text-lead: var(--step-lead);
+  --text-head: var(--step-head);
+  --text-display: var(--step-display);
+
+  --ease-out-soft: var(--ease-out);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-size: var(--step-body);
+    line-height: 1.55;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display), system-ui, sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--gold);
+    color: var(--gold-ink);
+  }
+  /* Foco visible: verde sobre claro; dorado dentro de campos verdes */
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+  [data-field="brand"] :focus-visible {
+    outline-color: var(--gold);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  img,
+  video,
+  canvas {
+    display: block;
+    max-width: 100%;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .page-gutter {
+    padding-inline: var(--gutter);
+  }
+}
+
+/* Movimiento reducido: sin desplazamientos ni transiciones largas */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

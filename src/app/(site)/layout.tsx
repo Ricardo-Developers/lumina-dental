@@ -1,4 +1,5 @@
 import { MobileBar } from "@/components/site/mobile-bar";
+import { RevealController } from "@/components/site/reveal-controller";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { getCurrentYear, getSiteShell } from "@/lib/content/site";
@@ -15,6 +16,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
       </main>
       <SiteFooter shell={shell} year={year} />
       <MobileBar shell={shell} />
+      <RevealController />
     </>
   );
 }

@@ -20,7 +20,8 @@ export function HeaderShell({ children }: { children: React.ReactNode }) {
     let raf = 0;
     const update = () => {
       raf = 0;
-      const hero = document.getElementById("portada");
+      // Transparente solo mientras el VIDEO está bajo la cabecera (no la franja)
+      const hero = document.querySelector("[data-hero-media]");
       const headerBottom = header.getBoundingClientRect().bottom;
       setOverHero(hero ? hero.getBoundingClientRect().bottom > headerBottom + 1 : false);
       setScrolled(window.scrollY > 4);

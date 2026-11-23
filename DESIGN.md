@@ -114,6 +114,13 @@ El cliente vio la página en una pantalla de ~2000 px y la percibió desordenada
 - Solo `transform` y `opacity`. Entradas escalonadas de 60–90 ms (titular → texto → foto), subiendo 16–24 px.
 - `prefers-reduced-motion`: sin desplazamientos; la portada queda como imagen fija y el scroll es normal.
 
+### Capa de movimiento (implementada)
+- Entradas al hacer scroll: `[data-reveal]` (títulos, textos, tarjetas) suben 20 px con opacidad en 600 ms; `[data-reveal="image"]` se descubre como cortina (`clip-path`, 900 ms, `--ease-in-out`) con un leve acercamiento de 1,06 a 1. Escalonado de 70 ms por sección (máx. 5 pasos). Una sola vez.
+- `<RevealController>` (en el layout del sitio) activa `html[data-motion="on"]` solo tras la hidratación y sin movimiento reducido; revela lo que está en pantalla y lo que ya quedó arriba (saltos con Fin o enlaces internos nunca dejan contenido invisible). Sin JavaScript todo se ve.
+- Portada: `.hero-rise` (CSS puro, 700 ms) en el titular y la columna derecha (+200 ms).
+- Fotos con respuesta al cursor `.photo-hover` (escala 1.03, solo con ratón).
+- Movimiento firma: video controlado por scroll. Imagen en movimiento: clip del equipo.
+
 ## 7. Reglas de uso (ui-ux-pro-max)
 - Contraste AA (4.5:1 en texto, 3:1 en elementos no textuales y foco).
 - Foco visible de 2 px con 2 px de separación: verde sobre claro, dorado sobre verde.

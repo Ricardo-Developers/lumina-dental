@@ -14,13 +14,15 @@ export function IntroSection({ content }: { content: HomeContent["intro"] }) {
     <section aria-labelledby="inicio-intro" className="page-gutter py-(--section)">
       <div className="page-container">
         <div className="grid gap-6 md:grid-cols-12 md:gap-8">
-          <h2 id="inicio-intro" className="text-head leading-[0.98] md:col-span-5">
+          <h2 id="inicio-intro" data-reveal className="text-head leading-[0.98] md:col-span-5">
             {content.heading}
           </h2>
-          <p className="text-lead leading-[1.3] tracking-[-0.01em] md:col-span-7">{content.text}</p>
+          <p data-reveal className="text-lead leading-[1.3] tracking-[-0.01em] md:col-span-7">{content.text}</p>
         </div>
         <figure className="mt-12 md:mt-16">
-          <MediaImage image={content.image} ratio="21/9" sizes="(min-width: 1440px) 1440px, 100vw" />
+          <div data-reveal="image" className="overflow-hidden">
+            <MediaImage image={content.image} ratio="21/9" sizes="(min-width: 1440px) 1440px, 100vw" />
+          </div>
           <figcaption className="mt-4 max-w-[60ch] text-small text-ink-soft">{content.note}</figcaption>
         </figure>
       </div>
@@ -52,21 +54,21 @@ export function ServicesSection({
   return (
     <section aria-labelledby="inicio-servicios" className="page-gutter pb-(--section)">
       <div className="page-container">
-        <h2 id="inicio-servicios" className="max-w-[22ch] text-head leading-[0.98]">
+        <h2 id="inicio-servicios" data-reveal className="max-w-[22ch] text-head leading-[0.98]">
           {content.heading}
         </h2>
       </div>
       <div className="page-container mt-10 grid gap-12 md:mt-14 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-5">
           <div className="md:sticky md:top-[calc(var(--header-h)+2rem)]">
-            <p className="max-w-[40ch]">{content.text}</p>
+            <p data-reveal className="max-w-[40ch]">{content.text}</p>
             <Link
               href={servicesHref}
               className="mt-6 inline-flex min-h-11 items-center gap-2 font-medium underline-offset-4 hover:underline"
             >
               {content.linkLabel} <ArrowRight aria-hidden className="size-4" />
             </Link>
-            <div className="mt-8 hidden md:block">
+            <div data-reveal="image" className="photo-hover mt-8 hidden overflow-hidden md:block">
               <MediaImage image={content.image} ratio="4/3" sizes="(min-width: 768px) 40vw, 0px" />
             </div>
           </div>
@@ -74,7 +76,7 @@ export function ServicesSection({
 
         <div className="md:col-span-7 lg:col-span-6 lg:col-start-7">
           {groups.map((g, gi) => (
-            <div key={g.slug} className={gi > 0 ? "mt-12" : ""}>
+            <div key={g.slug} data-reveal className={gi > 0 ? "mt-12" : ""}>
               <h3 className="font-sans text-small font-medium tracking-normal text-ink-soft">{g.name}</h3>
               <ul className="mt-2">
                 {g.items.map((s) => (
@@ -125,6 +127,7 @@ export function TechnologySection({ content, serviceSlug }: { content: HomeConte
       <div className="absolute inset-0 grid grid-cols-4 items-end md:items-center md:px-(--gutter)">
         <div
           data-field="brand"
+          data-reveal
           className="col-span-4 flex flex-col gap-4 rounded-t-md bg-brand p-6 text-brand-ink md:col-span-2 md:col-start-2 md:min-h-[52svh] md:rounded-md md:p-7 lg:col-span-1 lg:min-w-[19rem]"
         >
           <h2 id="inicio-tecnologia" className="text-sub leading-none tracking-[-0.03em]">

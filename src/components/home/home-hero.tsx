@@ -34,7 +34,7 @@ export function HomeHero({ content, settings }: { content: HomeContent["hero"]; 
       >
         <div className="sticky top-0 flex h-svh flex-col overflow-hidden bg-paper">
           {/* Video nítido, sin velos: arriba, a todo el ancho */}
-          <div className="relative min-h-0 flex-1 overflow-hidden bg-paper-2">
+          <div data-hero-media className="relative min-h-0 flex-1 overflow-hidden bg-paper-2">
             {/* Primer fotograma: imagen prioritaria (LCP). Vertical en teléfono, horizontal en el resto. */}
             <picture>
               <source media="(max-aspect-ratio: 4/5)" srcSet={first(mobile)} width={mobile.width} height={mobile.height} />
@@ -57,11 +57,14 @@ export function HomeHero({ content, settings }: { content: HomeContent["hero"]; 
             <div className="page-container grid gap-5 md:grid-cols-12 md:items-end md:gap-8">
               <h1
                 id="portada-titulo"
-                className="max-w-[13ch] font-display text-[clamp(2.25rem,9vw,3.25rem)] leading-[0.95] tracking-[-0.04em] text-ink md:col-span-8 md:max-w-[16ch] md:text-[clamp(3.25rem,6.2vw,7.5rem)]"
+                className="hero-rise max-w-[13ch] font-display text-[clamp(2.25rem,9vw,3.25rem)] leading-[0.95] tracking-[-0.04em] text-ink md:col-span-8 md:max-w-[16ch] md:text-[clamp(3.25rem,6.2vw,7.5rem)]"
               >
                 {content.title}
               </h1>
-              <div className="flex flex-col items-start gap-3 md:col-span-4 md:items-end md:gap-4 md:pb-2 md:text-right">
+              <div
+                className="hero-rise flex flex-col items-start gap-3 md:col-span-4 md:items-end md:gap-4 md:pb-2 md:text-right"
+                style={{ "--rise-delay": "200ms" } as React.CSSProperties}
+              >
                 <p className="hidden max-w-[34ch] text-body leading-snug text-ink-soft md:block">{content.subtitle}</p>
                 <Suspense fallback={<span className="block min-h-11" aria-hidden />}>
                   <NextSlotData serviceSlug={content.nextSlotService} settings={settings} />

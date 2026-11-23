@@ -14,13 +14,13 @@ export function TeamSection({ content, dentists }: { content: HomeContent["team"
   return (
     <section aria-labelledby="inicio-equipo" className="page-gutter py-(--section)">
       <div className="page-container">
-      <h2 id="inicio-equipo" className="text-head leading-none">
+      <h2 id="inicio-equipo" data-reveal className="text-head leading-none">
         {content.heading}
       </h2>
-      <p className="mt-6 max-w-[48ch] text-lead leading-snug">{content.lead}</p>
+      <p data-reveal className="mt-6 max-w-[48ch] text-lead leading-snug">{content.lead}</p>
 
       <div className="mt-14 grid grid-cols-12 gap-4 md:mt-18">
-        <div className="relative col-span-12 lg:col-span-8">
+        <div data-reveal="image" className="relative col-span-12 overflow-hidden lg:col-span-8">
           {content.video ? (
             <VideoLoop
               mp4={content.video.mp4}
@@ -37,7 +37,7 @@ export function TeamSection({ content, dentists }: { content: HomeContent["team"
         </div>
 
         <div className="col-span-12 flex flex-col gap-4 lg:col-span-4">
-          <div data-field="brand" className="flex flex-1 flex-col justify-between gap-8 bg-brand p-6 text-brand-ink md:p-8">
+          <div data-field="brand" data-reveal className="flex flex-1 flex-col justify-between gap-8 bg-brand p-6 text-brand-ink md:p-8">
             <ul className="space-y-5">
               {dentists.map((d) => (
                 <li key={d.slug}>
@@ -54,7 +54,7 @@ export function TeamSection({ content, dentists }: { content: HomeContent["team"
               {content.linkLabel} <ArrowRight aria-hidden className="size-4" />
             </Link>
           </div>
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-5 pt-2">
+          <dl data-reveal className="grid grid-cols-2 gap-x-4 gap-y-5 pt-2">
             {content.facts.map((f) => (
               <div key={f.label}>
                 <dt className="text-small text-ink-soft">{f.label}</dt>
@@ -77,13 +77,15 @@ export function HowItWorksSection({ content }: { content: HomeContent["howItWork
   return (
     <section aria-labelledby="inicio-como" className="page-gutter py-(--section)">
       <div className="page-container">
-        <h2 id="inicio-como" className="max-w-[16ch] text-head leading-none">
+        <h2 id="inicio-como" data-reveal className="max-w-[16ch] text-head leading-none">
           {content.heading}
         </h2>
         <ol className="mt-12 grid gap-10 md:mt-16 md:grid-cols-3 md:gap-6 lg:gap-8">
           {content.steps.map((step) => (
-            <li key={step.runIn}>
-              <MediaImage image={step.image} ratio="4/5" sizes="(min-width: 768px) 33vw, 100vw" />
+            <li key={step.runIn} data-reveal className="photo-hover">
+              <div className="overflow-hidden">
+                <MediaImage image={step.image} ratio="4/5" sizes="(min-width: 768px) 33vw, 100vw" />
+              </div>
               <p className="mt-5 max-w-[34ch]">
                 <strong className="block text-sub font-display font-normal leading-tight tracking-[-0.02em]">{step.runIn}</strong>
                 <span className="mt-2 block">{step.text}</span>
@@ -107,11 +109,11 @@ export function TestimonialSection({ content, testimonials }: { content: HomeCon
   return (
     <section aria-labelledby="inicio-testimonios" className="page-gutter bg-paper-2 py-(--section)">
       <div className="page-container">
-        <h2 id="inicio-testimonios" className="max-w-[18ch] text-head leading-none">
+        <h2 id="inicio-testimonios" data-reveal className="max-w-[18ch] text-head leading-none">
           {content.heading}
         </h2>
         <div className="mt-12 grid gap-12 md:mt-16 md:grid-cols-12 md:gap-8">
-          <figure className="md:col-span-7">
+          <figure data-reveal className="md:col-span-7">
             <blockquote className="text-lead leading-[1.25] tracking-[-0.015em]">
               <p>{main.quote}</p>
             </blockquote>
@@ -121,7 +123,7 @@ export function TestimonialSection({ content, testimonials }: { content: HomeCon
             </figcaption>
           </figure>
           {rest.length > 0 ? (
-            <div className="space-y-10 md:col-span-4 md:col-start-9">
+            <div data-reveal className="space-y-10 md:col-span-4 md:col-start-9">
               {rest.slice(0, 2).map((t) => (
                 <figure key={t.id}>
                   <blockquote>

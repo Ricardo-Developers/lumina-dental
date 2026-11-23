@@ -47,3 +47,6 @@ Una línea por decisión: qué se decidió y por qué.
 - 2026-11-23 · Rediseño de Inicio tras la revisión del cliente: ancho máximo de 90 rem, título visible en cada sección, portada luminosa con franja sólida (sin velos), servicios con columna fija, pasos en tres columnas y testimonios sin fotos. Las composiciones muy asimétricas se leían como desorden en pantallas anchas.
 - 2026-11-23 · Se quitó la foto de stock con la marca "CANDID" visible: no se muestran marcas ajenas en el sitio.
 - 2026-11-23 · Precios sale de Inicio: repetía la lista de servicios. Queda para la página /precios.
+- 2026-11-23 · Animaciones de Inicio adelantadas a pedido del cliente: entradas con CSS (transiciones) activadas por un controlador ligero, sin instalar librerías de animación.
+- 2026-11-23 · El controlador de entradas espera a que la página cargue y el navegador quede libre: modificar el HTML antes de la hidratación de React causaba errores.
+- 2026-11-23 · Entradas basadas en scroll (no solo IntersectionObserver): al saltar con Fin o enlaces internos, los elementos ya pasados se revelan; ninguno queda invisible.

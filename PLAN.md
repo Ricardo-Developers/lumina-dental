@@ -58,7 +58,9 @@ Marca las casillas al terminar cada tarea. Al cerrar una fase se hace un commit.
 - [x] Clip del equipo en bucle (pausa fuera de pantalla y con movimiento reducido)
 - [x] Revisión en teléfono, tablet y computadora · impeccable (detector limpio) · design-taste (lint 0 fallos; inspector: solo excepciones defendidas)
 - [x] Commit
-- Pendiente para fase 8: capa de animación (entradas por sección, respuesta en controles) con animate + review-animations
+- [x] Capa de animación de Inicio (skill animate): entradas escalonadas, cortina en fotos, subida del titular, respuesta al cursor
+- [x] Rediseño tras revisión del cliente (títulos visibles, ancho máximo, portada luminosa con franja)
+- Pendiente: que el cliente ejecute /review-animations (solo puede iniciarlo el usuario)
 - Vigilar: una prueba de base de datos falló una vez (sin reproducirse en 5 corridas; probable corte de red)
 
 ## Fase 4. Resto del sitio y SEO

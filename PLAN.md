@@ -28,7 +28,9 @@ Marca las casillas al terminar cada tarea. Al cerrar una fase se hace un commit.
 - [ ] Revisión con impeccable (critique/audit) · commit
 
 ## Fase 2. Datos
-- [ ] Guiarte para crear el proyecto gratis de Supabase y pegar las claves en `.env.local`
+- [x] Proyecto gratis de Supabase `lumina-dental` creado (ref `njmolsoodlhiuacuegjo`, us-east-1, Postgres 17)
+- [x] URL y clave pública en `.env.local`
+- [ ] Pedirte la clave secreta (`SUPABASE_SECRET_KEY`) y que la pegues en `.env.local`
 - [ ] Migraciones: sedes, dentistas, servicios, horarios, bloqueos, feriados, pacientes, citas, contenido del sitio, usuarios y roles, mensajes, registro de actividad
 - [ ] RLS en todas las tablas; la web pública nunca lee citas ni pacientes
 - [ ] Restricción de exclusión en Postgres + función transaccional para reservar

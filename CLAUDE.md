@@ -35,10 +35,14 @@ El avance está en `PLAN.md`, las decisiones en `DECISIONES.md` y el diseño en 
 | `npm run start` | Sirve la versión compilada en el puerto 3700 |
 | `npm run lint` | Revisa el estilo del código |
 | `npm run typecheck` | Revisa los tipos de TypeScript |
+| `npm test` | Pruebas: motor de reservas + base de datos real (usa `.env.local`) |
+| `npm run db:build` | Regenera `supabase/seed.sql` y `supabase/setup.sql` desde migraciones y `src/seed/` |
+| `npm run db:seed` | Carga los datos de ejemplo en Supabase (solo si la base está vacía) |
+| `npm run seed:admin` | Crea el primer usuario del panel (dueño) desde ADMIN_EMAIL/ADMIN_PASSWORD |
 | `npm run build:images` | Optimiza las fotos de `assets-source/` hacia `public/media/` |
 | http://localhost:3700/sistema | Muestrario del sistema de diseño (solo en desarrollo) |
 
-(Se irán sumando: pruebas, semillas, creación del primer usuario, fotogramas de portada, modelos de IA.)
+(Se irán sumando: fotogramas de portada, modelos de IA.)
 
 ## Carpetas
 - `src/fonts/` fuentes alojadas · `src/config/fonts.ts` familias disponibles
@@ -64,6 +68,13 @@ El avance está en `PLAN.md`, las decisiones en `DECISIONES.md` y el diseño en 
 - Evitar: azul de hospital, degradados morado-azul, la misma tarjeta repetida, iconos en cuadritos, emojis como iconos, sombras pesadas, Inter/Roboto protagonistas, frases vacías.
 - Movimiento corto, sin rebotes, respetando `prefers-reduced-motion`.
 - Sin rayas largas (—) en los textos.
+
+## Base de datos
+- Proyecto Supabase `lumina-dental` (ref `njmolsoodlhiuacuegjo`, us-east-1). Cambios de esquema: nueva migración numerada en `supabase/migrations/`, aplicarla (MCP de Supabase) y `npm run db:build`.
+- Clientes: `src/lib/supabase/public.ts` (clave pública, sin sesión, cacheable) y `admin.ts` (clave secreta, solo servidor).
+- Funciones de reserva (solo servidor): `book_appointment`, `get_busy_intervals`, `get_appointment_by_token`, `cancel_appointment_by_token`, `reschedule_appointment_by_token`, `hit_rate_limit`. Errores como `LUMINA:<código>`.
+- Ayudantes de RLS en el esquema `private` (no expuesto por la API).
+- El proyecto es nuevo y no concede permisos por defecto: cada tabla nueva necesita su `grant` explícito (ver `0004_grants.sql`).
 
 ## Trucos del entorno
 - Si un cambio en `globals.css` no aparece en el navegador, reinicia el servidor de desarrollo: el compilador de Tailwind a veces se queda con una copia vieja.

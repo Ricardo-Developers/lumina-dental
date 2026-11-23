@@ -1,18 +1,12 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { seedCategories, seedLocations, seedServices, seedSettings } from "@/seed/site";
-import type { SiteShell } from "./types";
+import { createPublicClient } from "@/lib/supabase/public";
+import { toLocal } from "@/lib/time/opening";
+import type { Closure, LocationSummary, SiteSettings, SiteShell, Weekday, WeeklyHours } from "./types";
 
 /** Etiqueta de caché del contenido global: el panel la invalida al guardar. */
 export const SITE_TAG = "site";
 
-/**
- * Contenido que comparten todas las páginas públicas (cabecera, pie, barra móvil).
- *
- * Fase 1: sale de la semilla. Fase 2: se leerá de Supabase con la clave
- * pública (solo tablas públicas, nunca citas ni pacientes). La firma no cambia,
- * así que los componentes no se tocan.
- */
 /** Año actual para el pie. Se guarda en caché un día (no cambia más seguido). */
 export async function getCurrentYear(): Promise<number> {
   "use cache";
@@ -20,15 +14,86 @@ export async function getCurrentYear(): Promise<number> {
   return new Date().getFullYear();
 }
 
+const emptyWeek = (): WeeklyHours => ({ 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] });
+
+/**
+ * Contenido que comparten todas las páginas públicas (cabecera, pie, barra
+ * móvil). Se lee de Supabase con la clave pública (solo contenido publicado,
+ * nunca citas ni pacientes) y se guarda en caché hasta que el panel guarde
+ * un cambio (revalidateTag(SITE_TAG)) o pase una hora.
+ */
 export async function getSiteShell(): Promise<SiteShell> {
   "use cache";
   cacheLife("hours");
   cacheTag(SITE_TAG);
 
+  const db = createPublicClient();
+  const [settings, booking, categories, services, locations, closures] = await Promise.all([
+    db.from("site_settings").select("data").eq("id", 1).single(),
+    db.from("booking_settings").select("timezone").eq("id", 1).single(),
+    db.from("service_categories").select("slug, name, sort_order").order("sort_order"),
+    db
+      .from("services")
+      .select("slug, name, summary, duration_minutes, price_from, sort_order, service_categories(slug)")
+      .order("sort_order"),
+    db
+      .from("locations")
+      .select("id, slug, name, district, address, reference, phone, phone_display, lat, lng, sort_order, location_hours(weekday, start_time, end_time)")
+      .order("sort_order"),
+    // Cierres de sede y feriados vigentes (el público no ve vacaciones de personas)
+    db
+      .from("time_blocks")
+      .select("location_id, starts_at, ends_at, reason")
+      .is("dentist_id", null)
+      .gt("ends_at", new Date(Date.now() - 86_400_000).toISOString()),
+  ]);
+
+  for (const r of [settings, booking, categories, services, locations, closures]) {
+    if (r.error) throw new Error(`No se pudo leer el contenido del sitio: ${r.error.message}`);
+  }
+
+  const timezone: string = booking.data!.timezone;
+  const data = settings.data!.data as Omit<SiteSettings, "timezone">;
+
+  const toClosure = (b: { starts_at: string; ends_at: string; reason: string }): Closure => ({
+    from: toLocal(new Date(b.starts_at), timezone).date,
+    to: toLocal(new Date(new Date(b.ends_at).getTime() - 1), timezone).date,
+    reason: b.reason,
+  });
+
+  const locs: LocationSummary[] = (locations.data ?? []).map((l) => {
+    const hours = emptyWeek();
+    for (const h of l.location_hours ?? []) {
+      hours[h.weekday as Weekday].push({ start: String(h.start_time).slice(0, 5), end: String(h.end_time).slice(0, 5) });
+    }
+    return {
+      slug: l.slug,
+      name: l.name,
+      district: l.district,
+      address: l.address,
+      reference: l.reference,
+      phone: l.phone,
+      phoneDisplay: l.phone_display,
+      lat: l.lat,
+      lng: l.lng,
+      hours,
+      closures: (closures.data ?? []).filter((c) => c.location_id === null || c.location_id === l.id).map(toClosure),
+      order: l.sort_order,
+    };
+  });
+
   return {
-    settings: seedSettings,
-    categories: [...seedCategories].sort((a, b) => a.order - b.order),
-    services: [...seedServices].sort((a, b) => a.order - b.order),
-    locations: [...seedLocations].sort((a, b) => a.order - b.order),
+    settings: { ...data, timezone },
+    categories: (categories.data ?? []).map((c) => ({ slug: c.slug, name: c.name, order: c.sort_order })),
+    services: (services.data ?? []).map((s) => ({
+      slug: s.slug,
+      name: s.name,
+      categorySlug: (s.service_categories as unknown as { slug: string } | null)?.slug ?? "",
+      summary: s.summary,
+      durationMinutes: s.duration_minutes,
+      priceFrom: s.price_from === null ? null : Number(s.price_from),
+      order: s.sort_order,
+    })),
+    locations: locs,
   };
 }

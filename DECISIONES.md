@@ -29,3 +29,10 @@ Una línea por decisión: qué se decidió y por qué.
 - 2026-11-23 · Rangos escritos con "a" ("lun a vie", "09:00 a 13:00") en lugar de guiones: el guion de rango se ve como raya larga en estas fuentes.
 - 2026-11-23 · El nombre del pie se dimensiona por número de letras (`--chars`), para que cualquier nombre editado llene el ancho sin desbordar.
 - 2026-11-23 · Panel lateral sin desenfoque de fondo (regla "sin vidrio"); sombra solo en lo que flota (menú desplegable, panel lateral, barra móvil).
+- 2026-11-23 · Motor de disponibilidad en TypeScript (función pura y probada) + garantía en Postgres (restricción de exclusión y validación en `book_appointment`): lo fácil de probar en código, lo imposible de romper en la base.
+- 2026-11-23 · La web pública nunca toca citas ni pacientes: sin permisos de tabla para `anon` y funciones de reserva solo para el servidor. Las horas ocupadas salen de `get_busy_intervals`, sin datos de pacientes.
+- 2026-11-23 · Enlace de gestión: el paciente recibe un token aleatorio; la base guarda solo su hash SHA-256.
+- 2026-11-23 · "Hasta N días de anticipación" = hasta el final del día N en hora local (motor y base con la misma regla, `booking_horizon`).
+- 2026-11-23 · Reservar desde la web nunca sobrescribe datos de un paciente existente (se reutiliza por teléfono): nadie puede renombrar a otro sabiendo su número.
+- 2026-11-23 · Ayudantes de RLS movidos al esquema `private` (aviso del asesor de seguridad de Supabase).
+- 2026-11-23 · Semilla con una sola fuente (`src/seed/*.ts`): genera `seed.sql`/`setup.sql` y también se carga por API (`npm run db:seed`). Solo actúa con la base vacía.

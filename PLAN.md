@@ -37,13 +37,15 @@ Marca las casillas al terminar cada tarea. Al cerrar una fase se hace un commit.
 - [x] Proyecto gratis de Supabase `lumina-dental` creado (ref `njmolsoodlhiuacuegjo`, us-east-1, Postgres 17)
 - [x] URL y clave pública en `.env.local`
 - [x] Clave secreta (`SUPABASE_SECRET_KEY`) en `.env.local`, verificada contra Supabase
-- [ ] Migraciones: sedes, dentistas, servicios, horarios, bloqueos, feriados, pacientes, citas, contenido del sitio, usuarios y roles, mensajes, registro de actividad
-- [ ] RLS en todas las tablas; la web pública nunca lee citas ni pacientes
-- [ ] Restricción de exclusión en Postgres + función transaccional para reservar
-- [ ] `supabase/setup.sql` para pegar de una vez
-- [ ] Motor de disponibilidad (zona horaria de la clínica, UTC en la base)
-- [ ] Pruebas del motor: turnos partidos, vacaciones, zonas horarias, colchones, dos reservas simultáneas
-- [ ] Script para crear el primer usuario del panel · datos de ejemplo · commit
+- [x] Migraciones (`supabase/migrations/0001…0005`): sedes, dentistas, servicios, horarios, bloqueos, feriados, pacientes, citas, contenido, equipo y roles, mensajes, actividad, límites de intentos
+- [x] RLS en todas las tablas + permisos explícitos por rol; verificado: el visitante no lee citas, pacientes, equipo ni mensajes
+- [x] Restricción de exclusión `appointments_no_overlap` + `book_appointment` transaccional (prueba con el siguiente dentista si hay choque)
+- [x] `supabase/setup.sql` para pegar de una vez (`npm run db:build`)
+- [x] Motor de disponibilidad (`src/lib/booking/availability.ts`) + carga de datos (`data.ts`)
+- [x] Pruebas: 21 del motor (turnos partidos, vacaciones, feriados, colchones, reglas, 4 zonas horarias) + 5 contra la base real (reservas simultáneas, cualquier dentista, fuera de horario, enlace secreto, acceso anónimo)
+- [x] Datos de ejemplo cargados (`npm run db:seed`) y la web ya lee de Supabase
+- [x] Script del primer usuario (`npm run seed:admin`)
+- [ ] Tú: completar ADMIN_EMAIL / ADMIN_PASSWORD y desactivar el registro público en Supabase · crear el usuario · commit
 
 ## Fase 3. Portada e Inicio
 - [ ] Cabecera en modo "sobre la foto" en la portada y sombra suave al hacer scroll

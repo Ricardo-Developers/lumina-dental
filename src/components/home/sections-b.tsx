@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { MediaImage } from "@/components/site/media-image";
+import { VideoLoop } from "@/components/site/video-loop";
 import type { DentistCard, Testimonial } from "@/lib/content/home";
 import type { HomeContent } from "@/lib/content/types";
 
@@ -12,14 +13,25 @@ import type { HomeContent } from "@/lib/content/types";
 export function TeamSection({ content, dentists }: { content: HomeContent["team"]; dentists: DentistCard[] }) {
   return (
     <section aria-labelledby="inicio-equipo" className="page-gutter py-(--section)">
-      <h2 id="inicio-equipo" className="text-[clamp(2.25rem,9vw,3.75rem)] leading-none">
+      <h2 id="inicio-equipo" className="text-head leading-none">
         {content.heading}
       </h2>
       <p className="mt-6 max-w-[48ch] text-lead leading-snug">{content.lead}</p>
 
       <div className="mt-14 grid grid-cols-12 gap-4 md:mt-18">
         <div className="relative col-span-12 lg:col-span-8">
-          <MediaImage image={content.image} ratio="16/10" sizes="(min-width: 1024px) 66vw, 100vw" />
+          {content.video ? (
+            <VideoLoop
+              mp4={content.video.mp4}
+              webm={content.video.webm}
+              poster={content.video.poster}
+              label={content.video.label}
+              className="block w-full"
+              style={{ aspectRatio: "16/10" }}
+            />
+          ) : (
+            <MediaImage image={content.image} ratio="16/10" sizes="(min-width: 1024px) 66vw, 100vw" />
+          )}
           <p className="bg-paper p-5 md:absolute md:top-0 md:right-0 md:w-80">{content.overlay}</p>
         </div>
 
@@ -29,7 +41,7 @@ export function TeamSection({ content, dentists }: { content: HomeContent["team"
               {dentists.map((d) => (
                 <li key={d.slug}>
                   <Link href={`/equipo/${d.slug}`} className="group block min-h-11">
-                    <span className="block font-display text-[1.5rem] leading-tight tracking-[-0.02em] group-hover:underline group-hover:underline-offset-4">
+                    <span className="block font-display text-sub leading-tight tracking-[-0.02em] group-hover:underline group-hover:underline-offset-4">
                       {d.title} {d.name}
                     </span>
                     <span className="block text-small text-brand-muted">{d.specialty}</span>
@@ -82,21 +94,21 @@ export function HowItWorksSection({ content }: { content: HomeContent["howItWork
           <MediaImage image={a.image} ratio="3/4" sizes="(min-width: 768px) 33vw, 100vw" />
         </div>
         <div className="col-span-12 md:col-span-6 md:col-start-6 md:flex md:flex-col md:justify-between lg:col-span-5 lg:col-start-7">
-          <h2 id="inicio-como" className="order-first text-[clamp(2rem,8vw,4rem)] leading-none max-md:order-first max-md:-mt-2 md:mb-10">
+          <h2 id="inicio-como" className="order-first text-head leading-none max-md:-mt-2 md:mb-10">
             {content.heading}
           </h2>
           <Step step={a} className="max-w-[36ch] md:mb-auto" />
         </div>
 
         {/* Segunda etapa: cuadrada, más abajo y más a la derecha */}
-        <div className="col-span-8 col-start-5 mt-10 md:col-span-3 md:col-start-6 md:mt-[220px]">
+        <div className="col-span-8 col-start-5 mt-10 md:col-span-3 md:col-start-6 md:mt-[140px]">
           <MediaImage image={b.image} ratio="1/1" sizes="(min-width: 768px) 25vw, 66vw" />
         </div>
-        <Step step={b} className="col-span-12 max-w-[36ch] md:col-span-3 md:col-start-9 md:mt-[220px]" />
+        <Step step={b} className="col-span-12 max-w-[36ch] md:col-span-3 md:col-start-9 md:mt-[140px]" />
 
         {/* Tercera etapa: horizontal, al final de la diagonal; el texto a su izquierda */}
-        <Step step={c} className="col-span-12 max-w-[36ch] md:col-span-3 md:col-start-5 md:row-start-4 md:mt-[180px] md:self-start md:text-right" />
-        <div className="col-span-10 mt-10 md:col-span-5 md:col-start-8 md:row-start-4 md:mt-[180px]">
+        <Step step={c} className="col-span-12 max-w-[36ch] md:col-span-3 md:col-start-5 md:row-start-4 md:mt-[100px] md:self-start md:text-right" />
+        <div className="col-span-10 mt-10 md:col-span-5 md:col-start-8 md:row-start-4 md:mt-[100px]">
           <MediaImage image={c.image} ratio="16/10" sizes="(min-width: 768px) 42vw, 80vw" />
         </div>
       </div>
@@ -118,7 +130,7 @@ export function TestimonialSection({ content, testimonial }: { content: HomeCont
           <MediaImage image={content.image} ratio="3/4" sizes="(min-width: 768px) 33vw, 75vw" />
         </div>
         <figure className="col-span-12 md:col-span-6 md:col-start-7 md:mt-[120px]">
-          <blockquote className="max-w-[26ch] text-[1.5rem] leading-[1.2] tracking-[-0.015em] md:text-[clamp(1.625rem,2.6vw,2.5rem)]">
+          <blockquote className="max-w-[26ch] text-lead leading-[1.2] tracking-[-0.015em]">
             <p>{testimonial.quote}</p>
           </blockquote>
           <figcaption className="mt-8">

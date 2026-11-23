@@ -171,6 +171,8 @@ export type HomeContent = {
     heading: string;
     lead: string;
     image: ImageRef;
+    /** Clip en bucle (sin sonido) que reemplaza a la foto si existe. */
+    video?: { mp4: string; webm?: string; poster: string; label: string };
     overlay: string;
     facts: { label: string; value: string }[];
     linkLabel: string;

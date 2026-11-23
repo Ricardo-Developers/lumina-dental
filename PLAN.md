@@ -49,12 +49,17 @@ Marca las casillas al terminar cada tarea. Al cerrar una fase se hace un commit.
 - [x] Usuario dueño creado y verificado (inicia sesión, rol owner, ve citas) · commit
 
 ## Fase 3. Portada e Inicio
-- [ ] Cabecera en modo "sobre la foto" en la portada y sombra suave al hacer scroll
-- [ ] Script de extracción de fotogramas (escritorio y móvil)
-- [ ] Portada con `<canvas>` y scroll: primer fotograma prioritario, carga por detrás, botón para saltar intro
-- [ ] Respaldo: movimiento reducido, sin JavaScript o error → imagen fija
-- [ ] Secciones de Inicio, cada una con composición distinta, todo desde la base de datos
-- [ ] Revisión en teléfono, tablet y computadora · commit
+- [x] Script de fotogramas (`npm run build:hero`): extrae de un video con ffmpeg o reutiliza `assets-source/hero-frames`
+- [x] Portada con `<canvas>` y scroll: primer fotograma prioritario, carga progresiva por detrás, enlace para saltar la intro
+- [x] Respaldo: movimiento reducido, ahorro de datos, sin JavaScript o error de carga → imagen fija y scroll normal
+- [x] Cabecera transparente sobre la portada; sólida con sombra suave al bajar
+- [x] "Próxima hora libre" en vivo (motor de reservas, caché de 1 minuto)
+- [x] Secciones de Inicio, cada una con composición distinta, todo desde la base (`pages.inicio`)
+- [x] Clip del equipo en bucle (pausa fuera de pantalla y con movimiento reducido)
+- [x] Revisión en teléfono, tablet y computadora · impeccable (detector limpio) · design-taste (lint 0 fallos; inspector: solo excepciones defendidas)
+- [x] Commit
+- Pendiente para fase 8: capa de animación (entradas por sección, respuesta en controles) con animate + review-animations
+- Vigilar: una prueba de base de datos falló una vez (sin reproducirse en 5 corridas; probable corte de red)
 
 ## Fase 4. Resto del sitio y SEO
 - [ ] Servicios y detalle · Equipo y detalle · Sedes y detalle con mapa sin clave

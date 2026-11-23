@@ -47,11 +47,11 @@ export function HomeHero({ content, settings }: { content: HomeContent["hero"]; 
               style={{ backgroundImage: `url(${desktop.blurDataURL})`, backgroundSize: "cover" }}
             />
           </picture>
-          <HeroSequence desktop={desktop} mobile={mobile} />
+          <HeroSequence desktop={desktop} mobile={mobile} lengthDesktop={2} lengthMobile={1.8} />
 
           {/* Velos claros neutros: solo donde hay texto (arriba la cabecera, abajo el titular) */}
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-linear-to-b from-paper/70 to-transparent" />
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[66%] bg-linear-to-t from-paper/94 via-paper/72 to-transparent md:h-[62%]" />
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-linear-to-b from-paper/70 to-transparent" /* taste-skill-ignore: velo neutro bajo texto sobre foto */ />
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[66%] bg-linear-to-t from-paper/94 via-paper/72 to-transparent md:h-[62%]" /* taste-skill-ignore: velo neutro bajo texto sobre foto */ />
 
           <div className="page-gutter absolute inset-x-0 bottom-0 grid gap-6 pb-[calc(var(--mobile-bar)+env(safe-area-inset-bottom)+var(--announce-h)+1.25rem)] md:grid-cols-12 md:items-end md:gap-8 md:pb-[calc(var(--announce-h)+2.5rem)] lg:pb-[calc(var(--announce-h)+3rem)]">
             <h1
@@ -61,7 +61,7 @@ export function HomeHero({ content, settings }: { content: HomeContent["hero"]; 
               {content.title}
             </h1>
             <div className="flex flex-col items-start gap-4 md:col-span-5 md:items-end md:text-right">
-              <p className="max-w-[36ch] text-[1.0625rem] leading-snug text-ink">{content.subtitle}</p>
+              <p className="max-w-[36ch] text-body leading-snug text-ink">{content.subtitle}</p>
               <Suspense fallback={<span className="block min-h-11" aria-hidden />}>
                 <NextSlotData serviceSlug={content.nextSlotService} settings={settings} />
               </Suspense>

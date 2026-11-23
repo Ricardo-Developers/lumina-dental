@@ -73,12 +73,14 @@ Reglas: el dorado nunca es texto sobre fondo claro. Las superficies se separan p
 
 Ambas de Fontshare (ITF Free Font License, uso comercial gratuito), alojadas en el proyecto con `next/font/local` (`src/fonts/`).
 
-Escala (cinco tamaños como máximo por página):
-- `--step-small`: 13–14 px (notas, pie de foto; nunca menos de 13 px)
-- `--step-body`: 17–19 px (texto corrido; en formularios 16 px mínimo para que iPhone no haga zoom)
-- `--step-lead`: 20–26 px (párrafos destacados)
-- `--step-head`: 32–64 px (titulares de sección)
-- `--step-display`: 44–96 px y hasta 14 vw en el nombre del pie
+Escala (seis escalones, utilidades de Tailwind `text-<nombre>`):
+- `display` (portada): 34–88 px, solo el titular de la portada
+- `head`: 36–68 px, títulos de sección
+- `lead`: 22–34 px, párrafos destacados y citas (máx. ~30 palabras, ≤36 px)
+- `sub`: 28 px, títulos de tarjetas, grupos de precios, nombres
+- `body`: 17–19 px (formularios: 16 px mínimo para que iPhone no haga zoom)
+- `small`: 13–14 px, notas (nunca menos de 13 px)
+- El nombre del pie es la única excepción (llena el ancho).
 
 Titulares de dos líneas como máximo en cualquier ancho. Alineación a la izquierda; centrado como mucho una vez por página. Sin mayúsculas pequeñas espaciadas, sin etiquetas sobre los titulares, sin numeraciones 01/02/03, sin monoespaciada, sin rayas largas (—).
 
@@ -92,6 +94,10 @@ Titulares de dos líneas como máximo en cualquier ancho. Alineación a la izqui
 - **Cabecera:** aviso superior en campo verde (editable, se puede apagar) · barra fija en `--paper` con nombre, navegación y "Reservar cita". Servicios abre un panel a todo el ancho en `--paper-2`, una columna por categoría.
 - **Teléfono:** menú lateral (Radix Dialog: foco atrapado, Escape, bloqueo de scroll) + barra inferior fija con Llamar, WhatsApp y Reservar (56 px de alto, área segura del iPhone).
 - **Pie:** "el reverso de la tarjeta": panel claro con festón superior sobre el campo verde, sedes con "Abierto ahora" en vivo, servicios, legales y el nombre corto a todo lo ancho (tamaño calculado por número de letras).
+
+## 5c. Inicio (fase 3)
+- Portada: secuencia de fotogramas en canvas (2 pantallas en escritorio, 1,8 en teléfono). Texto en tinta (el blanco no alcanza AA sobre este video) con velo claro solo bajo el texto.
+- Secciones: intro (párrafo a la derecha, foto colgante) · servicios (tabla empujada a la derecha) · tecnología (primer plano con ficha) · equipo (clip + campo verde + datos) · cómo reservar (fotos en diagonal) · testimonio (foto del tratamiento, nunca la cara de un desconocido) · precios (carta) · sedes (tarjetas sobre foto) · preguntas (campo verde, `<details>`) · cierre (foto con texto a la derecha).
 
 ## 6. Movimiento
 - Duraciones: 160 ms (respuesta a un toque), 240 ms (aparecer), 600 ms (entrada de sección), 1600 ms (crossfade).

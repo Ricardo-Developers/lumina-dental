@@ -13,7 +13,7 @@ export const seedHome: HomeContent = {
     imageAlt: "Consultorio de Lumina Dental: sillón dental junto a una ventana grande con luz de día",
   },
   intro: {
-    text: "Lima pasa ocho meses bajo un cielo gris. Por eso nuestros consultorios tienen ventanas grandes, y por eso atendemos sin zonas de sombra: ves tus radiografías en pantalla, entiendes tu plan de tratamiento y conoces el precio antes de sentarte en el sillón.",
+    text: "Lima pasa ocho meses bajo un cielo gris. Aquí no hay zonas de sombra: ves tus radiografías, entiendes tu plan y conoces el precio antes de empezar.",
     note: "Primera evaluación de 45 minutos, con fotos y plan por escrito. Atendemos a adultos y a niños desde los 2 años.",
     image: { src: "/media/site/clinic-operatory-window.webp", alt: "Sillón dental frente a la ventana del consultorio" },
   },
@@ -40,6 +40,12 @@ export const seedHome: HomeContent = {
     heading: "Quién te atiende",
     lead: "Tres especialistas que comparten historias clínicas y se consultan entre sí. Si tu caso necesita a otro de ellos, lo sabrás en la primera cita, no en la quinta.",
     image: { src: "/media/site/team-treatment-wide.webp", alt: "Dos especialistas de Lumina Dental atendiendo a un paciente" },
+    video: {
+      mp4: "/media/motion/team-at-work.mp4",
+      webm: "/media/motion/team-at-work.webm",
+      poster: "/media/motion/team-at-work-poster.webp",
+      label: "Especialistas de Lumina Dental atendiendo a un paciente",
+    },
     overlay: "Cada plan de tratamiento lo revisan al menos dos especialistas antes de dártelo.",
     facts: [
       { label: "Especialidades", value: "Ortodoncia, implantes, estética y niños" },

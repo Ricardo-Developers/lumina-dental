@@ -38,7 +38,7 @@ export function MobileMenu({ siteName, tagline, nav, categories, services, phone
         <SheetDescription className="text-small text-ink-soft">{tagline}</SheetDescription>
 
         <nav aria-label={labels.primaryNavLabel} className="mt-6">
-          <ul className="space-y-1 font-display text-[1.75rem] leading-tight tracking-[-0.02em]">
+          <ul className="space-y-1 font-display text-sub leading-tight tracking-[-0.02em]">
             {nav.map((item) => (
               <li key={item.href}>
                 <NavLink href={item.href} onNavigate={close}>

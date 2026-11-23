@@ -37,3 +37,10 @@ Una línea por decisión: qué se decidió y por qué.
 - 2026-11-23 · Ayudantes de RLS movidos al esquema `private` (aviso del asesor de seguridad de Supabase).
 - 2026-11-23 · Semilla con una sola fuente (`src/seed/*.ts`): genera `seed.sql`/`setup.sql` y también se carga por API (`npm run db:seed`). Solo actúa con la base vacía.
 - 2026-11-23 · En .env.local los valores con # o & van entre comillas dobles: sin comillas, # se interpreta como comentario y corta el valor (pasó con ADMIN_PASSWORD).
+- 2026-11-23 · Portada con texto en tinta oscura, no blanco: medido sobre el video, el blanco da 1,7–3,4:1 (falla AA) y la tinta 4,9–9,4:1. Velo claro neutro solo bajo el texto.
+- 2026-11-23 · Fotogramas de portada copiados sin recomprimir: recomprimir WebP ya comprimido ahorraba 10–15 % a cambio de otra pérdida de calidad.
+- 2026-11-23 · "Próxima hora libre" calculada en el servidor (caché 1 min, etiqueta `availability`) y mostrada con día relativo en el navegador.
+- 2026-11-23 · El testimonio se acompaña de una foto del tratamiento, no de un retrato: una cara cualquiera junto a una opinión sería engañosa.
+- 2026-11-23 · Escala tipográfica de seis escalones (display, head, lead, sub, body, small): el inspector de design-taste contó 20 tamaños; quedaron 11 incluidos los de botones y el nombre del pie.
+- 2026-11-23 · Excepciones defendidas del inspector: velos bajo texto sobre foto (degradado neutro permitido), sombras solo en lo que flota (cabecera fija, barra móvil, menú) y el titular de la portada fijo sobre el video (es el recorrido de la portada, limitado a 2 pantallas).
+- 2026-11-23 · Animaciones de entrada por sección se dejan para la fase 8 (orden de trabajo: revisar → animar).

@@ -14,7 +14,7 @@ export function IntroSection({ content }: { content: HomeContent["intro"] }) {
   return (
     <div className="page-gutter py-(--section)">
       <div className="grid grid-cols-12 gap-x-4 gap-y-10">
-        <p className="col-span-12 text-[1.375rem] leading-[1.3] tracking-[-0.01em] md:col-span-6 md:col-start-7 md:indent-[3em] md:text-[clamp(1.5rem,2.2vw,2.125rem)] md:leading-[1.25]">
+        <p className="col-span-12 text-lead leading-[1.25] tracking-[-0.01em] md:col-span-7 md:col-start-6 md:indent-[3em]">
           {content.text}
         </p>
         <div className="col-span-8 col-start-5 md:col-span-3 md:col-start-1 md:-mt-16">
@@ -52,7 +52,7 @@ export function ServicesSection({
     <section aria-labelledby="inicio-servicios" className="page-gutter pb-(--section)">
       <h2
         id="inicio-servicios"
-        className="max-w-[18ch] text-[clamp(2.25rem,9vw,4.25rem)] leading-[0.98] md:indent-[3vw] md:text-[clamp(2.5rem,4.5vw,4.25rem)]"
+        className="max-w-[18ch] text-head leading-[0.98] md:indent-[3vw]"
       >
         {content.heading}
       </h2>
@@ -115,9 +115,9 @@ export function TechnologySection({ content, serviceSlug }: { content: HomeConte
       <div className="absolute inset-0 grid grid-cols-4 items-end md:items-center md:px-(--gutter)">
         <div
           data-field="brand"
-          className="col-span-4 flex flex-col gap-4 rounded-t-md bg-brand p-6 text-brand-ink md:col-span-1 md:col-start-2 md:min-h-[52svh] md:rounded-md md:p-7 lg:min-w-[19rem]"
+          className="col-span-4 flex flex-col gap-4 rounded-t-md bg-brand p-6 text-brand-ink md:col-span-2 md:col-start-2 md:min-h-[52svh] md:rounded-md md:p-7 lg:col-span-1 lg:min-w-[19rem]"
         >
-          <h2 id="inicio-tecnologia" className="text-[1.875rem] leading-none tracking-[-0.03em] md:text-[2.125rem]">
+          <h2 id="inicio-tecnologia" className="text-sub leading-none tracking-[-0.03em]">
             {content.heading}
           </h2>
           <div className="flex gap-4 md:flex-col">

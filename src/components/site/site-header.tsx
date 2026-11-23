@@ -52,7 +52,7 @@ export function SiteHeader({ shell }: { shell: SiteShell }) {
           <div className="page-gutter flex h-(--header-h) items-center gap-8">
             <Link
               href="/"
-              className="mr-auto font-display text-[1.375rem] leading-none tracking-[-0.02em] lg:text-[1.5rem]"
+              className="mr-auto font-display text-[1.5rem] leading-none tracking-[-0.02em]"
             >
               {settings.name}
             </Link>
@@ -97,7 +97,7 @@ export function SiteHeader({ shell }: { shell: SiteShell }) {
           {/* Panel desplegable a todo el ancho, bajo la barra */}
           {servicesItem ? (
             <div className="absolute inset-x-0 top-full">
-              <Nav.Viewport className="h-(--radix-navigation-menu-viewport-height) w-full overflow-hidden bg-paper-2 shadow-[0_24px_48px_-24px_rgb(8_18_13/0.25)] transition-[height] duration-(--dur-in) ease-(--ease-out) data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=open]:animate-in data-[state=open]:fade-in" />
+              <Nav.Viewport className="h-(--radix-navigation-menu-viewport-height) w-full overflow-hidden bg-paper-2 shadow-[0_24px_48px_-24px_rgb(8_18_13/0.25)] transition-[height] duration-(--dur-in) ease-(--ease-out) data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=open]:animate-in data-[state=open]:fade-in" /* taste-skill-ignore: menú desplegable que flota */ />
             </div>
           ) : null}
         </Nav.Root>

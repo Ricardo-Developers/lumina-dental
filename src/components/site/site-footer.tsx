@@ -47,9 +47,9 @@ export function SiteFooter({ shell, year }: { shell: SiteShell; year: number }) 
         <div className="footer-card mx-auto max-w-[88rem] bg-paper text-ink">
           <div className="grid gap-12 px-6 pt-14 pb-10 sm:px-10 lg:grid-cols-12 lg:gap-8 lg:px-14 lg:pt-20 lg:pb-14">
             <div className="lg:col-span-5">
-              <p className="font-display text-[2rem] leading-none tracking-[-0.03em] lg:text-[2.75rem]">{footer.signoff}</p>
+              <p className="font-display text-head leading-none tracking-[-0.03em]">{footer.signoff}</p>
               <p className="mt-5 max-w-[42ch]">{footer.message}</p>
-              <ul className="mt-8 space-y-1 text-[1.0625rem]">
+              <ul className="mt-8 space-y-1 text-body">
                 <li>
                   <a href={telHref(contact.phone)} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
                     {contact.phoneDisplay}
@@ -77,7 +77,7 @@ export function SiteFooter({ shell, year }: { shell: SiteShell; year: number }) 
             <div className="grid gap-10 sm:grid-cols-2 lg:col-span-7">
               {locations.map((loc) => (
                 <section key={loc.slug} aria-labelledby={`sede-${loc.slug}`}>
-                  <h2 id={`sede-${loc.slug}`} className="font-display text-[1.5rem] tracking-[-0.02em]">
+                  <h2 id={`sede-${loc.slug}`} className="font-display text-sub tracking-[-0.02em]">
                     <Link href={`/sedes/${loc.slug}`} className="underline-offset-4 hover:underline">
                       {loc.name}
                     </Link>

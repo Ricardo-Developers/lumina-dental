@@ -32,7 +32,7 @@ export function PricingSection({
     <section aria-labelledby="inicio-precios" className="page-gutter py-(--section)">
       <div className="grid grid-cols-12 gap-x-4 gap-y-10">
         <div className="col-span-12 md:col-span-3">
-          <h2 id="inicio-precios" className="text-[1.75rem] leading-none md:text-[2.5rem]">
+          <h2 id="inicio-precios" className="text-head leading-none">
             {content.heading}
           </h2>
           <p className="mt-4 max-w-[34ch] text-ink-soft">{content.note}</p>
@@ -43,14 +43,14 @@ export function PricingSection({
         <div className="col-span-12 md:col-span-8 md:col-start-5 md:columns-2 md:gap-16">
           {groups.map((g, gi) => (
             <div key={g.slug} className={`break-inside-avoid ${gi > 0 ? "mt-10" : ""} md:mt-0 md:mb-12`}>
-              <h3 className="font-sans text-[1.25rem] font-medium tracking-normal md:text-[1.5rem]">
+              <h3 className="font-sans text-sub font-medium tracking-normal">
                 {g.name} <span className="text-small font-normal text-ink-soft">· {settings.currency}</span>
               </h3>
               <ul className="mt-4 space-y-5">
                 {g.items.map((s) => (
                   <li key={s.slug}>
                     <Link href={`/servicios/${s.slug}`} className="group block">
-                      <span className="flex items-baseline justify-between gap-6 text-[1.0625rem] md:text-[1.1875rem]">
+                      <span className="flex items-baseline justify-between gap-6 text-body">
                         <span className="group-hover:underline group-hover:underline-offset-4">{s.name}</span>
                         <span className="tabular shrink-0">{formatPrice(s.priceFrom!, settings).replace(settings.currency, "").trim()}</span>
                       </span>
@@ -118,8 +118,8 @@ export function LocationsSection({
         <div className="flex flex-col gap-4 md:flex-row md:justify-end">
           {locations.map((loc) => (
             <article key={loc.slug} className="flex w-full flex-col rounded-md bg-paper p-6 md:w-[22rem] md:p-8">
-              <h3 className="text-[1.75rem] leading-none">
-                <Link href={`/sedes/${loc.slug}`} className="underline-offset-4 hover:underline">
+              <h3 className="text-sub leading-none">
+                <Link href={`/sedes/${loc.slug}`} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
                   {loc.name}
                 </Link>
               </h3>
@@ -176,10 +176,10 @@ export function FaqSection({ content, faqs, settings }: { content: HomeContent["
           </div>
         </div>
         <div className="col-span-12 md:col-span-5 md:row-start-1 md:pt-(--section)">
-          <h2 id="inicio-faq" className="text-[2rem] leading-none md:text-[2.75rem]">
+          <h2 id="inicio-faq" className="text-head leading-none">
             {content.heading}
           </h2>
-          <ul className="mt-6 space-y-2 text-[1.0625rem]">
+          <ul className="mt-6 space-y-2 text-body">
             {content.facts.map((f) => (
               <li key={f}>{f}</li>
             ))}
@@ -187,7 +187,7 @@ export function FaqSection({ content, faqs, settings }: { content: HomeContent["
           <div className="mt-10 space-y-2">
             {faqs.slice(0, content.limit).map((f) => (
               <details key={f.id} className="group">
-                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-2 text-[1.125rem] font-medium marker:hidden [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-2 text-body font-medium marker:hidden [&::-webkit-details-marker]:hidden">
                   {f.question}
                   <ChevronDown aria-hidden className="size-5 shrink-0 transition-transform duration-(--dur-in) group-open:rotate-180" />
                 </summary>
@@ -219,13 +219,13 @@ export function CtaSection({ content, settings }: { content: HomeContent["cta"];
     <section aria-labelledby="inicio-cierre" className="relative">
       <div className="relative h-[70svh] overflow-hidden md:h-[90svh]">
         <MediaImage image={content.image} fill sizes="100vw" />
-        <div aria-hidden className="absolute inset-y-0 right-0 hidden w-1/2 bg-linear-to-l from-paper/85 via-paper/60 to-transparent md:block" />
+        <div aria-hidden className="absolute inset-y-0 right-0 hidden w-[85%] bg-linear-to-l from-paper/95 from-45% via-paper/55 via-75% to-transparent md:block" /* taste-skill-ignore: velo neutro bajo texto sobre foto */ />
       </div>
       <div
         data-field="brand"
-        className="page-gutter bg-brand py-12 text-brand-ink md:absolute md:inset-y-0 md:right-0 md:flex md:w-1/2 md:flex-col md:justify-end md:bg-transparent md:pb-[12svh] md:text-ink"
+        className="page-gutter bg-brand py-12 text-brand-ink md:absolute md:inset-y-0 md:right-0 md:flex md:w-[62%] md:flex-col lg:w-1/2 md:justify-end md:bg-transparent md:pb-[12svh] md:text-ink"
       >
-        <h2 id="inicio-cierre" className="max-w-[16ch] text-[1.75rem] leading-none md:text-[3.4vw]">
+        <h2 id="inicio-cierre" className="max-w-[18ch] text-head leading-none">
           {content.heading}
         </h2>
         <p className="mt-5 max-w-[40ch]">{content.text}</p>

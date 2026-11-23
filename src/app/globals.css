@@ -97,13 +97,14 @@
   /* Tipografía (las familias llegan desde next/font en layout.tsx) */
   --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
   --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
-  --step-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
+  --step-lead: clamp(1.375rem, 1rem + 1.6vw, 2.125rem);
+  --step-sub: 1.75rem;
+  --step-head: clamp(2.25rem, 1.4rem + 3.4vw, 4.25rem);
   --step-display: clamp(2.75rem, 1.6rem + 4.6vw, 6rem);
 
   /* Espacio */
   --gutter: clamp(1rem, 5vw, 4.5rem);
-  --section: clamp(5rem, 3rem + 9vw, 12.5rem);
+  --section: clamp(4rem, 2.5rem + 5vw, 7.5rem);
 
   /* Movimiento */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -190,6 +191,7 @@
   --text-small: var(--step-small);
   --text-body: var(--step-body);
   --text-lead: var(--step-lead);
+  --text-sub: var(--step-sub);
   --text-head: var(--step-head);
   --text-display: var(--step-display);
 

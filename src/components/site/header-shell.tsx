@@ -54,7 +54,7 @@ export function HeaderShell({ children }: { children: React.ReactNode }) {
       ref={ref}
       data-over-hero={overHero}
       data-scrolled={scrolled}
-      className="sticky top-0 z-40 h-(--header-h) bg-paper text-ink transition-[background-color,box-shadow] duration-(--dur-in) ease-(--ease-out) data-[over-hero=true]:bg-transparent data-[over-hero=false]:data-[scrolled=true]:shadow-[0_12px_32px_-20px_rgb(8_18_13/0.35)]"
+      className="sticky top-0 z-40 h-(--header-h) bg-paper text-ink transition-[background-color,box-shadow] duration-(--dur-in) ease-(--ease-out) data-[over-hero=true]:bg-transparent data-[over-hero=false]:data-[scrolled=true]:shadow-[0_12px_32px_-20px_rgb(8_18_13/0.35)]" /* taste-skill-ignore: cabecera fija que flota sobre el contenido */
     >
       {children}
     </header>

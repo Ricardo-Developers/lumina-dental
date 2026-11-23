@@ -1,0 +1,67 @@
+# Lumina Dental
+
+Sitio web premium de una clínica dental en Lima (marca de ejemplo), con reservas en línea, panel administrativo y asistente de IA.
+El avance está en `PLAN.md` y las decisiones en `DECISIONES.md`. Léelos al empezar una sesión nueva.
+
+@AGENTS.md
+
+## Quién es el dueño del proyecto
+- Es principiante y no programa. Háblale en español, con palabras simples. Explica cada término técnico en una línea.
+- Un paso a la vez: di qué vas a hacer, hazlo y confirma que salió bien.
+- Haz todo lo técnico. Pídele solo lo que únicamente esa persona puede hacer (crear cuentas, iniciar sesión, pegar claves), con la dirección exacta, el botón y dónde pegar.
+- No pidas permiso para avanzar entre fases. Sí pregunta antes de borrar algo o de publicar en internet (GitHub, Vercel).
+
+## Stack
+- **Next.js 16.4.6** (App Router, `src/`), React 19, TypeScript estricto.
+  Esta versión cambia cosas: antes de usar una API, lee la guía en `node_modules/next/dist/docs/`.
+  `cacheComponents` está activado en `next.config.ts`.
+- **Tailwind CSS 4** + **shadcn/ui**, restilizado con tokens propios (variables CSS).
+- **Supabase** (plan gratis): Postgres, Auth, Storage y Realtime. RLS en todas las tablas.
+- **Zod** para validar todos los datos que llegan al servidor.
+- **OpenRouter** solo con modelos gratuitos, llamados desde el servidor.
+- Se publica en **Vercel**. Nada de servicios de pago ni que pidan tarjeta.
+
+## Datos fijos
+- Zona horaria de la clínica: `America/Lima` (se guarda en la base y se edita en el panel).
+- Moneda USD. Idioma español latinoamericano, tono cálido y confiable.
+
+## Comandos
+| Comando | Para qué |
+|---|---|
+| `npm run dev` | Abre el sitio en http://localhost:3700 |
+| `npm run build` | Compila para producción |
+| `npm run start` | Sirve la versión compilada en el puerto 3700 |
+| `npm run lint` | Revisa el estilo del código |
+| `npm run typecheck` | Revisa los tipos de TypeScript |
+
+(Se irán sumando: pruebas, semillas, creación del primer usuario, fotogramas de portada, modelos de IA.)
+
+## Carpetas
+- `src/app/` páginas y rutas · `src/components/` componentes · `src/lib/` lógica (reservas, supabase, contenido)
+- `supabase/` migraciones y `setup.sql` · `scripts/` utilidades · `tests/` pruebas
+- `assets-source/` materiales originales del cliente. **No va al repositorio.** Los optimizados van a `public/`.
+
+## Reglas de oro
+- **Ningún texto, precio, horario, contacto, color ni nombre va escrito en los componentes.** Todo sale de la base de datos y se edita en el panel. Un cambio guardado se ve en la web en segundos.
+- Fechas en UTC en la base; calendario calculado en la zona horaria de la clínica, nunca la del servidor.
+- Sin dobles reservas: restricción de exclusión en Postgres + función transaccional.
+- La web pública nunca lee `appointments` ni `patients`. La disponibilidad solo devuelve franjas libres.
+- Cada acción del servidor valida sesión, rol y datos con Zod. La clave de servicio nunca llega al navegador.
+- Límite de intentos por IP en reservas, contacto y chat. Cabeceras de seguridad.
+- Claves solo en `.env.local` (está en `.gitignore`). Nunca en el chat ni en el código.
+- Prohibido: lorem ipsum, TODO, botones que no hacen nada, pantallas sin estados de carga, vacío o error.
+- Interfaz en español; código en inglés.
+
+## Diseño
+- Skills (instaladas en `~/.claude/skills`): impeccable, ui-ux-pro-max, design-taste-frontend, high-end-visual-design, emil-design-eng, animate, review-animations, break-ui, mobile-native.
+- Orden: dirección (design-taste-frontend + ui-ux-pro-max) → construir (impeccable) → revisar (impeccable critique/audit/polish) → animar (animate + review-animations) → antes de entregar (break-ui, mobile-native).
+- Premium, cálida y tecnológica, editorial, con aire y fotografía grande. Un color de marca, un acento, neutros tintados, contraste AA.
+- Evitar: azul de hospital, degradados morado-azul, la misma tarjeta repetida, iconos en cuadritos, emojis como iconos, sombras pesadas, Inter/Roboto protagonistas, frases vacías.
+- Movimiento corto, sin rebotes, respetando `prefers-reduced-motion`.
+- Sin rayas largas (—) en los textos.
+
+## Verificar de verdad
+Compilar no es verificar. Abre el sitio, recorre los flujos y míralo en teléfono, tablet y computadora antes de dar algo por terminado.
+
+## Commits
+Uno al cerrar cada fase. No subir a GitHub ni publicar sin preguntar.

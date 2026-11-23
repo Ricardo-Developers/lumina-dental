@@ -1,0 +1,37 @@
+# dependencias
+/node_modules
+/.pnp
+.pnp.*
+
+# pruebas
+/coverage
+/test-results
+/playwright-report
+
+# next.js
+/.next/
+/out/
+/build
+
+# varios
+.DS_Store
+*.pem
+
+# claves: NUNCA se suben
+.env*
+!.env.example
+
+# materiales originales del cliente (pesados, no van al repositorio)
+/assets-source/
+
+# vercel y supabase local
+.vercel
+/supabase/.temp/
+/supabase/.branches/
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# registros
+npm-debug.log*

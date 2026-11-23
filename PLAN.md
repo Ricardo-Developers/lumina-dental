@@ -1,0 +1,89 @@
+# Plan de Lumina Dental
+
+Sitio web premium para una clínica dental en Lima, con reservas en línea, panel administrativo y asistente de IA.
+Marca las casillas al terminar cada tarea. Al cerrar una fase se hace un commit.
+
+**Datos fijos:** Lumina Dental · "Odontología precisa, trato humano." · Lima, Perú · zona horaria `America/Lima` · moneda USD · español latinoamericano, tono cálido.
+
+---
+
+## Fase 0. Preparación
+- [x] Revisar el equipo: Node 26, npm 11, Python 3.15, git y Homebrew
+- [x] Confirmar ciudad (Lima) y materiales (video de portada, fotos del lugar y del equipo)
+- [x] Confirmar skills de diseño (ya instaladas en `~/.claude/skills`, paquete de la comunidad)
+- [x] Crear proyecto Next.js 16.4.6 + TypeScript estricto + Tailwind 4
+- [x] Copiar materiales a `assets-source/` (fuera del repositorio)
+- [x] `PLAN.md`, `CLAUDE.md`, `DECISIONES.md`
+- [x] `.env.local` con casillas vacías y `.env.example`; ambos cubiertos por `.gitignore` (salvo el ejemplo)
+- [x] Verificar que el proyecto abre en el navegador
+- [x] Commit "fase 0"
+
+## Fase 1. Diseño
+- [ ] Dirección visual con design-taste-frontend + ui-ux-pro-max (`DESIGN.md`)
+- [ ] Tokens en variables CSS: un color de marca, un acento, neutros tintados, contraste AA
+- [ ] Tipografía con carácter (nada de Inter/Roboto como protagonistas)
+- [ ] shadcn/ui instalado y restilizado con los tokens
+- [ ] Estructura global: cabecera, menú de servicios, aviso superior, pie, barra inferior móvil
+- [ ] Optimizar fotos de `assets-source/` hacia `public/` con script
+- [ ] Revisión con impeccable (critique/audit) · commit
+
+## Fase 2. Datos
+- [ ] Guiarte para crear el proyecto gratis de Supabase y pegar las claves en `.env.local`
+- [ ] Migraciones: sedes, dentistas, servicios, horarios, bloqueos, feriados, pacientes, citas, contenido del sitio, usuarios y roles, mensajes, registro de actividad
+- [ ] RLS en todas las tablas; la web pública nunca lee citas ni pacientes
+- [ ] Restricción de exclusión en Postgres + función transaccional para reservar
+- [ ] `supabase/setup.sql` para pegar de una vez
+- [ ] Motor de disponibilidad (zona horaria de la clínica, UTC en la base)
+- [ ] Pruebas del motor: turnos partidos, vacaciones, zonas horarias, colchones, dos reservas simultáneas
+- [ ] Script para crear el primer usuario del panel · datos de ejemplo · commit
+
+## Fase 3. Portada e Inicio
+- [ ] Script de extracción de fotogramas (escritorio y móvil)
+- [ ] Portada con `<canvas>` y scroll: primer fotograma prioritario, carga por detrás, botón para saltar intro
+- [ ] Respaldo: movimiento reducido, sin JavaScript o error → imagen fija
+- [ ] Secciones de Inicio, cada una con composición distinta, todo desde la base de datos
+- [ ] Revisión en teléfono, tablet y computadora · commit
+
+## Fase 4. Resto del sitio y SEO
+- [ ] Servicios y detalle · Equipo y detalle · Sedes y detalle con mapa sin clave
+- [ ] Precios orientativos · Nosotros · Blog · FAQ con buscador · Urgencias · Contacto
+- [ ] Privacidad · Términos · Aviso médico
+- [ ] Estado "Abierto ahora" por sede
+- [ ] 404, error, esqueletos de carga, sitemap, robots, manifest, favicon, imágenes para compartir
+- [ ] Metadatos y datos estructurados · commit
+
+## Fase 5. Reservas
+- [ ] Asistente de 5 pasos pensado para teléfono
+- [ ] Endpoint de disponibilidad que solo devuelve franjas libres
+- [ ] Conflicto: aviso, recarga de franjas y conservar lo escrito
+- [ ] Confirmación con código, añadir al calendario, compartir por WhatsApp
+- [ ] Gestión de cita: ver, cancelar y reprogramar con código + token
+- [ ] Reglas: aviso mínimo, anticipación máxima, límite por teléfono, ventana de cancelación, confirmación automática
+- [ ] Límite de intentos por IP · teclado y accesibilidad · commit
+
+## Fase 6. Panel administrativo
+- [ ] Acceso con correo y contraseña, roles (dueño, administrador, recepción, dentista), sin registro público
+- [ ] Inicio: hoy, 7 días, cancelaciones, ocupación, gráficas, alertas, puesta en marcha
+- [ ] Citas: lista, calendario día/semana/mes, arrastrar para reprogramar, filtros, búsqueda, exportar, imprimir, cita manual, tiempo real
+- [ ] Pacientes, Dentistas, Servicios, Sedes (horarios, vacaciones, cierres, feriados)
+- [ ] Sitio web: datos generales, logo, colores con revisión de contraste, tipografías, secciones, FAQs, testimonios, blog, medios
+- [ ] Mensajes, Asistente IA, Configuración de reservas, Usuarios, Registro de actividad
+- [ ] Modo claro y oscuro, usable en teléfono · commit
+
+## Fase 7. Asistente de IA
+- [ ] Lista vigente de modelos gratis de OpenRouter en `src/config/ai-models.ts` + script para refrescarla
+- [ ] Respuestas por reglas primero; IA solo para preguntas abiertas; caché
+- [ ] Respaldo entre modelos y modo básico sin IA
+- [ ] Burbuja con streaming, botones rápidos y "Hablar con una persona"
+- [ ] Seguridad: no diagnostica, no receta, no inventa precios, resiste manipulación · commit
+
+## Fase 8. Pulido y calidad
+- [ ] impeccable critique/audit/polish · animate + review-animations · break-ui · mobile-native
+- [ ] Lighthouse móvil (Inicio, Servicios, Reservar): Rendimiento ≥ 85; Accesibilidad, Buenas prácticas y SEO ≥ 90
+- [ ] Pruebas de punta a punta: reservar, dos reservas a la vez, ver la cita en el panel, editar un texto que cambia en la web
+- [ ] Revisión visual en teléfono, tablet y computadora · commit
+
+## Fase 9. Entrega
+- [ ] `DEPLOY.md` paso a paso
+- [ ] `ENTREGA.md`: qué se construyó y qué contenido es inventado
+- [ ] Resumen final · commit

@@ -17,3 +17,15 @@ export function telHref(phone: string): string {
 export function directionsHref(lat: number, lng: number): string {
   return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
 }
+
+/** Precio en la moneda del sitio: "USD 35" (sin decimales si son ,00). */
+export function formatPrice(amount: number, settings: { locale: string; currency: string }): string {
+  return new Intl.NumberFormat(settings.locale, {
+    style: "currency",
+    currency: settings.currency,
+    currencyDisplay: "code",
+    maximumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+  })
+    .format(amount)
+    .replace(/[\u00a0\u202f]/g, " "); // espacios duros de Intl -> espacios normales
+}

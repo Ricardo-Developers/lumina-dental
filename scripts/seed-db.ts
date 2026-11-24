@@ -11,6 +11,8 @@ import { zonedToUtc } from "../src/lib/booking/zoned-time";
 import { addDays } from "../src/lib/time/opening";
 import { seedFaqs, seedTestimonials } from "../src/seed/content";
 import { seedPages } from "../src/seed/pages";
+import { seedPosts } from "../src/seed/posts";
+import { seedServiceDetails } from "../src/seed/service-details";
 import { seedCategories, seedLocations, seedServices, seedSettings } from "../src/seed/site";
 import { seedDentists, seedServiceBuffers } from "../src/seed/team";
 import { loadEnv } from "./env";
@@ -60,6 +62,49 @@ async function upgrade() {
     await must("páginas", db.from("pages").insert(missing));
     console.log(`✓ Páginas agregadas: ${missing.map((p) => p.slug).join(", ")}.`);
   }
+
+  // Tratamientos sin descripción: se completa el detalle de la semilla
+  const services = await must("leer servicios", db.from("services").select("slug, description, image_path"));
+  let filled = 0;
+  for (const s of services as { slug: string; description: string; image_path: string | null }[]) {
+    const d = seedServiceDetails[s.slug];
+    if (!d || s.description.trim() !== "") continue;
+    await must(
+      `detalle de ${s.slug}`,
+      db
+        .from("services")
+        .update({ description: d.description, details: d.details, price_note: d.priceNote, image_path: s.image_path ?? d.imagePath })
+        .eq("slug", s.slug),
+    );
+    filled++;
+  }
+  if (filled) console.log(`✓ Detalle agregado a ${filled} tratamientos.`);
+
+  // Artículos de ejemplo solo si el blog está vacío
+  const posts = await must("leer artículos", db.from("posts").select("id").limit(1));
+  if (posts.length === 0) {
+    const dentists = await must("leer equipo", db.from("dentists").select("id, slug"));
+    await insertPosts(Object.fromEntries((dentists as { id: string; slug: string }[]).map((d) => [d.slug, d.id])));
+  }
+}
+
+async function insertPosts(dentistId: Record<string, string>) {
+  await must(
+    "artículos",
+    db.from("posts").insert(
+      seedPosts.map((p) => ({
+        slug: p.slug,
+        title: p.title,
+        excerpt: p.excerpt,
+        body: p.body,
+        cover_path: p.coverPath,
+        author_dentist_id: dentistId[p.author] ?? null,
+        status: "published",
+        published_at: p.publishedAt,
+      })),
+    ),
+  );
+  console.log(`✓ ${seedPosts.length} artículos de ejemplo agregados.`);
 }
 
 async function main() {
@@ -104,6 +149,10 @@ async function main() {
             category_id: catId[s.categorySlug],
             name: s.name,
             summary: s.summary,
+            description: seedServiceDetails[s.slug]?.description ?? "",
+            details: seedServiceDetails[s.slug]?.details ?? {},
+            price_note: seedServiceDetails[s.slug]?.priceNote ?? "",
+            image_path: seedServiceDetails[s.slug]?.imagePath ?? null,
             duration_minutes: s.durationMinutes,
             buffer_before_minutes: b.before,
             buffer_after_minutes: b.after,
@@ -220,6 +269,7 @@ async function main() {
   );
 
   await must("páginas", db.from("pages").insert(seedPages));
+  await insertPosts(dentistId);
 
   console.log(
     `✓ Semilla cargada: ${services.length} servicios, ${locations.length} sedes, ${dentists.length} dentistas, ${seedFaqs.length} preguntas, ${seedTestimonials.length} testimonios de ejemplo.`,

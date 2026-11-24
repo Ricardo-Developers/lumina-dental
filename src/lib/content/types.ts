@@ -62,6 +62,9 @@ export type UiLabels = {
   services: string;
   allServices: string;
   skipToContent: string;
+  /** Primer paso de la ruta de navegación ("Inicio") y su nombre accesible. */
+  home: string;
+  breadcrumbLabel: string;
   openNow: string;
   closedNow: string;
   closedToday: string;

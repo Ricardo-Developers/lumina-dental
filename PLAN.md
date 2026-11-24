@@ -72,7 +72,7 @@ Marca las casillas al terminar cada tarea. Al cerrar una fase se hace un commit.
 - [x] Prueba intermitente de reservas simultáneas: era un bloqueo mutuo real en la base; corregido con la migración 0006
 
 ## Fase 4. Resto del sitio y SEO
-- [ ] Servicios y detalle · Equipo y detalle · Sedes y detalle con mapa sin clave
+- [x] Servicios y detalle · Equipo y detalle · Sedes y detalle con mapa sin clave (OpenStreetMap)
 - [ ] Precios orientativos · Nosotros · Blog · FAQ con buscador · Urgencias · Contacto
 - [ ] Privacidad · Términos · Aviso médico
 - [ ] Estado "Abierto ahora" por sede

@@ -1,13 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, MapPin, Plus } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
+import { FaqList } from "@/components/page/faq-list";
 import { Button } from "@/components/ui/button";
 import { MediaImage } from "@/components/site/media-image";
 import { OpenStatus } from "@/components/site/open-status";
 import type { Faq } from "@/lib/content/home";
 import { directionsHref, formatPrice, telHref, whatsappHref } from "@/lib/content/format";
 import type { HomeContent, LocationSummary, ServiceCategory, ServiceSummary, SiteSettings } from "@/lib/content/types";
-import { toMinutes } from "@/lib/time/opening";
+import { groupHours } from "@/lib/content/hours";
 
 /**
  * Precios: "Prices like a menu". Grupos con nombre; cada fila con el
@@ -72,35 +73,6 @@ export function PricingSection({
 }
 
 /**
- * Horario por grupos de días con nombre completo: "Lunes a viernes",
- * "Sábado", "Domingo · Cerrado". Los días seguidos con el mismo horario
- * se juntan en una fila.
- */
-function hoursRows(loc: LocationSummary, settings: SiteSettings) {
-  const { weekdays, rangeSeparator, closed } = settings.labels;
-  const order = [1, 2, 3, 4, 5, 6, 0] as const;
-  const text = (d: (typeof order)[number]) =>
-    [...loc.hours[d]]
-      .sort((a, b) => toMinutes(a.start) - toMinutes(b.start))
-      .map((r) => `${r.start} ${rangeSeparator} ${r.end}`)
-      .join(" · ");
-  const rows: { days: string; hours: string }[] = [];
-  for (let i = 0; i < order.length; ) {
-    const start = order[i]!;
-    const value = text(start);
-    let j = i;
-    while (j + 1 < order.length && text(order[j + 1]!) === value) j++;
-    const end = order[j]!;
-    rows.push({
-      days: start === end ? weekdays[start] : `${weekdays[start]} ${rangeSeparator} ${weekdays[end].toLocaleLowerCase("es")}`,
-      hours: value || closed,
-    });
-    i = j + 1;
-  }
-  return rows;
-}
-
-/**
  * Sedes: sobre un paso de tono, una tarjeta por sede con su foto, el
  * estado en vivo, la dirección, el horario completo y tres acciones.
  */
@@ -150,10 +122,10 @@ export function LocationsSection({
                   </span>
                 </address>
                 <dl className="mt-6 space-y-2">
-                  {hoursRows(loc, settings).map((r) => (
+                  {groupHours(loc.hours, settings.labels).map((r) => (
                     <div key={r.days} className="flex justify-between gap-6">
                       <dt className="text-ink-soft">{r.days}</dt>
-                      <dd className="tabular text-right">{r.hours}</dd>
+                      <dd className="tabular text-right">{r.closed ? settings.labels.closed : r.ranges.join(" · ")}</dd>
                     </div>
                   ))}
                 </dl>
@@ -207,20 +179,7 @@ export function FaqSection({ content, faqs }: { content: HomeContent["faq"]; faq
           </Link>
         </div>
         <div data-reveal className="lg:col-span-6 lg:-mt-4">
-          {faqs.slice(0, content.limit).map((f) => (
-            <details key={f.id} className="group">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 py-4 font-display text-[1.25rem] leading-snug transition-colors duration-(--dur-tap) hover:text-brand md:text-[1.375rem] [&::-webkit-details-marker]:hidden">
-                {f.question}
-                <span
-                  aria-hidden
-                  className="grid size-10 shrink-0 place-items-center rounded-full bg-paper-3 text-ink transition-[background-color,color,transform] duration-(--dur-in) ease-(--ease-out) group-open:rotate-45 group-open:bg-brand group-open:text-brand-ink"
-                >
-                  <Plus className="size-4" />
-                </span>
-              </summary>
-              <p className="max-w-[60ch] pr-16 pb-5 text-ink-soft">{f.answer}</p>
-            </details>
-          ))}
+          <FaqList items={faqs.slice(0, content.limit)} />
         </div>
       </div>
     </section>

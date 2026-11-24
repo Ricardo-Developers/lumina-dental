@@ -68,6 +68,8 @@ export const seedSettings: SiteSettings = {
     services: "Servicios",
     allServices: "Ver todos los servicios",
     skipToContent: "Saltar al contenido",
+    home: "Inicio",
+    breadcrumbLabel: "Estás aquí",
     openNow: "Abierto ahora",
     closedNow: "Cerrado ahora",
     closedToday: "Hoy cerrado",

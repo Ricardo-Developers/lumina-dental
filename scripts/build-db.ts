@@ -14,6 +14,8 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { seedFaqs, seedTestimonials } from "../src/seed/content";
 import { seedPages } from "../src/seed/pages";
+import { seedPosts } from "../src/seed/posts";
+import { seedServiceDetails } from "../src/seed/service-details";
 import { seedCategories, seedLocations, seedServices, seedSettings } from "../src/seed/site";
 import { seedDentists, seedServiceBuffers } from "../src/seed/team";
 
@@ -46,9 +48,10 @@ function buildSeed(): string {
 
   for (const s of seedServices) {
     const b = seedServiceBuffers[s.slug] ?? { before: 0, after: 10 };
+    const d = seedServiceDetails[s.slug];
     out.push(
-      `insert into public.services (slug, category_id, name, summary, duration_minutes, buffer_before_minutes, buffer_after_minutes, price_from, sort_order)
-       values (${lit(s.slug)}, ${id("service_categories", s.categorySlug)}, ${lit(s.name)}, ${lit(s.summary)}, ${s.durationMinutes}, ${b.before}, ${b.after}, ${lit(s.priceFrom)}, ${s.order});`,
+      `insert into public.services (slug, category_id, name, summary, description, details, price_note, image_path, duration_minutes, buffer_before_minutes, buffer_after_minutes, price_from, sort_order)
+       values (${lit(s.slug)}, ${id("service_categories", s.categorySlug)}, ${lit(s.name)}, ${lit(s.summary)}, ${lit(d?.description ?? "")}, ${json(d?.details ?? {})}, ${lit(d?.priceNote ?? "")}, ${lit(d?.imagePath ?? null)}, ${s.durationMinutes}, ${b.before}, ${b.after}, ${lit(s.priceFrom)}, ${s.order});`,
     );
   }
 
@@ -104,6 +107,13 @@ function buildSeed(): string {
       `insert into public.testimonials (author, context, quote, is_sample, sort_order) values (${lit(t.author)}, ${lit(t.context)}, ${lit(t.quote)}, true, ${i + 1});`,
     );
   });
+
+  for (const p of seedPosts) {
+    out.push(
+      `insert into public.posts (slug, title, excerpt, body, cover_path, author_dentist_id, status, published_at)
+       values (${lit(p.slug)}, ${lit(p.title)}, ${lit(p.excerpt)}, ${lit(p.body)}, ${lit(p.coverPath)}, ${id("dentists", p.author)}, 'published', ${lit(p.publishedAt)});`,
+    );
+  }
 
   const pages = seedPages.map(
     (p) => `insert into public.pages (slug, title, sections, seo) values (${lit(p.slug)}, ${lit(p.title)}, ${json(p.sections)}, ${json(p.seo)}) on conflict (slug) do nothing;`,

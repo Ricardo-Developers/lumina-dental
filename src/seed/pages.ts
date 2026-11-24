@@ -2,6 +2,8 @@
  * TEXTOS DE LAS PÁGINAS (contenido de ejemplo, editable desde el panel).
  * Se guardan en la tabla `pages` (columna `sections`).
  */
+import { PAGE_SLUGS } from "@/lib/content/page-types";
+import { seedSitePages } from "./site-pages";
 import type { HomeContent } from "@/lib/content/types";
 
 export const seedHome: HomeContent = {
@@ -155,4 +157,13 @@ export const seedHome: HomeContent = {
 
 export const seedPages: { slug: string; title: string; sections: unknown; seo: { title?: string; description?: string } }[] = [
   { slug: "inicio", title: "Inicio", sections: seedHome, seo: {} },
+  ...(Object.keys(seedSitePages) as (keyof typeof seedSitePages)[]).map((key) => {
+    const sections = seedSitePages[key] as { seo?: { title: string; description: string }; intro?: { title: string }; title?: string };
+    return {
+      slug: PAGE_SLUGS[key],
+      title: sections.intro?.title ?? sections.title ?? PAGE_SLUGS[key],
+      sections: seedSitePages[key],
+      seo: sections.seo ?? {},
+    };
+  }),
 ];

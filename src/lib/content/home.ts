@@ -28,9 +28,10 @@ export async function getPageSections<T>(slug: string): Promise<T> {
   "use cache";
   cacheLife("hours");
   cacheTag(SITE_TAG, `page:${slug}`);
-  const { data, error } = await createPublicClient().from("pages").select("sections").eq("slug", slug).single();
+  const { data, error } = await createPublicClient().from("pages").select("sections").eq("slug", slug).maybeSingle();
   if (error) fail(`la página "${slug}"`, error.message);
-  return data.sections as T;
+  // Una página aún no guardada en la base usa la semilla completa (withDefaults)
+  return (data?.sections ?? {}) as T;
 }
 
 /** Contenido de Inicio, completado con la semilla donde falte algo (`withDefaults`). */

@@ -6,6 +6,7 @@ import { CAN, requireStaff, type Staff } from "@/lib/auth/staff";
 import { AVAILABILITY_TAG } from "@/lib/booking/next-slot";
 import { zonedToUtc } from "@/lib/booking/zoned-time";
 import { SITE_TAG } from "@/lib/content/site";
+import { isAllowedImagePath } from "@/lib/media/paths";
 import { logActivity } from "@/lib/panel/activity";
 import { slugify } from "@/lib/panel/media";
 import { createSessionClient } from "@/lib/supabase/server";
@@ -16,7 +17,7 @@ type Result = { ok: true; id?: string; slug?: string } | { ok: false; error: str
 const time = z.string().regex(/^\d{2}:\d{2}$/);
 const range = z.object({ weekday: z.number().int().min(0).max(6), start: time, end: time }).refine((r) => r.end > r.start);
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(80);
-const imagePath = z.string().max(300).regex(/^\/[\w\-./]+$/).nullable();
+const imagePath = z.string().max(400).refine(isAllowedImagePath).nullable();
 
 async function guard(): Promise<Staff | null> {
   const staff = await requireStaff();

@@ -71,7 +71,7 @@ export default async function ServiceEditPage({ params }: PageProps<"/panel/trat
         {P.clinic.services.title}
       </Link>
       <PanelHeader title={isNew ? P.clinic.services.new : initial.name} />
-      <ServiceEditor initial={initial} categories={cats.data ?? []} images={images} currency={settings.currency} />
+      <ServiceEditor key={initial.id ?? "nuevo"} initial={initial} categories={cats.data ?? []} images={images} currency={settings.currency} />
     </div>
   );
 }

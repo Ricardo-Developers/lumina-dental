@@ -60,7 +60,7 @@ export default async function DentistEditPage({ params }: PageProps<"/panel/espe
         {P.clinic.dentists.title}
       </Link>
       <PanelHeader title={isNew ? P.clinic.dentists.new : `${initial.title} ${initial.name}`} />
-      <DentistEditor initial={initial} services={services.data ?? []} locations={locations.data ?? []} images={images} weekdays={settings.labels.weekdays} />
+      <DentistEditor key={initial.id ?? "nuevo"} initial={initial} services={services.data ?? []} locations={locations.data ?? []} images={images} weekdays={settings.labels.weekdays} />
       {!isNew ? (
         <BlocksManager title={P.clinic.fields.vacations} rows={toBlockRows((blocks.data ?? []) as Parameters<typeof toBlockRows>[0], settings.timezone)} kind="vacation" dentistId={id} timezone={settings.timezone} locale={settings.locale} />
       ) : null}

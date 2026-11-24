@@ -38,6 +38,13 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   poweredByHeader: false,
+  // Fotos subidas desde el panel: el navegador las achica antes, así que 4 MB
+  // sobra (Vercel no acepta más de 4,5 MB por petición)
+  experimental: { serverActions: { bodySizeLimit: "4mb" } },
+  // Imágenes subidas desde el panel (depósito público "media" de Supabase)
+  images: supabase
+    ? { remotePatterns: [{ protocol: "https", hostname: new URL(supabase).hostname, pathname: "/storage/v1/object/public/media/**" }] }
+    : undefined,
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

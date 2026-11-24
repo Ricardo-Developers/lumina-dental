@@ -7,6 +7,7 @@ import { CAN, requireStaff } from "@/lib/auth/staff";
 import { isHex, themeChecks } from "@/lib/color/contrast";
 import { PAGE_SLUGS } from "@/lib/content/page-types";
 import { SITE_TAG } from "@/lib/content/site";
+import { isAllowedImagePath } from "@/lib/media/paths";
 import { logActivity } from "@/lib/panel/activity";
 import { createSessionClient } from "@/lib/supabase/server";
 import { seedHome } from "@/seed/pages";
@@ -90,7 +91,7 @@ const themeSchema = z.object({
   brand: z.string().refine(isHex),
   gold: z.string().refine(isHex),
   fonts: z.object({ display: z.enum(Object.keys(FONT_OPTIONS) as [string, ...string[]]), text: z.enum(Object.keys(FONT_OPTIONS) as [string, ...string[]]) }),
-  logoPath: z.string().max(400).nullable(),
+  logoPath: z.string().max(400).refine(isAllowedImagePath).nullable(),
 });
 
 /** Colores de marca y acento (con contraste AA obligatorio), letras y logo. */

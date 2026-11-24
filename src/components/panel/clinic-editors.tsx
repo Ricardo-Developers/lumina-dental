@@ -13,11 +13,11 @@ type Img = { path: string; alt: string };
 const F = P.clinic.fields;
 
 function errorText(e: string) {
-  return e === "slug_taken" ? `${F.slug}: ya existe.` : e === "forbidden" ? P.common.forbidden : e === "invalid" ? "Revisa los campos marcados." : P.common.error;
+  return e === "slug_taken" ? `${F.slug}: ya existe.` : e === "forbidden" ? P.common.forbidden : e === "invalid" ? P.common.invalid : P.common.error;
 }
 
 /** Estado de un editor: valores, si hay cambios y cómo guardar. */
-function useEditor<T>(initial: T, save: (v: T) => Promise<{ ok: boolean; id?: string; error?: string }>, basePath: string, isNew: boolean) {
+function useEditor<T extends { id: string | null }>(initial: T, save: (v: T) => Promise<{ ok: boolean; id?: string; error?: string }>, basePath: string, isNew: boolean) {
   const router = useRouter();
   const [v, setV] = useState(initial);
   const [saved, setSaved] = useState(initial);
@@ -31,14 +31,17 @@ function useEditor<T>(initial: T, save: (v: T) => Promise<{ ok: boolean; id?: st
     },
     bar: (
       <SaveBar
-        dirty={isNew || JSON.stringify(v) !== JSON.stringify(saved)}
+        dirty={!v.id || JSON.stringify(v) !== JSON.stringify(saved)}
         pending={pending}
         message={msg}
         onSave={() =>
           start(async () => {
             const r = await save(v);
             if (r.ok) {
-              setSaved(v);
+              // El registro creado ya tiene número: el siguiente "Guardar" actualiza, no duplica
+              const next = r.id && !v.id ? { ...v, id: r.id } : v;
+              setV(next);
+              setSaved(next);
               setMsg({ tone: "ok", text: isNew ? P.clinic.created : P.common.saved });
               if (isNew && r.id) router.replace(`${basePath}/${r.id}`);
               else router.refresh();

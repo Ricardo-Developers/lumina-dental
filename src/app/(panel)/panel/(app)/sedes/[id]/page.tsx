@@ -52,7 +52,7 @@ export default async function LocationEditPage({ params }: PageProps<"/panel/sed
         {P.clinic.locations.title}
       </Link>
       <PanelHeader title={isNew ? P.clinic.locations.new : initial.name} />
-      <LocationEditor initial={initial} images={images} weekdays={settings.labels.weekdays} />
+      <LocationEditor key={initial.id ?? "nuevo"} initial={initial} images={images} weekdays={settings.labels.weekdays} />
       {!isNew ? (
         <BlocksManager title={P.clinic.fields.closures} rows={toBlockRows((blocks.data ?? []) as Parameters<typeof toBlockRows>[0], settings.timezone)} kind="closure" locationId={id} timezone={settings.timezone} locale={settings.locale} />
       ) : null}

@@ -94,7 +94,7 @@ Marca las casillas al terminar cada tarea. Al cerrar una fase se hace un commit.
 - [x] Acceso con correo y contraseña, roles (dueño, administrador, recepción, dentista), sin registro público · recuperar contraseña por correo · límite de intentos
 - [x] Inicio: hoy, 7 días, cancelaciones, ocupación, gráficas, alertas, puesta en marcha
 - [x] Citas: lista, calendario día/semana/mes, arrastrar para reprogramar, filtros, búsqueda, exportar, imprimir, cita manual, tiempo real · ficha con estado, notas, enlace para el paciente por WhatsApp e historial
-- [ ] Pacientes, Dentistas, Servicios, Sedes (horarios, vacaciones, cierres, feriados)
+- [x] Pacientes, Dentistas, Servicios, Sedes (horarios, vacaciones, cierres, feriados) · cada cambio se ve en el sitio en segundos
 - [ ] Sitio web: datos generales, logo, colores con revisión de contraste, tipografías, secciones, FAQs, testimonios, blog, medios
 - [ ] Mensajes, Asistente IA, Configuración de reservas, Usuarios, Registro de actividad
 - [ ] Modo claro y oscuro, usable en teléfono · commit

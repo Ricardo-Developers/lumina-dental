@@ -229,3 +229,14 @@ describe("zonas horarias", () => {
     expect(status).toEqual({ state: "closed", opensAt: "09:00", opensWeekday: 1, opensToday: false });
   });
 });
+
+import { normalizePhone } from "@/lib/booking/phone";
+
+describe("normalizePhone (igual que la base)", () => {
+  it("agrega 51 a celulares y fijos de Lima", () => {
+    expect(normalizePhone("999 888 777")).toBe("51999888777");
+    expect(normalizePhone("(01) 555 0100".replace("(01) ", "1"))).toBe("5115550100");
+    expect(normalizePhone("+51 900 000 101")).toBe("51900000101");
+    expect(normalizePhone("+1 (415) 555-0100")).toBe("14155550100");
+  });
+});

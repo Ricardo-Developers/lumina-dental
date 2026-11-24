@@ -105,3 +105,7 @@ Una línea por decisión: qué se decidió y por qué.
 - 2026-11-24 · Arrastrar en la agenda (día: columna por especialista; semana: columna por día) en pasos de 15 minutos; un toque corto abre la cita. Alternativa sin arrastre (teclado, lector de pantalla): la ficha tiene fecha, hora y especialista en un formulario.
 - 2026-11-24 · El enlace privado del paciente no se puede volver a mostrar (la base guarda solo su huella): desde la ficha se genera uno nuevo y se envía por WhatsApp con un mensaje listo. Sin servicios de pago para mensajes automáticos.
 - 2026-11-24 · Exportar CSV con BOM (Excel reconoce las tildes) y celdas que empiezan con =, +, - o @ protegidas para que Excel no las ejecute como fórmulas.
+- 2026-11-24 · Formularios del panel con piezas comunes (`src/components/panel/forms.tsx`): etiqueta visible, foco claro, 44 px táctiles, barra de guardar que avisa cambios pendientes y al salir de la página.
+- 2026-11-24 · Horarios y tratamientos de un especialista se reemplazan sin huecos: primero se insertan las filas nuevas y después se borran las viejas. Si algo falla, nunca queda sin horario.
+- 2026-11-24 · Al guardar clínica o sitio: `updateTag` de `site` y `availability`; la web y las horas libres cambian en segundos. Vacaciones, cierres y feriados se guardan como días completos en hora de la clínica.
+- 2026-11-24 · Teléfono normalizado también en TypeScript (`normalizePhone`, con prueba) con la misma regla que la base, para no depender de permisos sobre la función SQL.

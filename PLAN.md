@@ -91,8 +91,8 @@ Marca las casillas al terminar cada tarea. Al cerrar una fase se hace un commit.
 - Pendiente para el panel (fase 6): enviar el enlace de la cita por correo/WhatsApp automático (hoy el paciente lo guarda desde la confirmación)
 
 ## Fase 6. Panel administrativo
-- [ ] Acceso con correo y contraseña, roles (dueño, administrador, recepción, dentista), sin registro público
-- [ ] Inicio: hoy, 7 días, cancelaciones, ocupación, gráficas, alertas, puesta en marcha
+- [x] Acceso con correo y contraseña, roles (dueño, administrador, recepción, dentista), sin registro público · recuperar contraseña por correo · límite de intentos
+- [x] Inicio: hoy, 7 días, cancelaciones, ocupación, gráficas, alertas, puesta en marcha
 - [ ] Citas: lista, calendario día/semana/mes, arrastrar para reprogramar, filtros, búsqueda, exportar, imprimir, cita manual, tiempo real
 - [ ] Pacientes, Dentistas, Servicios, Sedes (horarios, vacaciones, cierres, feriados)
 - [ ] Sitio web: datos generales, logo, colores con revisión de contraste, tipografías, secciones, FAQs, testimonios, blog, medios

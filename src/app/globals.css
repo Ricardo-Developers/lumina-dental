@@ -57,6 +57,10 @@
   --chart-2: #4f8a63;
   --chart-4: #6b7c71;
   --chart-5: #f0857a;
+  /* Los tonos se recalculan aquí: una variable se resuelve donde se declara */
+  --tint-1: color-mix(in oklab, var(--brand) 14%, var(--paper));
+  --tint-2: color-mix(in oklab, var(--gold) 16%, var(--paper));
+  --tint-3: color-mix(in oklab, var(--brand) 8%, #1b2a33);
   color-scheme: dark;
 }
 

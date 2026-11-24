@@ -110,7 +110,7 @@ export function ListEditor({ label, items, onChange, hint, addLabel = P.common.a
       <ul className="mt-2 space-y-2">
         {items.map((item, i) => (
           <li key={i} className="flex items-center gap-1.5">
-            <input value={item} onChange={(e) => onChange(items.map((x, j) => (j === i ? e.target.value : x)))} aria-label={`${label} ${i + 1}`} className={`${inputClass} mt-0 flex-1`} />
+            <input value={item} onChange={(e) => onChange(items.map((x, j) => (j === i ? e.target.value : x)))} aria-label={`${label} ${i + 1}`} className={`${inputClass} mt-0 min-w-0 flex-1`} />
             <RowButtons index={i} count={items.length} onMove={(to) => onChange(move(items, i, to))} onRemove={() => onChange(items.filter((_, j) => j !== i))} />
           </li>
         ))}
@@ -152,7 +152,7 @@ export function Repeater<T extends Record<string, string>>({ label, items, onCha
           <li key={i} className="rounded-[1rem] bg-paper p-3">
             <div className="flex items-start gap-2">
               <span className="tabular mt-3 w-6 shrink-0 text-center text-small text-ink-soft">{i + 1}</span>
-              <div className="grid flex-1 gap-3">
+              <div className="grid min-w-0 flex-1 gap-3">
                 {fields.map((f) =>
                   f.multiline ? (
                     <TextArea key={f.key} label={f.label} value={item[f.key] ?? ""} rows={2} onChange={(v) => onChange(items.map((x, j) => (j === i ? { ...x, [f.key]: v } : x)))} />

@@ -85,7 +85,7 @@ export function ContentNode({ name, value, onChange, images, depth = 0 }: { name
                   <span className="min-w-0 flex-1 truncate font-medium">{preview(item) || label}</span>
                   <ChevronDown aria-hidden className="size-4 text-ink-soft transition-transform duration-(--dur-tap) group-open:rotate-180" />
                 </summary>
-                <div className="space-y-4 px-4 pb-4">
+                <div className="min-w-0 space-y-4 px-3 pb-4 sm:px-4">
                   <ContentNode name={name} value={item} onChange={(v) => onChange(value.map((x, j) => (j === i ? v : x)))} images={images} depth={depth + 1} />
                   <div className="flex flex-wrap gap-1">
                     <Button type="button" variant="ghost" size="sm" disabled={i === 0} onClick={() => move(i, i - 1)} className="gap-1">
@@ -125,7 +125,7 @@ export function ContentNode({ name, value, onChange, images, depth = 0 }: { name
         {label}
         <ChevronDown aria-hidden className="size-4 text-ink-soft transition-transform duration-(--dur-tap) group-open:rotate-180" />
       </summary>
-      <div className="space-y-4 px-3 pt-1 pb-3">{fields}</div>
+      <div className="min-w-0 space-y-4 px-2 pt-1 pb-3 sm:px-3">{fields}</div>
     </details>
   );
 }

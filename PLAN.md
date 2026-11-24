@@ -96,8 +96,8 @@ Marca las casillas al terminar cada tarea. Al cerrar una fase se hace un commit.
 - [x] Citas: lista, calendario día/semana/mes, arrastrar para reprogramar, filtros, búsqueda, exportar, imprimir, cita manual, tiempo real · ficha con estado, notas, enlace para el paciente por WhatsApp e historial
 - [x] Pacientes, Dentistas, Servicios, Sedes (horarios, vacaciones, cierres, feriados) · cada cambio se ve en el sitio en segundos
 - [x] Sitio web: datos generales, logo, colores con revisión de contraste, tipografías, secciones (editor automático), FAQs, testimonios, blog con vista previa, imágenes (subida a Supabase Storage)
-- [ ] Mensajes, Asistente IA, Configuración de reservas, Usuarios, Registro de actividad
-- [ ] Modo claro y oscuro, usable en teléfono · commit
+- [x] Mensajes, Configuración de reservas, Usuarios (invitar, rol, activar), Registro de actividad · la configuración del Asistente IA llega con la fase 7
+- [x] Modo claro y oscuro, usable en teléfono, tablet y computadora · commit
 
 ## Fase 7. Asistente de IA
 - [ ] Lista vigente de modelos gratis de OpenRouter en `src/config/ai-models.ts` + script para refrescarla

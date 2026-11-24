@@ -41,6 +41,7 @@ El avance está en `PLAN.md`, las decisiones en `DECISIONES.md` y el diseño en 
 | `npm run seed:admin` | Crea el primer usuario del panel (dueño) desde ADMIN_EMAIL/ADMIN_PASSWORD |
 | `npm run build:hero` | Prepara los fotogramas de la portada (desde `assets-source/video` con ffmpeg o desde `assets-source/hero-frames`) |
 | `npm run build:images` | Optimiza las fotos de `assets-source/` hacia `public/media/` |
+| `npm run build:favicon` | Regenera `src/app/favicon.ico` (16, 32 y 48 px) con el símbolo de la marca |
 | http://localhost:3700/sistema | Muestrario del sistema de diseño (solo en desarrollo) |
 
 (Se irán sumando: modelos de IA.)

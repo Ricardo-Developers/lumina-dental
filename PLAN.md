@@ -77,7 +77,7 @@ Marca las casillas al terminar cada tarea. Al cerrar una fase se hace un commit.
 - [x] Privacidad · Términos · Aviso médico (base de ejemplo: revisar con abogado)
 - [x] Estado "Abierto ahora" por sede (sedes, contacto, urgencias y pie)
 - [x] 404 (con 404 real), error, sitemap, robots, manifest, ícono SVG y para iPhone, imagen para compartir · cabeceras de seguridad
-- [ ] Reemplazar `favicon.ico` de ejemplo de Next.js por el de la marca (pendiente de permiso del dueño)
+- [x] `favicon.ico` de la marca (16, 32 y 48 px), generado con `npm run build:favicon`
 - [x] Metadatos (canónica y tarjeta por página) y datos estructurados · commit
 
 ## Fase 5. Reservas

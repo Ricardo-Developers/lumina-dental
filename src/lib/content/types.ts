@@ -204,7 +204,14 @@ export type HomeContent = {
     text: string;
     linkLabel: string;
   };
-  howItWorks: { heading: string; steps: { runIn: string; text: string; image: ImageRef }[] };
+  /** Tu primera visita: pasos numerados y un clip del equipo. */
+  firstVisit: {
+    heading: string;
+    text: string;
+    steps: { title: string; text: string }[];
+    cta: CtaLink;
+    video: { mp4: string; webm?: string; poster: string; label: string };
+  };
   testimonial: { heading: string };
   pricing: { heading: string; note: string; linkLabel: string; image: ImageRef };
   locations: { image: ImageRef; title: string; hoursLabel: string };

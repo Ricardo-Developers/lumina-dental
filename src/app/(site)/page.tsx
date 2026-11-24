@@ -1,6 +1,7 @@
 import { HomeHero } from "@/components/home/home-hero";
 import { IntroSection, ServicesSection } from "@/components/home/sections-a";
-import { HowItWorksSection, TestimonialSection } from "@/components/home/sections-b";
+import { FirstVisitSection } from "@/components/home/first-visit";
+import { TestimonialSection } from "@/components/home/sections-b";
 import { StatsSection, TeamSection } from "@/components/home/sections-d";
 import { CtaSection, FaqSection, LocationsSection } from "@/components/home/sections-c";
 import { getDentistCards, getFaqs, getHomeContent, getTestimonials } from "@/lib/content/home";
@@ -29,7 +30,7 @@ export default async function HomePage() {
         counts={{ dentists: dentists.length, services: services.length, locations: locations.length }}
       />
       <TeamSection content={home.team} dentists={dentists} />
-      <HowItWorksSection content={home.howItWorks} />
+      <FirstVisitSection content={home.firstVisit} />
       <TestimonialSection content={home.testimonial} testimonials={testimonials} />
       <LocationsSection content={home.locations} locations={locations} settings={settings} />
       <FaqSection content={home.faq} faqs={faqs} settings={settings} />

@@ -78,25 +78,22 @@ export const seedHome: HomeContent = {
     text: "Cada caso se conversa en equipo. Tú eliges con quién atenderte.",
     linkLabel: "Conoce al equipo",
   },
-  howItWorks: {
-    heading: "Reservar toma tres minutos",
+  firstVisit: {
+    heading: "Tu primera visita, sin sorpresas",
+    text: "Esto es lo que pasa desde que cruzas la puerta.",
     steps: [
-      {
-        runIn: "Eliges",
-        text: "el tratamiento, el dentista o cualquiera disponible, la sede y la hora. Solo ves horas realmente libres.",
-        image: { src: "/media/site/patient-smile-exam.webp", alt: "Paciente sonriendo durante una revisión" },
-      },
-      {
-        runIn: "Confirmas",
-        text: "con tu nombre y tu teléfono. Recibes un código de cita y un enlace para verla, cambiarla o cancelarla.",
-        image: { src: "/media/site/smile-mirror-closeup.webp", alt: "Primer plano de una sonrisa frente a un espejo dental" },
-      },
-      {
-        runIn: "Llegas",
-        text: "y te atendemos a tu hora. Si algo cambia, reprogramas tú mismo hasta 24 horas antes, sin llamadas.",
-        image: { src: "/media/site/clinic-operatory-chair.webp", alt: "Consultorio listo para recibir al paciente" },
-      },
+      { title: "Llegas y te recibimos", text: "Recepción confirma tus datos en un minuto. Si reservaste en línea, ya tenemos todo." },
+      { title: "Conversamos", text: "Antes de mirar, escuchamos: qué te molesta, qué te preocupa y qué esperas del tratamiento." },
+      { title: "Revisamos juntos", text: "Examen completo con fotos y radiografía digital. Ves en pantalla lo mismo que tu dentista." },
+      { title: "Sales con un plan", text: "Opciones, prioridades y costos por escrito. Tú decides cuándo y por dónde empezar." },
     ],
+    cta: { label: "Reservar mi primera visita", href: "/reservar?servicio=evaluacion" },
+    video: {
+      mp4: "/media/motion/team-at-work.mp4",
+      webm: "/media/motion/team-at-work.webm",
+      poster: "/media/motion/team-at-work-poster.webp",
+      label: "Especialistas de Lumina Dental atendiendo a un paciente",
+    },
   },
   testimonial: {
     heading: "Lo que cuentan nuestros pacientes",

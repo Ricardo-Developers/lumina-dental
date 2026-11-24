@@ -1,35 +1,5 @@
-import { MediaImage } from "@/components/site/media-image";
 import type { Testimonial } from "@/lib/content/home";
 import type { HomeContent } from "@/lib/content/types";
-
-/**
- * Cómo reservar: tres columnas iguales, una por paso. Cada una con foto
- * vertical y su texto, que abre con el verbo que da el orden.
- */
-export function HowItWorksSection({ content }: { content: HomeContent["howItWorks"] }) {
-  return (
-    <section aria-labelledby="inicio-como" className="page-gutter py-(--section)">
-      <div className="page-container">
-        <h2 id="inicio-como" data-reveal className="max-w-[16ch] text-head leading-[1.05]">
-          {content.heading}
-        </h2>
-        <ol className="mt-12 grid gap-10 md:mt-16 md:grid-cols-3 md:gap-6 lg:gap-8">
-          {content.steps.map((step) => (
-            <li key={step.runIn} data-reveal className="photo-hover">
-              <div className="overflow-hidden">
-                <MediaImage image={step.image} ratio="4/5" sizes="(min-width: 768px) 33vw, 100vw" />
-              </div>
-              <p className="mt-5 max-w-[34ch]">
-                <strong className="block text-sub font-display font-normal leading-tight tracking-[-0.01em]">{step.runIn}</strong>
-                <span className="mt-2 block">{step.text}</span>
-              </p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
 
 /**
  * Testimonios: sobre un paso de tono, una cita grande a la izquierda y las

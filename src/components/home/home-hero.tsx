@@ -96,7 +96,7 @@ export function HomeHero({ content, settings }: { content: HomeContent["hero"]; 
 
   return (
     <>
-      <section id="portada" data-hero aria-labelledby="portada-titulo" className="relative -mt-(--header-h) h-svh">
+      <section id="portada" data-hero aria-labelledby="portada-titulo" className="relative -mt-(--header-h) h-svh [overflow-anchor:none]">
         <div data-hero-media className="sticky top-0 h-svh overflow-hidden bg-paper-2">
           {/* Primer fotograma: imagen prioritaria (LCP). Vertical en teléfono, horizontal en el resto. */}
           <picture>

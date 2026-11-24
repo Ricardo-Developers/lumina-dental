@@ -20,6 +20,34 @@ type Props = {
 };
 
 const PORTRAIT_QUERY = "(max-aspect-ratio: 4/5)";
+
+/**
+ * Memoria de la visita: dónde estaba el scroll del Inicio la última vez y si
+ * la navegación actual vino de "Atrás/Adelante" del navegador (se apaga con
+ * cualquier clic). Sirve para decidir si al volver se respeta la posición
+ * (más abajo de la portada) o se empieza desde el capítulo 1.
+ */
+let lastHomeScroll = 0;
+let cameByHistory = false;
+type NavigateEvent = Event & { navigationType: "push" | "replace" | "reload" | "traverse" };
+if (typeof window !== "undefined") {
+  const nav = (window as Window & { navigation?: EventTarget }).navigation;
+  if (nav) {
+    // Navigation API: avisa ANTES de que se dibuje la página (popstate llega tarde)
+    nav.addEventListener("navigate", (e) => {
+      const type = (e as NavigateEvent).navigationType;
+      if (type === "traverse") cameByHistory = true;
+      if (type === "push") cameByHistory = false;
+    });
+  } else {
+    window.addEventListener("popstate", () => {
+      cameByHistory = true;
+    });
+    document.addEventListener("click", () => {
+      cameByHistory = false;
+    }, true);
+  }
+}
 const frameUrl = (set: FrameSet, i: number) => `${set.path}/${String(i + 1).padStart(4, "0")}.webp`;
 
 /** Orden de carga progresivo: primero 1 de cada 16, luego 1 de cada 8, 4, 2 y todos. */
@@ -91,6 +119,37 @@ export function HeroSequence({ desktop, mobile, chapters = 1, lengthDesktop = 2.
     };
     applyHeight();
     section.dataset.enhanced = "true";
+
+    // Al llegar al Inicio (enlace, logo o botón Atrás) con el scroll a mitad
+    // del video, se vuelve al principio: el recorrido tiene sentido desde el
+    // capítulo 1. Si se vuelve a una parte más abajo (preguntas, sedes), se
+    // respeta. Se vigila un momento porque el navegador y Next.js restauran
+    // el scroll en distintos instantes; si la persona se mueve, no se toca.
+    let userMoved = false;
+    const markMoved = () => {
+      userMoved = true;
+    };
+    const intentEvents = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    intentEvents.forEach((e) => window.addEventListener(e, markMoved, { passive: true, once: true }));
+    const heroEnd = () => section.offsetHeight - window.innerHeight * (1 + overlap);
+    // Con "Atrás" hacia una posición más abajo de la portada, se vuelve ahí. El
+    // navegador no puede hacerlo solo: restaura antes de que el Inicio esté
+    // dibujado, sobre la página anterior (más corta), y la posición se recorta.
+    const backTarget = cameByHistory && lastHomeScroll >= heroEnd() ? lastHomeScroll : null;
+    const settleScroll = () => {
+      if (userMoved) return;
+      if (backTarget !== null) {
+        if (Math.abs(window.scrollY - backTarget) > 2) window.scrollTo({ top: backTarget, behavior: "instant" });
+      } else if (window.scrollY > 0 && window.scrollY < heroEnd()) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+    };
+    settleScroll();
+    const resetTimers = [50, 200, 450].map((ms) => window.setTimeout(settleScroll, ms));
+    const rememberScroll = () => {
+      if (window.location.pathname === "/") lastHomeScroll = window.scrollY;
+    };
+    window.addEventListener("scroll", rememberScroll, { passive: true });
 
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -204,6 +263,9 @@ export function HeroSequence({ desktop, mobile, chapters = 1, lengthDesktop = 2.
     return () => {
       disposed = true;
       generation++;
+      resetTimers.forEach(clearTimeout);
+      window.removeEventListener("scroll", rememberScroll);
+      intentEvents.forEach((e) => window.removeEventListener(e, markMoved));
       if (raf) cancelAnimationFrame(raf);
       window.cancelIdleCallback?.(idleId as number);
       window.removeEventListener("scroll", schedule);

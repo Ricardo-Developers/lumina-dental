@@ -212,7 +212,13 @@ export type HomeContent = {
     cta: CtaLink;
     video: { mp4: string; webm?: string; poster: string; label: string };
   };
-  testimonial: { heading: string };
+  testimonial: { heading: string; prevLabel: string; nextLabel: string; counter: string };
+  /** Formas de pago, convenios y financiamiento. */
+  payments: {
+    heading: string;
+    text: string;
+    groups: { title: string; items: { initials: string; title: string; text: string }[] }[];
+  };
   pricing: { heading: string; note: string; linkLabel: string; image: ImageRef };
   locations: { image: ImageRef; title: string; hoursLabel: string };
   faq: { heading: string; facts: string[]; linkLabel: string; tallImage: ImageRef; squareImage: ImageRef; limit: number };

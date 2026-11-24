@@ -97,6 +97,36 @@ export const seedHome: HomeContent = {
   },
   testimonial: {
     heading: "Lo que cuentan nuestros pacientes",
+    prevLabel: "Testimonio anterior",
+    nextLabel: "Testimonio siguiente",
+    counter: "{n} de {total}",
+  },
+  payments: {
+    heading: "Pagar no debería ser el problema",
+    text: "Aceptamos los medios de pago más usados en Lima y te damos el presupuesto por escrito antes de empezar.",
+    groups: [
+      {
+        title: "Formas de pago",
+        items: [
+          { initials: "S/", title: "Efectivo", text: "Soles o dólares, al tipo de cambio del día." },
+          { initials: "TC", title: "Tarjetas", text: "Débito y crédito, en una sola cuota o en varias." },
+          { initials: "Y", title: "Yape", text: "Pago al instante desde tu celular." },
+          { initials: "P", title: "Plin", text: "Desde la app de tu banco." },
+          { initials: "TR", title: "Transferencia", text: "Bancaria, el mismo día de la cita." },
+        ],
+      },
+      {
+        title: "Convenios",
+        items: [
+          { initials: "SS", title: "Seguros de salud", text: "Te damos factura e informe para pedir el reembolso." },
+          { initials: "EM", title: "Empresas", text: "Tarifas especiales para colaboradores de empresas en convenio." },
+        ],
+      },
+      {
+        title: "Financiamiento",
+        items: [{ initials: "0%", title: "Cuotas sin intereses", text: "Ortodoncia e implantes en pagos mensuales durante el tratamiento." }],
+      },
+    ],
   },
   pricing: {
     heading: "Precios orientativos",

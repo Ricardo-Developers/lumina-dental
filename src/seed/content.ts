@@ -21,4 +21,7 @@ export const seedTestimonials: { author: string; context: string; quote: string 
   { author: "Lucía M.", context: "Alineadores invisibles", quote: "Vi en la pantalla cómo iban a quedar mis dientes antes de decidir. Un año después, quedaron así. Nunca me apuraron." },
   { author: "Jorge P.", context: "Implante dental", quote: "Tenía miedo a la cirugía. El doctor me explicó cada paso y fue más tranquilo que una extracción." },
   { author: "Mariana T.", context: "Mamá de un paciente de 6 años", quote: "Mi hijo salió contento y quiere volver. Para nosotros eso vale más que cualquier otra cosa." },
+  { author: "Carlos R.", context: "Limpieza dental profunda", quote: "Me explicaron qué estaban haciendo en cada momento. Por primera vez no salí con miedo de volver." },
+  { author: "Sofía L.", context: "Blanqueamiento", quote: "Me dieron el precio por escrito antes de empezar y fue exactamente lo que pagué." },
+  { author: "Diego A.", context: "Urgencia dental", quote: "Escribí un sábado con dolor y me atendieron esa misma mañana en San Isidro." },
 ];

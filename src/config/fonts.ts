@@ -41,18 +41,6 @@ export const newsreader = Newsreader({
   fallback: ["Georgia", "serif"],
 });
 
-/** Familias disponibles para elegir en el panel (clave guardada en la base de datos). */
-export const FONT_OPTIONS = {
-  "clash-grotesk": { label: "Clash Grotesk", cssVar: "--font-clash-grotesk" },
-  satoshi: { label: "Satoshi", cssVar: "--font-satoshi" },
-  newsreader: { label: "Newsreader", cssVar: "--font-newsreader" },
-} as const;
-
-export type FontKey = keyof typeof FONT_OPTIONS;
-
-export const DEFAULT_FONTS: { display: FontKey; text: FontKey } = {
-  display: "newsreader",
-  text: "satoshi",
-};
+export { DEFAULT_FONTS, FONT_OPTIONS, type FontKey } from "./font-options";
 
 export const fontVariables = `${clashGrotesk.variable} ${satoshi.variable} ${newsreader.variable}`;

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Phone } from "lucide-react";
 import { HomeLink } from "@/components/site/home-link";
-import { LogoMark } from "@/components/site/logo-mark";
+import { BrandMark } from "@/components/site/brand-mark";
 import { fill, telHref } from "@/lib/content/format";
 import { getCurrentYear, getSiteShell } from "@/lib/content/site";
 
@@ -10,7 +10,7 @@ import { getCurrentYear, getSiteShell } from "@/lib/content/site";
  * completo. Menos distracciones mientras se completa la cita.
  */
 export default async function BookingLayout({ children }: LayoutProps<"/">) {
-  const [{ settings }, year] = await Promise.all([getSiteShell(), getCurrentYear()]);
+  const [{ settings, theme }, year] = await Promise.all([getSiteShell(), getCurrentYear()]);
   return (
     <>
       <a
@@ -22,7 +22,7 @@ export default async function BookingLayout({ children }: LayoutProps<"/">) {
       <header className="page-gutter">
         <div className="page-container flex h-(--header-h) items-center justify-between gap-6">
           <HomeLink className="flex items-center gap-3">
-            <LogoMark className="size-9 lg:size-10" />
+            <BrandMark logoPath={theme.logoPath} className="size-9 lg:size-10" />
             <span className="font-display text-[1.5rem] leading-none tracking-[-0.01em] lg:text-[1.625rem]">{settings.name}</span>
           </HomeLink>
           <a href={telHref(settings.contact.phone)} className="tabular inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline">

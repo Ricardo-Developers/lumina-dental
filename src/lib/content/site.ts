@@ -4,6 +4,7 @@ import { createPublicClient } from "@/lib/supabase/public";
 import { toLocal } from "@/lib/time/opening";
 import { seedSettings } from "@/seed/site";
 import { withDefaults } from "./defaults";
+import { readTheme } from "./theme";
 import type { Closure, LocationSummary, SiteSettings, SiteShell, Weekday, WeeklyHours } from "./types";
 
 /** Etiqueta de caché del contenido global: el panel la invalida al guardar. */
@@ -38,7 +39,7 @@ async function readSiteShell(): Promise<SiteShell> {
 
   const db = createPublicClient();
   const [settings, booking, categories, services, locations, closures] = await Promise.all([
-    db.from("site_settings").select("data").eq("id", 1).single(),
+    db.from("site_settings").select("data, theme").eq("id", 1).single(),
     db.from("booking_settings").select("timezone").eq("id", 1).single(),
     db.from("service_categories").select("slug, name, sort_order").order("sort_order"),
     db
@@ -94,6 +95,7 @@ async function readSiteShell(): Promise<SiteShell> {
 
   return {
     settings: { ...data, timezone },
+    theme: readTheme(settings.data!.theme),
     categories: (categories.data ?? []).map((c) => ({ slug: c.slug, name: c.name, order: c.sort_order })),
     services: (services.data ?? []).map((s) => ({
       slug: s.slug,

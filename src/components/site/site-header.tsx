@@ -6,7 +6,7 @@ import type { SiteShell } from "@/lib/content/types";
 import { telHref } from "@/lib/content/format";
 import { HeaderShell } from "./header-shell";
 import { HomeLink } from "./home-link";
-import { LogoMark } from "./logo-mark";
+import { BrandMark } from "./brand-mark";
 import { MobileMenu } from "./mobile-menu";
 import { NavLink } from "./nav-link";
 import { ServicesMenu } from "./services-menu";
@@ -54,7 +54,7 @@ export function SiteHeader({ shell }: { shell: SiteShell }) {
         <Nav.Root aria-label={labels.primaryNavLabel} className="relative">
           <div className="page-gutter flex h-(--header-h) items-center gap-6 xl:gap-8">
             <HomeLink className="mr-auto flex shrink-0 items-center gap-3 lg:mr-0">
-              <LogoMark className="size-9 lg:size-10" />
+              <BrandMark logoPath={shell.theme.logoPath} className="size-9 lg:size-10" />
               <span className="font-display text-[1.5rem] leading-none tracking-[-0.01em] lg:text-[1.625rem]">{settings.name}</span>
             </HomeLink>
 

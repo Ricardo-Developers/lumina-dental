@@ -1,6 +1,7 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { DEFAULT_FONTS, FONT_OPTIONS, fontVariables } from "@/config/fonts";
+import { fontVariables } from "@/config/fonts";
+import { themeStyle } from "@/lib/content/theme";
 import { getSiteShell } from "@/lib/content/site";
 import { siteUrl } from "@/lib/seo";
 
@@ -28,14 +29,11 @@ export const viewport: Viewport = {
   themeColor: "#f3f4ef",
 };
 
-const fontRoles = {
-  "--font-display": `var(${FONT_OPTIONS[DEFAULT_FONTS.display].cssVar})`,
-  "--font-text": `var(${FONT_OPTIONS[DEFAULT_FONTS.text].cssVar})`,
-} as React.CSSProperties;
-
-export default function RootLayout({ children }: LayoutProps<"/">) {
+/** Colores y letras elegidos en el panel (Datos y apariencia). */
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const { theme } = await getSiteShell();
   return (
-    <html lang="es-PE" className={fontVariables} style={fontRoles}>
+    <html lang="es-PE" className={fontVariables} style={themeStyle(theme)}>
       <body className="min-h-dvh">{children}</body>
     </html>
   );

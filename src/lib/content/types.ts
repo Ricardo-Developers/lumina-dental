@@ -154,6 +154,8 @@ export type LocationSummary = {
 
 /** Todo lo que necesitan la cabecera, el pie y la barra móvil. */
 export type SiteShell = {
+  /** Colores, letras y logo (site_settings.theme). */
+  theme: import("./theme").Theme;
   settings: SiteSettings;
   categories: ServiceCategory[];
   services: ServiceSummary[];

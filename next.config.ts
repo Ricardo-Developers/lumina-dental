@@ -1,7 +1,20 @@
+import { networkInterfaces } from "node:os";
 import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV !== "production";
 const supabase = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+
+/**
+ * Direcciones de esta computadora en la red local (wifi). En desarrollo, Next.js solo acepta
+ * "localhost"; con esto el sitio también se puede abrir desde el celular en la misma red
+ * (http://<dirección>:3700). Se leen al arrancar, así que sirve aunque cambie la red.
+ */
+const lanAddresses = isDev
+  ? Object.values(networkInterfaces())
+      .flat()
+      .filter((n) => n && n.family === "IPv4" && !n.internal)
+      .map((n) => n!.address)
+  : [];
 
 /**
  * Política de contenido: de dónde puede cargar cosas el navegador. Scripts y
@@ -38,6 +51,7 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   poweredByHeader: false,
+  allowedDevOrigins: lanAddresses,
   // Fotos subidas desde el panel: el navegador las achica antes, así que 4 MB
   // sobra (Vercel no acepta más de 4,5 MB por petición)
   experimental: { serverActions: { bodySizeLimit: "4mb" } },

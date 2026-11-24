@@ -30,7 +30,7 @@ El avance está en `PLAN.md`, las decisiones en `DECISIONES.md` y el diseño en 
 ## Comandos
 | Comando | Para qué |
 |---|---|
-| `npm run dev` | Abre el sitio en http://localhost:3700 |
+| `npm run dev` | Abre el sitio en http://localhost:3700 (y desde el celular en el mismo wifi: http://<dirección de la Mac>:3700) |
 | `npm run build` | Compila para producción |
 | `npm run start` | Sirve la versión compilada en el puerto 3700 |
 | `npm run lint` | Revisa el estilo del código |

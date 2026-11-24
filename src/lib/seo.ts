@@ -3,7 +3,6 @@
  * la información que leen Google y otros buscadores).
  */
 
-/** URL pública del sitio, sin barra final (NEXT_PUBLIC_SITE_URL en producción). */
 /**
  * Modo demostración (DEMO_MODE=1 en el hosting): el sitio se puede visitar, pero los buscadores
  * no lo indexan. Sirve para mostrar un modelo (como Lumina) sin que aparezca en Google.
@@ -12,8 +11,14 @@ export function isDemo(): boolean {
   return process.env.DEMO_MODE === "1";
 }
 
+/**
+ * URL pública del sitio, sin barra final. En orden: NEXT_PUBLIC_SITE_URL (dominio propio), la
+ * dirección de producción que Vercel entrega sola (VERCEL_PROJECT_PRODUCTION_URL) o la local.
+ */
 export function siteUrl(): string {
-  return (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3700").replace(/\/$/, "");
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  const url = process.env.NEXT_PUBLIC_SITE_URL || (vercel ? `https://${vercel}` : "http://localhost:3700");
+  return url.replace(/\/$/, "");
 }
 
 /** Convierte una ruta del sitio o de /public en una URL completa. */

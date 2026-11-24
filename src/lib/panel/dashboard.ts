@@ -3,6 +3,7 @@ import type { AppointmentStatus } from "@/lib/booking/appointment";
 import { zonedToUtc } from "@/lib/booking/zoned-time";
 import type { Staff } from "@/lib/auth/staff";
 import { createSessionClient } from "@/lib/supabase/server";
+import { siteUrl } from "@/lib/seo";
 import { addDays, toLocal, toMinutes } from "@/lib/time/opening";
 
 export type AgendaItem = {
@@ -116,12 +117,12 @@ export async function getDashboard(staff: Staff, timezone: string, canSeeLaunch:
     }
   }
 
-  const site = process.env.NEXT_PUBLIC_SITE_URL ?? "";
+  const site = siteUrl();
   const launch = launchData
     ? {
         email: !String((launchData[0].data?.data as { contact?: { email?: string } } | undefined)?.contact?.email ?? "").endsWith(".example"),
         testimonials: (launchData[1].count ?? 0) === 0,
-        siteUrl: site !== "" && !site.includes("localhost"),
+        siteUrl: !site.includes("localhost"),
         reception: (launchData[2].count ?? 0) > 0,
       }
     : null;

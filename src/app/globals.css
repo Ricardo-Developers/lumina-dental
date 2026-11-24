@@ -221,6 +221,11 @@
   * {
     @apply border-border outline-ring/50;
   }
+  /* Un elemento de grilla no se achica por debajo de su palabra o dato más ancho: con letra grande
+     ensanchaba la página. Así se estrecha y el texto se parte (overflow-wrap en body). */
+  :where(.grid) > * {
+    min-width: 0;
+  }
   /* Un fieldset no se encoge por defecto (min-width: min-content) y desborda en teléfono. */
   fieldset {
     min-width: 0;
@@ -251,6 +256,8 @@
     @apply bg-background text-foreground antialiased;
     font-size: var(--step-body);
     line-height: 1.55;
+    /* Una palabra que no cabe (título grande con letra ampliada) se parte en vez de ensanchar la página */
+    overflow-wrap: break-word;
     -webkit-tap-highlight-color: transparent;
   }
   h1, h2, h3, h4 {
@@ -279,6 +286,16 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
     touch-action: manipulation;
+  }
+  /* Toque sin la espera de 300 ms también en enlaces */
+  a {
+    touch-action: manipulation;
+  }
+  /* Mantener presionado un botón no selecciona su texto (el contenido sí se puede copiar) */
+  button,
+  [role="button"] {
+    -webkit-user-select: none;
+    user-select: none;
   }
   img,
   video,
@@ -400,6 +417,12 @@ html[data-motion="on"] [data-reveal="image"]:not([data-revealed]) video {
     transform: translateY(24px);
   }
 }
+@keyframes assistant-sheet-out {
+  to {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
 @keyframes assistant-dot {
   0%,
   100% {
@@ -416,15 +439,24 @@ html[data-motion="on"] [data-reveal="image"]:not([data-revealed]) video {
   animation: assistant-sheet-in var(--dur-in) var(--ease-out);
 }
 .assistant-window[data-state="closed"] {
-  animation: assistant-out var(--dur-tap) var(--ease-out);
+  animation: assistant-sheet-out var(--dur-tap) var(--ease-out);
 }
 @media (min-width: 48rem) {
   .assistant-window[data-state="open"] {
     animation-name: assistant-in;
   }
+  .assistant-window[data-state="closed"] {
+    animation-name: assistant-out;
+  }
 }
 .assistant-dot {
   animation: assistant-dot 960ms ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .assistant-dot {
+    animation: none;
+    opacity: 0.7;
+  }
 }
 .assistant-launcher {
   transition:
@@ -450,6 +482,16 @@ html[data-hero-active] .assistant-launcher {
 @media (hover: hover) and (pointer: fine) {
   .assistant-launcher:hover {
     background-color: color-mix(in oklab, var(--brand), black 18%);
+  }
+}
+
+/* En pantallas táctiles los campos usan al menos 16 px: con menos, el iPhone acerca la página al tocarlos
+   y no vuelve. Fuera de las capas de Tailwind para ganarle a los tamaños de cada campo. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]),
+  textarea,
+  select {
+    font-size: max(1rem, 16px);
   }
 }
 

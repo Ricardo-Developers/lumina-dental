@@ -195,9 +195,8 @@ export function HeroSequence({ desktop, mobile, chapters = 1, lengthDesktop = 2.
       if (!raf) raf = requestAnimationFrame(draw);
     };
 
-    async function loadAll(gen: number) {
-      const order = loadOrder(set.count);
-      const queue = [...order];
+    async function loadAll(gen: number, indices: number[]) {
+      const queue = [...indices];
       const worker = async () => {
         while (queue.length && gen === generation && !disposed) {
           const i = queue.shift()!;
@@ -233,11 +232,37 @@ export function HeroSequence({ desktop, mobile, chapters = 1, lengthDesktop = 2.
       }
     }
 
+    // El resto de los fotogramas espera al primer gesto (scroll, toque, tecla): quien solo mira
+    // la portada no descarga 3 MB. Mientras tanto se dibuja el fotograma clave más cercano.
+    const restEvents = ["scroll", "wheel", "touchstart", "keydown", "pointerdown"] as const;
+    let loadRest: (() => void) | null = null;
+    const stopWaiting = () => {
+      restEvents.forEach((e) => window.removeEventListener(e, onIntent));
+      loadRest = null;
+    };
+    function onIntent() {
+      const run = loadRest;
+      stopWaiting();
+      run?.();
+    }
+
     function start() {
       generation++;
+      const gen = generation;
       frames = new Array(set.count).fill(null);
       current = -1;
-      void loadAll(generation);
+      const order = loadOrder(set.count);
+      // Fotogramas clave: 1 de cada 16 (y el último), los primeros del orden progresivo
+      const keyCount = Math.ceil(set.count / 16) + (set.count % 16 === 1 ? 0 : 1);
+      const key = order.slice(0, keyCount);
+      const rest = order.slice(keyCount);
+      stopWaiting();
+      void loadAll(gen, key).then(() => {
+        if (gen !== generation || disposed) return;
+        if (window.scrollY > 0) return void loadAll(gen, rest);
+        loadRest = () => void loadAll(gen, rest);
+        restEvents.forEach((e) => window.addEventListener(e, onIntent, { passive: true }));
+      });
     }
 
     const onResize = () => {
@@ -264,6 +289,7 @@ export function HeroSequence({ desktop, mobile, chapters = 1, lengthDesktop = 2.
       disposed = true;
       generation++;
       resetTimers.forEach(clearTimeout);
+      stopWaiting();
       window.removeEventListener("scroll", rememberScroll);
       intentEvents.forEach((e) => window.removeEventListener(e, markMoved));
       if (raf) cancelAnimationFrame(raf);

@@ -25,7 +25,8 @@ export function Assistant(props: Props) {
         type="button"
         aria-haspopup="dialog"
         aria-expanded={open}
-        aria-label={open ? launcher.close : launcher.open}
+        // El nombre empieza con el texto visible ("Pregúntanos"): así funciona también por voz
+        aria-label={open ? launcher.close : `${launcher.label}: ${launcher.open}`}
         onPointerEnter={() => void loadWindow()}
         onFocus={() => void loadWindow()}
         onClick={() => {

@@ -43,20 +43,16 @@ export function VideoLoop({ mp4, webm, poster, label, className, style }: Props)
     return () => io.disconnect();
   }, []);
 
+  // El póster es una imagen con carga diferida bajo el video: el atributo `poster` se descarga
+  // siempre, aunque el clip esté muy abajo. Sin JavaScript o con movimiento reducido se ve la imagen.
   return (
-    <video
-      ref={ref}
-      muted
-      loop
-      playsInline
-      preload="none"
-      poster={poster}
-      aria-label={label}
-      className={className}
-      style={{ objectFit: "cover", ...style }}
-    >
-      {webm ? <source src={webm} type="video/webm" /> : null}
-      <source src={mp4} type="video/mp4" />
-    </video>
+    <div className="relative">
+      {/* eslint-disable-next-line @next/next/no-img-element -- póster ya optimizado; next/image no aporta aquí */}
+      <img src={poster} alt="" aria-hidden loading="lazy" decoding="async" className={className} style={{ objectFit: "cover", ...style }} />
+      <video ref={ref} muted loop playsInline preload="none" aria-label={label} className="absolute inset-0 size-full object-cover">
+        {webm ? <source src={webm} type="video/webm" /> : null}
+        <source src={mp4} type="video/mp4" />
+      </video>
+    </div>
   );
 }

@@ -33,7 +33,7 @@ export function PageIntro({
         </div>
         {intro.image ? (
           <div data-reveal="image" className="relative mt-12 aspect-[4/3] overflow-hidden rounded-[2rem] md:mt-16 md:aspect-[21/9]">
-            <MediaImage image={intro.image} fill preload sizes="(min-width: 1440px) 90rem, 100vw" />
+            <MediaImage image={intro.image} fill preload fetchPriority="high" sizes="(min-width: 1440px) 90rem, 100vw" />
           </div>
         ) : null}
       </div>

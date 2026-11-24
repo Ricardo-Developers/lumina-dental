@@ -108,10 +108,11 @@ Marca las casillas al terminar cada tarea. Al cerrar una fase se hace un commit.
 - [x] Probar la IA real con la clave de OpenRouter (preguntas abiertas, respaldo entre modelos, trampas de precio y de tema)
 
 ## Fase 8. Pulido y calidad
-- [ ] impeccable critique/audit/polish · animate + review-animations · break-ui · mobile-native
-- [ ] Lighthouse móvil (Inicio, Servicios, Reservar): Rendimiento ≥ 85; Accesibilidad, Buenas prácticas y SEO ≥ 90
-- [ ] Pruebas de punta a punta: reservar, dos reservas a la vez, ver la cita en el panel, editar un texto que cambia en la web
-- [ ] Revisión visual en teléfono, tablet y computadora · commit
+- [x] impeccable audit (asistente) · revisión de animaciones · break-ui · mobile-native
+- [x] Lighthouse móvil (Inicio, Servicios, Reservar): Accesibilidad, Buenas prácticas y SEO 100 en las tres; Rendimiento 83 · 84 · 100 en local (era 49 · 54 · 100). Confirmar ≥ 85 con PageSpeed Insights ya publicado (fase 9)
+- [x] Pruebas de punta a punta: reservar, dos reservas a la vez, ver la cita en el panel, editar un texto que cambia en la web
+- [x] Revisión visual en teléfono, tablet y computadora · commit
+- [ ] Pendiente: con letra del teléfono al 150 % algunas filas (botones largos, tabla de precios, titular de la portada) siguen más anchas que la pantalla
 
 ## Fase 9. Entrega
 - [ ] `DEPLOY.md` paso a paso

@@ -116,7 +116,7 @@ function Bubble({ m, texts, contact, labels, onNavigate }: { m: UiMessage; texts
       {m.status === "error" ? (
         <div className="rounded-[1.25rem] rounded-bl-md bg-[color-mix(in_oklab,var(--danger),var(--paper)_90%)] px-4 py-3">
           <p>{texts.errors[m.error ?? "generic"]}</p>
-          {m.error !== "tooLong" ? (
+          {m.error === "generic" || m.error === "offline" ? (
             <button type="button" onClick={retryLast} className={`${pill} mt-2 -ml-1 bg-paper text-ink hover:bg-paper-2`}>
               <RotateCw aria-hidden className="size-4" />
               {texts.retry}
@@ -200,7 +200,7 @@ export function ChatWindow({ texts, contact, labels, open, onOpenChange, returnF
           }}
           className="assistant-window fixed inset-0 z-50 flex flex-col bg-paper text-ink outline-none md:inset-auto md:right-6 md:bottom-[calc(1.5rem+3.5rem+0.75rem)] md:h-[min(40rem,calc(100dvh-8rem))] md:w-[25rem] md:overflow-hidden md:rounded-[1.25rem] md:shadow-[0_24px_64px_-24px_rgb(8_18_13/0.45)]" /* taste-skill-ignore: ventana que flota sobre la página */
         >
-          <header className="flex items-start gap-3 px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-3">
+          <div className="flex items-start gap-3 px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-3">
             <span aria-hidden className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-full bg-brand text-gold">
               <LogoMark className="size-6" />
             </span>
@@ -211,7 +211,7 @@ export function ChatWindow({ texts, contact, labels, open, onOpenChange, returnF
             <Dialog.Close className="-mt-1 -mr-2 grid size-11 shrink-0 place-items-center rounded-full text-ink transition-colors duration-(--dur-tap) hover:bg-paper-2" aria-label={texts.launcher.close}>
               <X aria-hidden className="size-5" />
             </Dialog.Close>
-          </header>
+          </div>
 
           <p id={descId} className="mx-5 flex gap-2 rounded-[1rem] bg-paper-2 px-3 py-2 text-small text-ink-soft">
             <Info aria-hidden className="mt-0.5 size-4 shrink-0" />
@@ -291,7 +291,7 @@ export function ChatWindow({ texts, contact, labels, open, onOpenChange, returnF
 
           {/* Aviso para lectores de pantalla al terminar cada respuesta (no letra por letra) */}
           <p className="sr-only" aria-live="polite">
-            {replyCount > 0 && !busy ? `${texts.newReply}: ${last?.role === "assistant" ? last.text : ""}` : ""}
+            {replyCount > 0 && !busy && last?.role === "assistant" ? `${texts.newReply}: ${last.status === "error" ? texts.errors[last.error ?? "generic"] : last.text}` : ""}
           </p>
         </Dialog.Content>
       </Dialog.Portal>

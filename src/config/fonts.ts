@@ -15,6 +15,8 @@ export const clashGrotesk = localFont({
   ],
   variable: "--font-clash-grotesk",
   display: "swap",
+  // Opción del panel, no de la marca: no se precarga (solo se descarga si el tema la usa)
+  preload: false,
   fallback: ["system-ui", "sans-serif"],
 });
 

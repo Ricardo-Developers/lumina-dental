@@ -14,12 +14,14 @@ type Props = Omit<ImageProps, "src" | "alt" | "width" | "height" | "placeholder"
 /**
  * Foto del sitio. Toma ancho, alto y miniatura borrosa de
  * src/config/media-manifest.json, así reserva su espacio (sin saltos) y
- * muestra un desenfoque mientras carga. Con `fill` llena su contenedor.
+ * muestra la miniatura mientras carga. Con `fill` llena su contenedor.
  * Esquinas rectas, como manda DESIGN.md.
  */
 export function MediaImage({ image, ratio, className, style, sizes = "100vw", fill, ...rest }: Props) {
   const meta = MEDIA[image.src];
-  const blur = meta ? { placeholder: "blur" as const, blurDataURL: meta.blurDataURL } : {};
+  // La miniatura va directa como fondo (el navegador la estira y se ve borrosa). Con placeholder="blur"
+  // Next la envuelve en un SVG con filtro de desenfoque, que cuesta ~40 ms por foto en un teléfono.
+  const blur = meta ? { placeholder: meta.blurDataURL as `data:image/${string}` } : {};
 
   if (fill) {
     return (

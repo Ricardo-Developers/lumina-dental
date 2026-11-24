@@ -53,9 +53,10 @@ export function SiteHeader({ shell }: { shell: SiteShell }) {
       <HeaderShell>
         <Nav.Root aria-label={labels.primaryNavLabel} className="relative">
           <div className="page-gutter flex h-(--header-h) items-center gap-6 xl:gap-8">
-            <HomeLink className="mr-auto flex shrink-0 items-center gap-3 lg:mr-0">
-              <BrandMark logoPath={shell.theme.logoPath} className="size-9 lg:size-10" />
-              <span className="font-display text-[1.5rem] leading-none tracking-[-0.01em] lg:text-[1.625rem]">{settings.name}</span>
+            <HomeLink className="mr-auto flex min-w-0 items-center gap-3 lg:mr-0 lg:shrink-0">
+              <BrandMark logoPath={shell.theme.logoPath} className="size-9 shrink-0 lg:size-10" />
+              {/* min-w-0: con letra grande del teléfono el nombre pasa a dos líneas en vez de ensanchar la página */}
+              <span className="min-w-0 font-display text-[1.5rem] leading-none tracking-[-0.01em] lg:text-[1.625rem]">{settings.name}</span>
             </HomeLink>
 
             {/* Enlaces centrados en el espacio libre entre el logo y las acciones */}
@@ -98,7 +99,7 @@ export function SiteHeader({ shell }: { shell: SiteShell }) {
               </Link>
             </Button>
 
-            <div className="lg:hidden">
+            <div className="shrink-0 lg:hidden">
               <MobileMenu
                 siteName={settings.name}
                 tagline={settings.tagline}

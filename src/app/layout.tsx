@@ -26,6 +26,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover", // permite usar el área segura del iPhone (barra inferior)
+  // En Android el teclado achica la pantalla (como en iPhone): el campo del chat no queda tapado
+  interactiveWidget: "resizes-content",
   themeColor: "#f3f4ef",
 };
 

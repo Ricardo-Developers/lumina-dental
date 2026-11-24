@@ -60,6 +60,14 @@ describe("asistente · conexión con OpenRouter", () => {
     expect(r.model).toBe("ok:free");
   });
 
+  it("acepta un modelo que empieza con saltos de línea o espacios", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => sse([delta("\n\n"), delta(" "), delta("Claro, "), delta("te cuento.")])));
+    const r = await streamCompletion(["a:free"], [{ role: "user", content: "hola" }], { appName: "Prueba" });
+    expect(r.model).toBe("a:free");
+    if (!r.model) throw new Error("sin modelo");
+    expect(await collect(r.text)).toBe("Claro, te cuento.");
+  });
+
   it("si ninguno responde, devuelve los intentos para el modo básico", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response("", { status: 503 })));
     const r = await streamCompletion(["a:free", "b:free"], [{ role: "user", content: "hola" }], { appName: "Prueba" });
@@ -67,7 +75,7 @@ describe("asistente · conexión con OpenRouter", () => {
     expect(r.attempts).toHaveLength(2);
   });
 
-  it("pide no razonar a los modelos que razonan por defecto y nunca envía la clave en el cuerpo", async () => {
+  it("pide no razonar (salvo a los que siempre razonan) y nunca envía la clave en el cuerpo", async () => {
     const bodies: Record<string, unknown>[] = [];
     vi.stubGlobal(
       "fetch",
@@ -77,7 +85,7 @@ describe("asistente · conexión con OpenRouter", () => {
       }),
     );
     await streamCompletion(["nvidia/nemotron-3-ultra-550b-a55b:free"], [{ role: "user", content: "hola" }], { appName: "Prueba" });
-    expect(bodies[0]).toMatchObject({ stream: true, reasoning: { enabled: false, exclude: true } });
+    expect(bodies[0]).toMatchObject({ stream: true, reasoning: { enabled: false } });
     expect(JSON.stringify(bodies[0])).not.toMatch(/Bearer|sk-or/);
   });
 });

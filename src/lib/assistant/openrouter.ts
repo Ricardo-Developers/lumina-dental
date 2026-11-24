@@ -24,10 +24,12 @@ function body(model: string, messages: Msg[], maxTokens: number, stream: boolean
     model,
     messages,
     stream,
-    max_tokens: maxTokens,
+    // Los que siempre razonan gastan espacio pensando antes de escribir: se les da más margen
+    max_tokens: info?.reasoning === "always" ? Math.max(maxTokens, 1500) : maxTokens,
     temperature: 0.3,
-    // Sin "razonamiento" visible; si el modelo razona por defecto, se le pide que no (responde más rápido)
-    reasoning: info?.reasoning === "default" ? { enabled: false, exclude: true } : { exclude: true },
+    // A todos se les pide NO razonar: la etiqueta de OpenRouter no es confiable (un modelo marcado
+    // "responde directo" gastó todo el espacio pensando y no escribió nada). Si razonan igual, no se muestra.
+    reasoning: info?.reasoning === "always" ? { exclude: true } : { enabled: false },
   });
 }
 
@@ -85,8 +87,19 @@ export async function streamCompletion(models: string[], messages: Msg[], { maxT
       }
       const reader = res.body.getReader();
       const deltas = readDeltas(reader);
-      const first = await deltas.next();
-      if (first.done || !first.value.trim()) {
+      // Muchos modelos empiezan con saltos de línea o espacios: se espera al primer texto real
+      let lead = "";
+      let ended = false;
+      while (!lead.trim()) {
+        const r = await deltas.next();
+        if (r.done) {
+          ended = true;
+          break;
+        }
+        lead += r.value;
+      }
+      const first = { value: lead.trimStart() };
+      if (ended && !first.value) {
         attempts.push({ model, ok: false, reason: "respuesta vacía", ms: Date.now() - started });
         clearTimeout(timer);
         await reader.cancel().catch(() => {});
@@ -125,7 +138,7 @@ export async function pingModel(model: string, appName: string): Promise<AiAttem
     const res = await fetch(ENDPOINT, {
       method: "POST",
       headers: headers(appName),
-      body: body(model, [{ role: "user", content: "Responde solo: hola" }], 20, false),
+      body: body(model, [{ role: "user", content: "Responde solo: hola" }], 300, false),
       signal: controller.signal,
       cache: "no-store",
     });

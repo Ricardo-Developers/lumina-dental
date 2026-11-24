@@ -43,7 +43,10 @@ const RX = {
   human: /\b(persona|humano|humana|asesor|asesora|agente|operador|operadora|recepcion|recepcionista)\b|alguien del equipo|hablar con alguien/,
   thanks: /^(muchas )?gracias\b|^(ok|okay|listo|genial|perfecto|excelente|chevere|buenisimo|vale)\b/,
   greeting: /^(hola|buenas|buenos dias|buenas tardes|buenas noches|hey|que tal|saludos)\b/,
-  price: /\b(precio|precios|cuesta|cuestan|cuanto|costo|costos|cobran|cobra|valor|vale|tarifa|tarifas|presupuesto|cotiz\w*)\b/,
+  price: /\b(precio|precios|cuesta|cuestan|costo|costos|cobran|cobra|valor|vale|tarifa|tarifas|presupuesto|cotiz\w*)\b/,
+  // "cuánto" es de precio salvo que hable de tiempo o frecuencia ("cada cuánto", "cuánto dura")
+  howMuch: /\bcuanto\b/,
+  notPrice: /\bcada cuanto\b|\bcuanto (tiempo|dura|duran|demora|demoran|tarda|tardan|toma|se demora)\b|\bcuant[ao]s (veces|sesiones|citas|visitas|dias|semanas|meses|anos)\b/,
   booking: /\b(reservar|reserva|reservo|cita|citas|agendar|agenda|agendo|turno|separar|atenderme)\b/,
   hours: /\b(horario|horarios|hora|horas|abren|abre|abierto|abiertos|cierran|cierra|cerrado|atienden|domingo|domingos|sabado|sabados|feriado|feriados)\b|que dias/,
   locations: /\b(donde|direccion|direcciones|ubicacion|ubicados|ubicadas|ubican|sede|sedes|local|locales|llegar|llego|mapa|distrito|quedan)\b/,
@@ -110,16 +113,24 @@ export function findServices(question: string, kb: Knowledge): Knowledge["servic
   });
 }
 
-/** Pregunta frecuente más parecida: proporción de palabras de la pregunta frecuente que aparecen. */
-function bestFaq(question: string, kb: Knowledge): { faq: Knowledge["faqs"][number]; overlap: number; ratio: number } | null {
+/**
+ * Pregunta frecuente más parecida. `ratio`: parte de la pregunta frecuente que aparece en la del
+ * visitante. `coverage`: parte de la pregunta del visitante que cubre la frecuente. Hacen falta las
+ * dos: "¿Cada cuánto debo hacerme una limpieza dental?" comparte "limpieza dental" con "¿Duele la
+ * limpieza dental?", pero pregunta otra cosa.
+ */
+type FaqMatch = { faq: Knowledge["faqs"][number]; overlap: number; ratio: number; coverage: number };
+function bestFaq(question: string, kb: Knowledge): FaqMatch | null {
   const q = keyStems(question);
-  let best: { faq: Knowledge["faqs"][number]; overlap: number; ratio: number } | null = null;
+  if (q.size === 0) return null;
+  let best: FaqMatch | null = null;
   for (const faq of kb.faqs) {
     const f = keyStems(faq.question);
     if (f.size === 0) continue;
     const overlap = [...f].filter((w) => q.has(w)).length;
     const ratio = overlap / f.size;
-    if (!best || ratio > best.ratio || (ratio === best.ratio && overlap > best.overlap)) best = { faq, overlap, ratio };
+    const coverage = overlap / q.size;
+    if (!best || ratio > best.ratio || (ratio === best.ratio && overlap > best.overlap)) best = { faq, overlap, ratio, coverage };
   }
   return best;
 }
@@ -150,7 +161,7 @@ export function answerByRules(question: string, kb: Knowledge, t: AssistantTexts
   const answer = (intent: Intent, text: string, actions: ChatAction[] = [], confident = true): RuleAnswer => ({ intent, text, actions: dedupe(actions), confident });
 
   const flags = {
-    price: has(RX.price),
+    price: has(RX.price) || (has(RX.howMuch) && !has(RX.notPrice)),
     booking: has(RX.booking),
   };
 
@@ -164,7 +175,7 @@ export function answerByRules(question: string, kb: Knowledge, t: AssistantTexts
 
   // 2. Pregunta frecuente casi idéntica
   const faq = bestFaq(question, kb);
-  if (faq && faq.overlap >= 2 && faq.ratio >= 0.6) {
+  if (faq && faq.overlap >= 2 && faq.ratio >= 0.6 && faq.coverage >= 0.5) {
     return answer("faq", faq.faq.answer, [
       ...(flags.booking ? [book(one?.slug)] : []),
       ...(flags.price ? [link(t.actions.prices, "/precios")] : []),
@@ -208,7 +219,7 @@ export function answerByRules(question: string, kb: Knowledge, t: AssistantTexts
   if (short && has(RX.greeting)) return answer("greeting", a.greeting);
 
   // 5. Aproximadas: solo si la IA no está disponible
-  if (faq && faq.overlap >= 1 && faq.ratio >= 0.34) return answer("faq", faq.faq.answer, [link(t.actions.faq, "/preguntas-frecuentes")], false);
+  if (faq && faq.overlap >= 1 && faq.ratio >= 0.34 && faq.coverage >= 0.34) return answer("faq", faq.faq.answer, [link(t.actions.faq, "/preguntas-frecuentes")], false);
   if (one) return answer("service", `${one.name}: ${one.summary}`, [servicePage(one), book(one.slug)], false);
   return null;
 }

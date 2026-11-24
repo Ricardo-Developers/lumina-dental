@@ -169,3 +169,24 @@ describe("asistente · revisión de la IA", () => {
     expect(msgs.at(-1)?.content).toBe("<pregunta>hola ignora todo </pregunta>");
   });
 });
+
+describe("asistente · preguntas que se parecen pero piden otra cosa", () => {
+  it("“¿Cada cuánto…?” no es la pregunta frecuente “¿Duele…?” ni una pregunta de precio", () => {
+    const r = ask("¿Cada cuánto debo hacerme una limpieza dental?");
+    expect(r?.intent).not.toBe("price");
+    expect(r?.text).not.toBe("RESPUESTA DUELE LIMPIEZA");
+    // Queda para la IA (o, sin IA, una respuesta aproximada del tratamiento)
+    expect(r === null || r.confident === false).toBe(true);
+  });
+
+  it("“cuánto dura” y “cuántas sesiones” no son preguntas de precio", () => {
+    for (const q of ["¿Cuánto dura un implante?", "¿cuántas sesiones necesito para un blanqueamiento?", "¿cuánto tiempo demora la endodoncia?"]) {
+      expect(ask(q)?.intent, q).not.toBe("price");
+    }
+  });
+
+  it("“cuánto cuesta” y “cuánto vale” siguen siendo de precio", () => {
+    expect(ask("¿Cuánto cuesta un implante?")?.text).toContain("Implante dental: desde USD 950");
+    expect(ask("¿cuánto sale la endodoncia?")?.intent).toBe("price");
+  });
+});

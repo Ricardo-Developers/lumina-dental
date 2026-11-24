@@ -2,6 +2,7 @@
 
 Sitio web premium de una clínica dental en Lima (marca de ejemplo), con reservas en línea, panel administrativo y asistente de IA.
 El avance está en `PLAN.md`, las decisiones en `DECISIONES.md` y el diseño en `DESIGN.md`. Léelos al empezar una sesión nueva.
+Es un **modelo de prueba** (la clínica no existe y no se publica): para crear el sitio de otro negocio a partir de este, seguir `REUTILIZAR.md`.
 
 **Ubicación:** `~/Developer/lumina-dental`. No mover a Escritorio ni Documentos: se sincronizan con iCloud y el disco está casi lleno, lo que vacía `node_modules` y cuelga las herramientas.
 

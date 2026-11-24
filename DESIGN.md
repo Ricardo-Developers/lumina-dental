@@ -87,7 +87,7 @@ Titulares de dos líneas como máximo en cualquier ancho. Alineación a la izqui
 ## 5. Espacio y forma
 - Rejilla de 12 columnas, márgenes laterales `clamp(16px, 5vw, 72px)`.
 - Separación entre secciones: 120–200 px en escritorio, 80–112 px en teléfono. Siempre mayor que cualquier separación interna.
-- **Fotos:** esquinas rectas. **Paneles y tarjetas de visita:** 6 px. **Botones:** píldora (totalmente redondeados), 48 px de alto (52–56 px en móvil para la acción principal).
+- **Esquinas (referencia del cliente):** fotos, tarjetas y paneles con 20 px (`rounded-[1.25rem]`); la hoja que sube sobre la portada con 32 px. **Botones:** píldora (totalmente redondeados), 48 px de alto (52–56 px en móvil para la acción principal); la acción principal lleva una flecha en círculo.
 - Iconos: `lucide-react`, solo junto a texto y nunca dentro de cuadritos.
 
 ## 5b. Estructura global
@@ -96,18 +96,20 @@ Titulares de dos líneas como máximo en cualquier ancho. Alineación a la izqui
 - **Teléfono:** menú lateral (Radix Dialog: foco atrapado, Escape, bloqueo de scroll) + barra inferior fija con Llamar, WhatsApp y Reservar (56 px de alto, área segura del iPhone).
 - **Pie:** "el reverso de la tarjeta": panel claro con festón superior sobre el campo verde, sedes con "Abierto ahora" en vivo, servicios, legales y el nombre corto a todo lo ancho (tamaño calculado por número de letras).
 
-## 5c. Inicio (rediseño tras revisión del cliente)
-El cliente vio la página en una pantalla de ~2000 px y la percibió desordenada: secciones sin título y composiciones asimétricas que en pantallas anchas dejaban huecos. Se corrigió así:
-- **Ancho máximo** `.page-container` de 90 rem: todo el contenido (salvo fotos a sangre) queda centrado.
-- **Toda sección tiene título visible.**
-- **Portada (versión final del cliente):** video a pantalla completa controlado por scroll (3 pantallas) con tres capítulos de texto que cambian con el avance: "Odontología precisa, trato humano." (botón "Agenda tu evaluación") → "Luz natural y tecnología al día." → "Tu próxima cita, en dos minutos." (próxima hora libre + "Reservar mi cita"). Titular en serifa Newsreader; velo claro solo del lado del texto. Capítulos editables en `pages.inicio.hero.chapters`.
-- Intro: título + párrafo en dos columnas y una foto panorámica debajo.
-- Servicios: título a todo lo ancho; columna izquierda fija (texto, enlace, foto) mientras se recorre la lista con precio "desde" y duración.
-- Tecnología: primer plano con ficha verde. Equipo: clip en bucle + campo verde con especialistas + datos.
-- Cómo reservar: tres columnas iguales (foto vertical + verbo + texto).
-- Testimonios: sobre `--paper-2`, una cita grande y dos pequeñas, sin fotos.
-- Precios sale de Inicio (los servicios ya muestran el precio "desde"); vive en `/precios`.
-- Sedes: título visible y tarjetas de visita sobre la foto. Preguntas en campo verde. Cierre con foto y texto a la derecha.
+## 5c. Inicio (rediseño según el video de referencia del cliente)
+El cliente mostró en video el Inicio que quiere. Se siguió en orden y estructura; se omitió solo lo que choca con las reglas de la casa (ver DECISIONES). Orden actual:
+- **Portada:** video a pantalla completa controlado por scroll con tres capítulos ("Odontología precisa, trato humano." → "Luz natural y tecnología al día." → "Tu próxima cita, en dos minutos."). Capítulos en `pages.inicio.hero.chapters`.
+- **Declaración:** hoja clara con esquinas de 32 px que sube sobre la portada (`data-hero-cover`): frase grande, valores y foto flotante.
+- **Servicios:** mosaico con variantes de tono, foto y ancho; duración con icono de reloj y precio "desde".
+- **Cifras:** años (desde el año de fundación) y conteos reales de especialistas, tratamientos y sedes, separados por espacio y una línea vertical suave.
+- **Equipo:** retratos sobre tonos suaves (el del centro más abajo) con nombre, especialidad y presentación.
+- **Tu primera visita:** pasos numerados en acordeón y clip del equipo.
+- **Testimonios:** franja `--tint-3`, tarjetas claras en carrusel horizontal (deslizar o flechas, contador "n de total"). No avanza solo y no lleva estrellas.
+- **Formas de pago:** título a la izquierda; grupos (pago, convenios, financiamiento) con iniciales en círculos de tono.
+- **Preguntas:** título y "Ver todas las preguntas" a la izquierda; las primeras 6 en acordeón nativo con "+" que gira a "×". Sin líneas divisorias: se separan por espacio.
+- **Sedes:** sobre `--paper-2`, una tarjeta por sede con foto (`locations.image_path`), estado en vivo, dirección, horario por días con nombre completo y tres acciones.
+- **Cierre:** franja verde que continúa en el pie; titular grande con una foto en píldora dentro de la frase, botón dorado y botón de WhatsApp con borde.
+- **Menú de servicios:** columnas por categoría y tarjeta "¿No sabes qué tratamiento necesitas?" (`site_settings.servicesHelp`).
 
 ## 6. Movimiento
 - Duraciones: 160 ms (respuesta a un toque), 240 ms (aparecer), 600 ms (entrada de sección), 1600 ms (crossfade).

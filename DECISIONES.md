@@ -56,3 +56,10 @@ Una línea por decisión: qué se decidió y por qué.
 - 2026-11-23 · El contenido de las páginas se completa con la semilla cuando falta una clave (`withDefaults`): una compilación usó una copia en caché anterior a los capítulos de la portada y falló.
 - 2026-11-23 · Newsreader pasa a ser la fuente de todos los titulares (pedido del cliente); Clash Grotesk deja de cargarse. Dos familias: Newsreader (títulos) y Satoshi (texto). Espaciado de letras −0,015 em y altura de línea 1,05 para la serifa; el nombre del pie se recalculó a 0,55 em por letra.
 - 2026-11-23 · Barra de navegación según referencia del cliente: símbolo de logo en SVG con los tokens de marca (reemplazable desde el panel), enlaces centrados, teléfono visible desde 1280 px y botón con flecha en círculo. Se agregó "Blog" a la navegación.
+- 2026-11-24 · Rediseño de Inicio siguiendo el video de referencia del cliente, en 6 partes con un commit cada una. Se adoptan sus esquinas redondeadas (20 px) y tarjetas: la referencia del cliente manda sobre la regla anterior de "esquinas rectas".
+- 2026-11-24 · De la referencia se omitió: líneas divisorias entre preguntas (las skills las desaconsejan; se separan por espacio), estrellas en testimonios, cifras inventadas y casos "antes y después" sin fotos reales.
+- 2026-11-24 · Testimonios en carrusel que no avanza solo: así no necesita botón de pausa (accesibilidad) y el visitante lee a su ritmo. El contador se anuncia a lectores de pantalla.
+- 2026-11-24 · Preguntas frecuentes con `<details>` nativo: abre y cierra sin JavaScript y con teclado.
+- 2026-11-24 · La foto de cada sede vive en la tabla `locations` (`image_path`), no en el contenido de Inicio: la usarán también las páginas de sedes y se cambiará desde el panel.
+- 2026-11-24 · Nombres completos de los días y la palabra "Cerrado" pasan a las etiquetas del sitio (`labels.weekdays`, `labels.closed`) para reutilizarlas en la página de sedes.
+- 2026-11-24 · En el cierre, la foto dentro del titular es decorativa (`alt` vacío): el titular ya se entiende completo y el lector de pantalla no repite la descripción.

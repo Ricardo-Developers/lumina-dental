@@ -38,7 +38,7 @@ export async function getSiteShell(): Promise<SiteShell> {
       .order("sort_order"),
     db
       .from("locations")
-      .select("id, slug, name, district, address, reference, phone, phone_display, lat, lng, sort_order, location_hours(weekday, start_time, end_time)")
+      .select("id, slug, name, district, address, reference, phone, phone_display, lat, lng, image_path, sort_order, location_hours(weekday, start_time, end_time)")
       .order("sort_order"),
     // Cierres de sede y feriados vigentes (el público no ve vacaciones de personas)
     db
@@ -76,6 +76,7 @@ export async function getSiteShell(): Promise<SiteShell> {
       phoneDisplay: l.phone_display,
       lat: l.lat,
       lng: l.lng,
+      imagePath: l.image_path,
       hours,
       closures: (closures.data ?? []).filter((c) => c.location_id === null || c.location_id === l.id).map(toClosure),
       order: l.sort_order,

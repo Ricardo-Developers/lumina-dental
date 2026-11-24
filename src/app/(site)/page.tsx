@@ -34,8 +34,8 @@ export default async function HomePage() {
       <FirstVisitSection content={home.firstVisit} />
       <TestimonialsSection content={home.testimonial} testimonials={testimonials} />
       <PaymentsSection content={home.payments} />
+      <FaqSection content={home.faq} faqs={faqs} />
       <LocationsSection content={home.locations} locations={locations} settings={settings} />
-      <FaqSection content={home.faq} faqs={faqs} settings={settings} />
       <CtaSection content={home.cta} settings={settings} />
     </>
   );

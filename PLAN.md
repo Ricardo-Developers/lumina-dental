@@ -66,7 +66,8 @@ Marca las casillas al terminar cada tarea. Al cerrar una fase se hace un commit.
   - [x] 3 Cifras reales y equipo
   - [x] 4 Tu primera visita (pasos en acordeón y clip)
   - [x] 5 Testimonios en carrusel y formas de pago
-  - [ ] 6 Preguntas frecuentes, sedes y cierre
+  - [x] 6 Preguntas frecuentes, sedes, cierre y tarjeta de ayuda en el menú de servicios
+- Para ENTREGA: año de fundación (2014), testimonios, convenios, teléfonos, direcciones, precios y la foto asignada a cada sede son de ejemplo
 - Pendiente: que el cliente ejecute /review-animations (solo puede iniciarlo el usuario)
 - Vigilar: una prueba de base de datos falló una vez (sin reproducirse en 5 corridas; probable corte de red)
 

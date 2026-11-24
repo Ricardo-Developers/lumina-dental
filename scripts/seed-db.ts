@@ -131,6 +131,7 @@ async function main() {
           phone_display: l.phoneDisplay,
           lat: l.lat,
           lng: l.lng,
+          image_path: l.imagePath,
           sort_order: l.order,
         })),
       )

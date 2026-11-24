@@ -135,26 +135,21 @@ export const seedHome: HomeContent = {
     image: { src: "/media/stock/woman-smiling-outdoors.webp", alt: "Mujer sonriendo al aire libre" },
   },
   locations: {
-    image: { src: "/media/stock/reception-desk.webp", alt: "Recepción luminosa de una clínica" },
     title: "Dos sedes en Lima",
-    hoursLabel: "Horario",
+    text: "Elige la que te quede más cerca. Las dos atienden de lunes a sábado.",
   },
   faq: {
-    heading: "Antes de llamar",
-    facts: [
-      "Puedes cambiar o cancelar tu cita hasta 24 horas antes.",
-      "Aceptamos tarjetas, Yape y Plin. Cuotas sin intereses en tratamientos largos.",
-      "Urgencias el mismo día: llámanos o escríbenos por WhatsApp.",
-    ],
+    heading: "Preguntas que nos hacen todos los días",
     linkLabel: "Ver todas las preguntas",
-    tallImage: { src: "/media/stock/patient-relaxed-exam.webp", alt: "Paciente tranquila durante una revisión" },
-    squareImage: { src: "/media/stock/bamboo-toothbrushes.webp", alt: "Cepillos de dientes de bambú" },
-    limit: 5,
+    limit: 6,
   },
   cta: {
-    heading: "Tu próxima hora libre te espera",
-    text: "Elige el día y la hora en línea. Si prefieres hablar con alguien antes, escríbenos por WhatsApp: respondemos el mismo día.",
-    image: { src: "/media/site/clinic-operatory-wide.webp", alt: "Consultorio amplio de Lumina Dental con luz natural" },
+    headingStart: "Tu sonrisa merece una",
+    headingEnd: "cita sin apuros",
+    text: "Reserva en línea en menos de dos minutos, sin llamadas. Recibes tu código de cita al instante.",
+    image: { src: "/media/site/team-treatment-close.webp", alt: "Especialistas de Lumina Dental atendiendo a una paciente" },
+    primary: { label: "Reservar mi cita", href: "/reservar" },
+    whatsappLabel: "Escribir por WhatsApp",
   },
 };
 

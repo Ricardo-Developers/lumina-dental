@@ -67,6 +67,7 @@ export function SiteHeader({ shell }: { shell: SiteShell }) {
                     label={item.label}
                     allLabel={labels.allServices}
                     allHref={item.href}
+                    help={shell.settings.servicesHelp}
                     categories={categories}
                     services={services}
                   />

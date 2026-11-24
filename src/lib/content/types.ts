@@ -75,6 +75,10 @@ export type UiLabels = {
   mobileBarLabel: string;
   dismissAnnouncement: string;
   weekdaysShort: [string, string, string, string, string, string, string];
+  /** Nombres completos, de domingo a sábado: "Lunes a viernes". */
+  weekdays: [string, string, string, string, string, string, string];
+  /** Día sin atención en la tabla de horarios. */
+  closed: string;
   /** Palabra que une rangos: "lun a vie", "09:00 a 13:00". */
   rangeSeparator: string;
   nextSlot: string;
@@ -105,6 +109,8 @@ export type SiteSettings = {
   nav: NavLink[];
   social: SocialLink[];
   footer: FooterContent;
+  /** Tarjeta del menú de servicios para quien no sabe qué necesita. */
+  servicesHelp: { title: string; text: string; link: CtaLink };
   labels: UiLabels;
 };
 
@@ -132,6 +138,8 @@ export type LocationSummary = {
   phoneDisplay: string;
   lat: number;
   lng: number;
+  /** Foto de la sede (ruta en /public o Storage); null si aún no hay. */
+  imagePath: string | null;
   hours: WeeklyHours;
   closures: Closure[];
   order: number;
@@ -220,7 +228,10 @@ export type HomeContent = {
     groups: { title: string; items: { initials: string; title: string; text: string }[] }[];
   };
   pricing: { heading: string; note: string; linkLabel: string; image: ImageRef };
-  locations: { image: ImageRef; title: string; hoursLabel: string };
-  faq: { heading: string; facts: string[]; linkLabel: string; tallImage: ImageRef; squareImage: ImageRef; limit: number };
-  cta: { heading: string; text: string; image: ImageRef };
+  /** Sedes: título, una línea y una tarjeta con foto por sede. */
+  locations: { title: string; text: string };
+  /** Preguntas frecuentes: las primeras `limit`, en acordeón. */
+  faq: { heading: string; linkLabel: string; limit: number };
+  /** Cierre: titular en dos partes con una foto pequeña entre ellas. */
+  cta: { headingStart: string; headingEnd: string; text: string; image: ImageRef; primary: CtaLink; whatsappLabel: string };
 };

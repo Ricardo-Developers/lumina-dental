@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, ArrowUpRight, MapPin, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MediaImage } from "@/components/site/media-image";
 import { OpenStatus } from "@/components/site/open-status";
@@ -70,8 +71,13 @@ export function PricingSection({
   );
 }
 
-function compactHours(loc: LocationSummary, settings: SiteSettings) {
-  const { weekdaysShort, rangeSeparator } = settings.labels;
+/**
+ * Horario por grupos de días con nombre completo: "Lunes a viernes",
+ * "Sábado", "Domingo · Cerrado". Los días seguidos con el mismo horario
+ * se juntan en una fila.
+ */
+function hoursRows(loc: LocationSummary, settings: SiteSettings) {
+  const { weekdays, rangeSeparator, closed } = settings.labels;
   const order = [1, 2, 3, 4, 5, 6, 0] as const;
   const text = (d: (typeof order)[number]) =>
     [...loc.hours[d]]
@@ -84,18 +90,19 @@ function compactHours(loc: LocationSummary, settings: SiteSettings) {
     const value = text(start);
     let j = i;
     while (j + 1 < order.length && text(order[j + 1]!) === value) j++;
-    if (value) {
-      const end = order[j]!;
-      rows.push({ days: start === end ? weekdaysShort[start] : `${weekdaysShort[start]} ${rangeSeparator} ${weekdaysShort[end]}`, hours: value });
-    }
+    const end = order[j]!;
+    rows.push({
+      days: start === end ? weekdays[start] : `${weekdays[start]} ${rangeSeparator} ${weekdays[end].toLocaleLowerCase("es")}`,
+      hours: value || closed,
+    });
     i = j + 1;
   }
   return rows;
 }
 
 /**
- * Sedes: "Visit card on a photograph". La foto del lugar y, encima, una
- * tarjeta de visita sólida por sede con estado en vivo y botón de reserva.
+ * Sedes: sobre un paso de tono, una tarjeta por sede con su foto, el
+ * estado en vivo, la dirección, el horario completo y tres acciones.
  */
 export function LocationsSection({
   content,
@@ -107,141 +114,152 @@ export function LocationsSection({
   settings: SiteSettings;
 }) {
   return (
-    <section aria-labelledby="inicio-sedes" className="relative">
-      <div className="page-gutter pt-(--section) pb-10 md:pb-14">
-        <h2 id="inicio-sedes" data-reveal className="page-container text-head leading-[1.05]">
+    <section aria-labelledby="inicio-sedes" className="page-gutter bg-paper-2 py-(--section)">
+      <div className="page-container">
+        <h2 id="inicio-sedes" data-reveal className="max-w-[18ch] text-head leading-[1.05]">
           {content.title}
         </h2>
-      </div>
-      <div className="relative">
-      <div className="relative h-[70svh] overflow-hidden md:h-[100svh] md:min-h-[44rem]">
-        <MediaImage image={content.image} fill sizes="100vw" />
-      </div>
-      <div className="page-gutter relative -mt-20 md:absolute md:inset-x-0 md:top-15 md:mt-0">
-        <div className="page-container flex flex-col gap-4 md:flex-row md:justify-end">
+        <p data-reveal className="mt-5 max-w-[46ch] text-ink-soft md:text-[1.125rem]">
+          {content.text}
+        </p>
+
+        <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-2 lg:gap-8">
           {locations.map((loc) => (
-            <article key={loc.slug} data-reveal className="flex w-full flex-col rounded-md bg-paper p-6 md:w-[22rem] md:p-8">
-              <h3 className="text-sub leading-none">
-                <Link href={`/sedes/${loc.slug}`} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
-                  {loc.name}
-                </Link>
-              </h3>
-              <OpenStatus hours={loc.hours} closures={loc.closures} timeZone={settings.timezone} labels={settings.labels} className="mt-3 text-small" />
-              <address className="mt-4 not-italic">
-                {loc.address}
-                <span className="block text-ink-soft">{loc.reference}</span>
-              </address>
-              <dl className="mt-5 space-y-1.5 text-small">
-                {compactHours(loc, settings).map((r) => (
-                  <div key={r.days} className="flex justify-between gap-4">
-                    <dt className="text-ink-soft">{r.days}</dt>
-                    <dd className="tabular text-right">{r.hours}</dd>
-                  </div>
-                ))}
-              </dl>
-              <div className="mt-4 flex flex-wrap gap-x-5">
-                <a href={telHref(loc.phone)} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
-                  {loc.phoneDisplay}
-                </a>
-                <a
-                  href={directionsHref(loc.lat, loc.lng)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-1 underline-offset-4 hover:underline"
-                >
-                  {settings.labels.directions} <ArrowUpRight aria-hidden className="size-4" />
-                </a>
+            <article key={loc.slug} data-reveal className="flex flex-col overflow-hidden rounded-[1.25rem] bg-paper">
+              {loc.imagePath ? (
+                <div className="photo-hover overflow-hidden">
+                  <MediaImage
+                    image={{ src: loc.imagePath, alt: `${settings.labels.locationsHeading} ${loc.name}` }}
+                    ratio="16/10"
+                    sizes="(min-width: 768px) 45vw, 100vw"
+                  />
+                </div>
+              ) : null}
+              <div className="flex flex-1 flex-col p-6 md:p-8">
+                <h3 className="text-[1.75rem] leading-tight">
+                  <Link href={`/sedes/${loc.slug}`} className="underline-offset-4 hover:underline">
+                    {loc.name}
+                  </Link>
+                </h3>
+                <OpenStatus hours={loc.hours} closures={loc.closures} timeZone={settings.timezone} labels={settings.labels} className="mt-2 text-small" />
+                <address className="mt-5 flex gap-3 not-italic">
+                  <MapPin aria-hidden className="mt-0.5 size-5 shrink-0 text-ink-soft" />
+                  <span>
+                    {loc.address}
+                    <span className="block text-ink-soft">{loc.reference}</span>
+                  </span>
+                </address>
+                <dl className="mt-6 space-y-2">
+                  {hoursRows(loc, settings).map((r) => (
+                    <div key={r.days} className="flex justify-between gap-6">
+                      <dt className="text-ink-soft">{r.days}</dt>
+                      <dd className="tabular text-right">{r.hours}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <div className="mt-auto flex flex-wrap gap-x-6 pt-6">
+                  <Link
+                    href={`/reservar?sede=${loc.slug}`}
+                    className="inline-flex min-h-11 items-center gap-1.5 font-medium text-brand underline decoration-1 underline-offset-[6px] hover:decoration-2"
+                  >
+                    {settings.labels.book} <ArrowUpRight aria-hidden className="size-4" />
+                  </Link>
+                  <a
+                    href={directionsHref(loc.lat, loc.lng)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-1.5 underline-offset-[6px] hover:underline"
+                  >
+                    {settings.labels.directions} <ArrowUpRight aria-hidden className="size-4" />
+                  </a>
+                  <a href={telHref(loc.phone)} className="tabular inline-flex min-h-11 items-center underline-offset-[6px] hover:underline">
+                    {loc.phoneDisplay}
+                  </a>
+                </div>
               </div>
-              <Button asChild className="mt-6 h-13 w-full">
-                <Link href={`/reservar?sede=${loc.slug}`}>{settings.labels.book}</Link>
-              </Button>
             </article>
           ))}
         </div>
       </div>
+    </section>
+  );
+}
+
+/**
+ * Preguntas frecuentes: título y enlace a la izquierda; a la derecha las
+ * primeras preguntas en acordeón nativo (<details>: funciona sin
+ * JavaScript y con teclado). El "+" gira a "×" al abrir.
+ */
+export function FaqSection({ content, faqs }: { content: HomeContent["faq"]; faqs: Faq[] }) {
+  return (
+    <section aria-labelledby="inicio-faq" className="page-gutter py-(--section)">
+      <div className="page-container grid gap-10 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-6">
+          <h2 id="inicio-faq" data-reveal className="max-w-[20ch] text-head leading-[1.05]">
+            {content.heading}
+          </h2>
+          <Link
+            href="/preguntas-frecuentes"
+            data-reveal
+            className="mt-6 inline-flex min-h-11 items-center gap-2 font-medium text-brand underline decoration-1 underline-offset-[6px] hover:decoration-2"
+          >
+            {content.linkLabel} <ArrowUpRight aria-hidden className="size-4" />
+          </Link>
+        </div>
+        <div data-reveal className="lg:col-span-6 lg:-mt-4">
+          {faqs.slice(0, content.limit).map((f) => (
+            <details key={f.id} className="group">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 py-4 font-display text-[1.25rem] leading-snug transition-colors duration-(--dur-tap) hover:text-brand md:text-[1.375rem] [&::-webkit-details-marker]:hidden">
+                {f.question}
+                <span
+                  aria-hidden
+                  className="grid size-10 shrink-0 place-items-center rounded-full bg-paper-3 text-ink transition-[background-color,color,transform] duration-(--dur-in) ease-(--ease-out) group-open:rotate-45 group-open:bg-brand group-open:text-brand-ink"
+                >
+                  <Plus className="size-4" />
+                </span>
+              </summary>
+              <p className="max-w-[60ch] pr-16 pb-5 text-ink-soft">{f.answer}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );
 }
 
 /**
- * Preguntas: "Questions beside a tall photograph", en campo verde.
- * Datos prácticos, cinco preguntas en acordeón nativo (<details>, funciona
- * sin JavaScript y con teclado) y una foto alta que sangra por arriba.
- */
-export function FaqSection({ content, faqs, settings }: { content: HomeContent["faq"]; faqs: Faq[]; settings: SiteSettings }) {
-  return (
-    <section aria-labelledby="inicio-faq" data-field="brand" className="bg-brand text-brand-ink">
-      <div className="page-gutter"><div className="page-container grid grid-cols-12 gap-x-4 gap-y-12 pb-(--section) md:pt-0">
-        <div className="relative col-span-12 pt-(--section) md:col-span-6 md:col-start-7 md:row-start-1 md:mb-20">
-          <div data-reveal="image">
-            <MediaImage image={content.tallImage} ratio="3/4" sizes="(min-width: 768px) 50vw, 100vw" />
-          </div>
-          <div className="absolute -bottom-10 -left-10 hidden w-1/3 md:block">
-            <MediaImage image={content.squareImage} ratio="1/1" sizes="16vw" />
-          </div>
-        </div>
-        <div data-reveal className="col-span-12 md:col-span-5 md:row-start-1 md:pt-(--section)">
-          <h2 id="inicio-faq" className="text-head leading-[1.05]">
-            {content.heading}
-          </h2>
-          <ul className="mt-6 space-y-2 text-body">
-            {content.facts.map((f) => (
-              <li key={f}>{f}</li>
-            ))}
-          </ul>
-          <div className="mt-10 space-y-2">
-            {faqs.slice(0, content.limit).map((f) => (
-              <details key={f.id} className="group">
-                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-2 text-body font-medium marker:hidden [&::-webkit-details-marker]:hidden">
-                  {f.question}
-                  <ChevronDown aria-hidden className="size-5 shrink-0 transition-transform duration-(--dur-in) group-open:rotate-180" />
-                </summary>
-                <p className="pb-4 text-brand-muted">{f.answer}</p>
-              </details>
-            ))}
-          </div>
-          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Button asChild variant="gold">
-              <a href={whatsappHref(settings.contact.whatsapp, settings.contact.whatsappMessage)}>{settings.labels.whatsapp}</a>
-            </Button>
-            <Link href="/preguntas-frecuentes" className="inline-flex min-h-11 items-center gap-2 font-medium underline-offset-4 hover:underline">
-              {content.linkLabel} <ArrowRight aria-hidden className="size-4" />
-            </Link>
-          </div>
-        </div>
-      </div></div>
-    </section>
-  );
-}
-
-/**
- * Cierre: "Last photograph, text beside". Foto final a todo lo ancho; el
- * texto se queda en la mitad derecha y nunca cruza el centro. En teléfono
- * el texto pasa debajo, sobre el verde del pie.
+ * Cierre: franja verde que continúa en el pie. Titular grande en dos
+ * partes con una foto en píldora entre ellas, una línea y dos acciones.
  */
 export function CtaSection({ content, settings }: { content: HomeContent["cta"]; settings: SiteSettings }) {
   return (
-    <section aria-labelledby="inicio-cierre" className="relative">
-      <div className="relative h-[70svh] overflow-hidden md:h-[90svh]">
-        <MediaImage image={content.image} fill sizes="100vw" />
-        <div aria-hidden className="absolute inset-y-0 right-0 hidden w-[85%] bg-linear-to-l from-paper/95 from-45% via-paper/55 via-75% to-transparent md:block" /* taste-skill-ignore: velo neutro bajo texto sobre foto */ />
-      </div>
-      <div
-        data-field="brand"
-        data-reveal
-        className="page-gutter bg-brand py-12 text-brand-ink md:absolute md:inset-y-0 md:right-0 md:flex md:w-[62%] md:flex-col lg:w-1/2 md:justify-end md:bg-transparent md:pb-[12svh] md:text-ink"
-      >
-        <h2 id="inicio-cierre" className="max-w-[18ch] text-head leading-[1.05]">
-          {content.heading}
+    <section aria-labelledby="inicio-cierre" data-field="brand" className="page-gutter bg-brand pt-(--section) text-brand-ink">
+      <div className="page-container">
+        <h2
+          id="inicio-cierre"
+          data-reveal
+          className="max-w-[24ch] text-[clamp(2.125rem,1rem+4.6vw,5.75rem)] leading-[1.02] tracking-[-0.015em]"
+        >
+          {content.headingStart}{" "}
+          <span aria-hidden className="relative mr-[0.2em] inline-block h-[0.78em] w-[1.9em] translate-y-[0.06em] overflow-hidden rounded-full align-baseline">
+            <Image src={content.image.src} alt="" fill sizes="12rem" className="object-cover" />
+          </span>
+          {content.headingEnd}
         </h2>
-        <p className="mt-5 max-w-[40ch]">{content.text}</p>
-        <div className="mt-8">
-          <Button asChild size="lg" variant="gold" className="md:hidden">
-            <Link href="/reservar">{settings.labels.book}</Link>
+        <p data-reveal className="mt-8 max-w-[44ch] text-brand-muted md:text-[1.125rem]">
+          {content.text}
+        </p>
+        <div data-reveal className="mt-10 flex flex-wrap gap-3">
+          <Button asChild size="lg" variant="gold" className="gap-3 pr-2 pl-7">
+            <Link href={content.primary.href}>
+              {content.primary.label}
+              <span aria-hidden className="grid size-10 place-items-center rounded-full bg-black/10">
+                <ArrowUpRight className="size-4" />
+              </span>
+            </Link>
           </Button>
-          <Button asChild size="lg" className="hidden md:inline-flex">
-            <Link href="/reservar">{settings.labels.book}</Link>
+          <Button asChild size="lg" className="border border-brand-ink/35 bg-transparent px-7 text-brand-ink hover:bg-white/10">
+            <a href={whatsappHref(settings.contact.whatsapp, settings.contact.whatsappMessage)}>{content.whatsappLabel}</a>
           </Button>
         </div>
       </div>

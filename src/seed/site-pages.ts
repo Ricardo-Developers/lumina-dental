@@ -236,7 +236,8 @@ export const seedSitePages: SitePages = {
       successTitle: "Mensaje recibido",
       successText: "Gracias, {name}. Te respondemos hoy mismo si escribiste en horario de atención, o el siguiente día hábil.",
       sendAnother: "Enviar otro mensaje",
-      privacy: "Usamos tus datos solo para responderte. Más detalles en la política de privacidad.",
+      privacy: "Usamos tus datos solo para responderte.",
+      privacyLink: "Política de privacidad",
       errors: {
         name: "Escribe tu nombre.",
         contact: "Déjanos un teléfono o un correo para responderte.",

@@ -128,6 +128,7 @@ export type SitePages = {
       successText: string;
       sendAnother: string;
       privacy: string;
+      privacyLink: string;
       errors: {
         name: string;
         contact: string;

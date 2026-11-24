@@ -73,3 +73,6 @@ Una línea por decisión: qué se decidió y por qué.
 - 2026-11-24 · Mapa sin clave con OpenStreetMap incrustado (gratis, sin cuenta ni tarjeta) y enlace a "Cómo llegar" de Google Maps, que tampoco pide clave.
 - 2026-11-24 · Rutas dinámicas con `generateStaticParams` desde la base (obligatorio con cacheComponents): tratamientos, especialistas y sedes se generan al compilar; uno nuevo creado en el panel se genera en su primera visita.
 - 2026-11-24 · Datos estructurados (JSON-LD): ruta de navegación en cada página, Service y FAQPage en tratamientos, Person en especialistas, Dentist con dirección, coordenadas y horario en cada sede.
+- 2026-11-24 · Formulario de contacto: acción del servidor con Zod, campo trampa para robots y límite de 5 envíos cada 10 minutos por conexión (`hit_rate_limit`). La IP se guarda cifrada (SHA-256), nunca tal cual. Los mensajes se guardan con la clave secreta solo desde el servidor; el público no puede escribir en `messages`.
+- 2026-11-24 · Preguntas frecuentes con buscador en el navegador: filtra sin tildes ni mayúsculas y por categoría; con pocas decenas de preguntas no hace falta buscar en el servidor.
+- 2026-11-24 · Urgencias: las señales de alarma (ir a una emergencia hospitalaria) van justo después de los botones de contacto, antes que cualquier otra información.

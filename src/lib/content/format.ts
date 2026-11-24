@@ -37,3 +37,8 @@ export function formatDuration(minutes: number, units: { hoursUnit: string; dura
   if (h === 0) return `${m} ${units.durationUnit}`;
   return m === 0 ? `${h} ${units.hoursUnit}` : `${h} ${units.hoursUnit} ${m} ${units.durationUnit}`;
 }
+
+/** Fecha legible en el idioma y la zona horaria de la clínica: "28 de octubre de 2026". */
+export function formatDate(iso: string, settings: { locale: string; timezone: string }): string {
+  return new Intl.DateTimeFormat(settings.locale, { day: "numeric", month: "long", year: "numeric", timeZone: settings.timezone }).format(new Date(iso));
+}

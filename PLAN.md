@@ -73,9 +73,9 @@ Marca las casillas al terminar cada tarea. Al cerrar una fase se hace un commit.
 
 ## Fase 4. Resto del sitio y SEO
 - [x] Servicios y detalle · Equipo y detalle · Sedes y detalle con mapa sin clave (OpenStreetMap)
-- [ ] Precios orientativos · Nosotros · Blog · FAQ con buscador · Urgencias · Contacto
+- [x] Precios orientativos · Nosotros · Blog · FAQ con buscador · Urgencias · Contacto (formulario con Zod, límite de envíos y campo trampa)
 - [ ] Privacidad · Términos · Aviso médico
-- [ ] Estado "Abierto ahora" por sede
+- [x] Estado "Abierto ahora" por sede (sedes, contacto, urgencias y pie)
 - [ ] 404, error, esqueletos de carga, sitemap, robots, manifest, favicon, imágenes para compartir
 - [ ] Metadatos y datos estructurados · commit
 

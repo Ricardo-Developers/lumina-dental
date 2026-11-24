@@ -1,30 +1,55 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MediaImage } from "@/components/site/media-image";
 import type { HomeContent, ServiceCategory, ServiceSummary, SiteSettings } from "@/lib/content/types";
 import { formatPrice } from "@/lib/content/format";
 
 /**
- * Intro: dos columnas equilibradas. Título y párrafo destacado a la
- * izquierda; la foto del consultorio a la derecha, con la nota debajo.
+ * Declaración: la hoja que sube sobre la portada. Frase grande en serifa,
+ * un párrafo, el enlace a "cómo trabajamos" y tres valores con una foto
+ * pequeña flotante. Esquinas superiores redondeadas para el efecto de hoja.
  */
 export function IntroSection({ content }: { content: HomeContent["intro"] }) {
   return (
-    <section aria-labelledby="inicio-intro" className="page-gutter py-(--section)">
+    <section
+      aria-labelledby="inicio-intro"
+      data-hero-cover
+      className="page-gutter relative z-10 rounded-t-[2rem] bg-paper pt-20 pb-(--section) shadow-[0_-24px_48px_-32px_rgb(8_18_13/0.35)] md:pt-28" /* taste-skill-ignore: hoja que se desliza sobre la portada */
+    >
       <div className="page-container">
-        <div className="grid gap-6 md:grid-cols-12 md:gap-8">
-          <h2 id="inicio-intro" data-reveal className="text-head leading-[1.05] md:col-span-5">
-            {content.heading}
-          </h2>
-          <p data-reveal className="text-lead leading-[1.3] tracking-[-0.01em] md:col-span-7">{content.text}</p>
-        </div>
-        <figure className="mt-12 md:mt-16">
-          <div data-reveal="image" className="overflow-hidden">
-            <MediaImage image={content.image} ratio="21/9" sizes="(min-width: 1440px) 1440px, 100vw" />
+        <h2 id="inicio-intro" data-reveal className="max-w-[24ch] text-[clamp(2rem,1.2rem+2.6vw,3.25rem)] leading-[1.12]">
+          {content.statement}
+        </h2>
+        <p data-reveal className="mt-8 max-w-[52ch] text-ink-soft md:text-[1.25rem] md:leading-relaxed">
+          {content.text}
+        </p>
+        <Link
+          data-reveal
+          href={content.link.href}
+          className="mt-7 inline-flex min-h-11 items-center gap-2 font-medium text-brand underline decoration-1 underline-offset-[6px] hover:decoration-2"
+        >
+          {content.link.label} <ArrowUpRight aria-hidden className="size-4" />
+        </Link>
+
+        <div className="mt-14 grid gap-10 md:mt-20 md:grid-cols-12 md:items-center md:gap-8">
+          <ul className="grid gap-8 sm:grid-cols-3 md:col-span-8 md:gap-6">
+            {content.values.map((v) => (
+              <li key={v.title} data-reveal className="border-t border-paper-3 pt-5">
+                <h3 className="text-[1.375rem] leading-tight">{v.title}</h3>
+                <p className="mt-2 text-small leading-relaxed text-ink-soft">{v.text}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="md:col-span-3 md:col-start-10">
+            <div
+              data-reveal
+              className="w-44 overflow-hidden rounded-[1.25rem] shadow-[0_24px_48px_-20px_rgb(8_18_13/0.35)] md:w-full md:max-w-[13rem]" /* taste-skill-ignore: foto flotante de la referencia del cliente */
+            >
+              <MediaImage image={content.image} ratio="1/1" sizes="13rem" />
+            </div>
           </div>
-          <figcaption className="mt-4 max-w-[60ch] text-small text-ink-soft">{content.note}</figcaption>
-        </figure>
+        </div>
       </div>
     </section>
   );

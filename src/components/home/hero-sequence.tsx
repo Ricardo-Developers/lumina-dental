@@ -11,6 +11,11 @@ type Props = {
   chapters?: number;
   /** Altura total de la portada mientras el video avanza (en alturas de pantalla). */
   lengthDesktop?: number;
+  /**
+   * Pantallas extra al final en las que la sección siguiente sube encima
+   * de la portada (como una hoja). Solo con JavaScript: sin él no se solapa.
+   */
+  overlap?: number;
   lengthMobile?: number;
 };
 
@@ -41,7 +46,7 @@ function loadOrder(count: number): number[] {
  * scroll normal. Este componente solo actúa si hay JavaScript, el usuario no
  * pidió movimiento reducido ni ahorro de datos, y los fotogramas cargan bien.
  */
-export function HeroSequence({ desktop, mobile, chapters = 1, lengthDesktop = 2.6, lengthMobile = 2.2 }: Props) {
+export function HeroSequence({ desktop, mobile, chapters = 1, lengthDesktop = 2.6, lengthMobile = 2.2, overlap = 0 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -80,7 +85,11 @@ export function HeroSequence({ desktop, mobile, chapters = 1, lengthDesktop = 2.
     let disposed = false;
 
     const length = () => (portraitMq.matches ? lengthMobile : lengthDesktop);
-    section.style.height = `${length() * 100}svh`;
+    const applyHeight = () => {
+      section.style.height = `${(length() + overlap) * 100}svh`;
+      section.style.marginBottom = overlap ? `-${overlap * 100}svh` : "";
+    };
+    applyHeight();
     section.dataset.enhanced = "true";
 
     function resize() {
@@ -106,7 +115,8 @@ export function HeroSequence({ desktop, mobile, chapters = 1, lengthDesktop = 2.
       raf = 0;
       if (disposed) return;
       const rect = section!.getBoundingClientRect();
-      const total = section!.offsetHeight - window.innerHeight;
+      // El video termina justo cuando empieza a subir la sección siguiente
+      const total = section!.offsetHeight - window.innerHeight * (1 + overlap);
       const progress = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 0;
       setChapter(progress);
       const target = Math.round(progress * (set.count - 1));
@@ -159,6 +169,7 @@ export function HeroSequence({ desktop, mobile, chapters = 1, lengthDesktop = 2.
       // Solo se recoge la altura si el visitante aún no entró en la portada (sin saltos)
       if (window.scrollY < 10) {
         section!.style.height = "";
+        section!.style.marginBottom = "";
         delete section!.dataset.enhanced;
       }
     }
@@ -176,7 +187,7 @@ export function HeroSequence({ desktop, mobile, chapters = 1, lengthDesktop = 2.
     };
     const onOrientation = () => {
       set = portraitMq.matches ? mobile : desktop;
-      section.style.height = `${length() * 100}svh`;
+      applyHeight();
       canvas.dataset.ready = "false";
       start();
     };
@@ -199,6 +210,7 @@ export function HeroSequence({ desktop, mobile, chapters = 1, lengthDesktop = 2.
       window.removeEventListener("resize", onResize);
       portraitMq.removeEventListener("change", onOrientation);
       section.style.height = "";
+      section.style.marginBottom = "";
       delete section.dataset.enhanced;
       // Al desmontar, volver al primer capítulo (estado sin JavaScript)
       chapterEls.forEach((el, i) => {
@@ -207,7 +219,7 @@ export function HeroSequence({ desktop, mobile, chapters = 1, lengthDesktop = 2.
         el.setAttribute("aria-hidden", String(i !== 0));
       });
     };
-  }, [desktop, mobile, chapters, lengthDesktop, lengthMobile]);
+  }, [desktop, mobile, chapters, lengthDesktop, lengthMobile, overlap]);
 
   return (
     <canvas

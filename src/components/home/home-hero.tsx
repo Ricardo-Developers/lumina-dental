@@ -112,7 +112,7 @@ export function HomeHero({ content, settings }: { content: HomeContent["hero"]; 
               style={{ backgroundImage: `url(${desktop.blurDataURL})`, backgroundSize: "cover" }}
             />
           </picture>
-          <HeroSequence desktop={desktop} mobile={mobile} chapters={chapters.length} lengthDesktop={3} lengthMobile={2.6} />
+          <HeroSequence desktop={desktop} mobile={mobile} chapters={chapters.length} lengthDesktop={3} lengthMobile={2.6} overlap={1} />
 
           {/* Velo claro neutro solo del lado del texto (izquierda; abajo en teléfono) */}
           <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 hidden w-[72%] bg-linear-to-r from-paper/92 from-30% via-paper/60 to-transparent md:block" /* taste-skill-ignore: velo neutro bajo texto sobre foto */ />

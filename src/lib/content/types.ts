@@ -171,7 +171,14 @@ export type HomeContent = {
     nextSlotService: string;
     imageAlt: string;
   };
-  intro: { heading: string; text: string; note: string; image: ImageRef };
+  /** Declaración que sube sobre la portada. */
+  intro: {
+    statement: string;
+    text: string;
+    link: CtaLink;
+    values: { title: string; text: string }[];
+    image: ImageRef;
+  };
   services: { heading: string; text: string; tableLabel: string; linkLabel: string; durationUnit: string; fromLabel: string; image: ImageRef };
   technology: {
     heading: string;

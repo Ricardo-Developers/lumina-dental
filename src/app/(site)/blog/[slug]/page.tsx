@@ -11,7 +11,13 @@ import { CtaSection } from "@/components/home/sections-c";
 import { getHomeContent } from "@/lib/content/home";
 import { getPost, getPosts, getSitePage } from "@/lib/content/pages";
 import { getSiteShell } from "@/lib/content/site";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, openGraphFor } from "@/lib/seo";
+
+/**
+ * Navegación que espera al servidor: así una dirección inexistente responde
+ * con un 404 real. Las páginas conocidas se generan al compilar y cargan igual de rápido.
+ */
+export const instant = false;
 
 export async function generateStaticParams() {
   const posts = await getPosts();
@@ -21,18 +27,15 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getPost(slug);
+  const [post, { settings }] = await Promise.all([getPost(slug), getSiteShell()]);
   if (!post) return {};
+  const title = post.seo.title || post.title;
+  const description = post.seo.description || post.excerpt;
   return {
-    title: post.seo.title || post.title,
-    description: post.seo.description || post.excerpt,
+    title,
+    description,
     alternates: { canonical: `/blog/${slug}` },
-    openGraph: {
-      type: "article",
-      publishedTime: post.publishedAt,
-      modifiedTime: post.updatedAt,
-      ...(post.coverPath ? { images: [{ url: post.coverPath }] } : {}),
-    },
+    openGraph: openGraphFor(settings, { title, description, type: "article", publishedTime: post.publishedAt, modifiedTime: post.updatedAt }),
   };
 }
 

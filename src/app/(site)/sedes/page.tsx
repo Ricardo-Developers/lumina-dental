@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -13,8 +14,8 @@ import { getSitePage } from "@/lib/content/pages";
 import { getSiteShell } from "@/lib/content/site";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const page = await getSitePage("sedes");
-  return { title: page.seo.title, description: page.seo.description, alternates: { canonical: "/sedes" } };
+  const [page, { settings }] = await Promise.all([getSitePage("sedes"), getSiteShell()]);
+  return pageMetadata(settings, { title: page.seo.title, description: page.seo.description, path: "/sedes" });
 }
 
 /** Sedes: una fila amplia por sede, foto y datos alternando de lado. */

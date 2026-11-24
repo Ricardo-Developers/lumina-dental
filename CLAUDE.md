@@ -50,6 +50,8 @@ El avance está en `PLAN.md`, las decisiones en `DECISIONES.md` y el diseño en 
 - `src/app/` páginas y rutas · `src/components/` componentes · `src/lib/` lógica (reservas, supabase, contenido)
 - `supabase/` migraciones y `setup.sql` · `scripts/` utilidades · `tests/` pruebas
 - `assets-source/` materiales originales del cliente. **No va al repositorio.** Los optimizados van a `public/`.
+- Páginas interiores: textos en `pages` (tipos en `src/lib/content/page-types.ts`, semilla en `src/seed/site-pages.ts`), lectura con `getSitePage(clave)` en `src/lib/content/pages.ts`. Piezas comunes en `src/components/page/` (cabecera, ruta, texto Markdown, preguntas, persona, JSON-LD).
+- Metadatos: `pageMetadata` / `openGraphFor` en `src/lib/seo.ts` (cada página arma su tarjeta completa). Imagen al compartir: `src/app/og/route.tsx`.
 
 ## Reglas de oro
 - **Ningún texto, precio, horario, contacto, color ni nombre va escrito en los componentes.** Todo sale de la base de datos y se edita en el panel. Un cambio guardado se ve en la web en segundos.
@@ -80,6 +82,7 @@ El avance está en `PLAN.md`, las decisiones en `DECISIONES.md` y el diseño en 
 ## Trucos del entorno
 - Si un cambio en `globals.css` no aparece en el navegador, reinicia el servidor de desarrollo: el compilador de Tailwind a veces se queda con una copia vieja.
 - La vista previa del navegador integrado usa `.claude/launch.json` con `--prefix ~/Developer/lumina-dental`.
+- Un texto de la semilla cambiado DESPUÉS de cargar la base no aparece solo: la base manda. Actualízalo también en la base (SQL) o desde el panel.
 - El contenido de las páginas pasa por `withDefaults` (semilla como respaldo): un dato ausente o de una versión anterior nunca rompe la página.
 - Contenido en caché (`use cache` + `cacheTag`): un cambio hecho directo en la base no aparece hasta revalidar la etiqueta o reiniciar el servidor. El panel invalidará `site` / `page:<slug>` / `availability` al guardar.
 - Contenido: los componentes reciben todo por props desde `getSiteShell()` (`src/lib/content/site.ts`). Para un texto nuevo, agrégalo a los tipos y a la semilla, nunca al JSX.

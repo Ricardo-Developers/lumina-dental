@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PageIntro } from "@/components/page/page-intro";
 import { PaymentsSection } from "@/components/home/payments";
@@ -9,8 +10,8 @@ import { getSitePage } from "@/lib/content/pages";
 import { getSiteShell } from "@/lib/content/site";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const page = await getSitePage("precios");
-  return { title: page.seo.title, description: page.seo.description, alternates: { canonical: "/precios" } };
+  const [page, { settings }] = await Promise.all([getSitePage("precios"), getSiteShell()]);
+  return pageMetadata(settings, { title: page.seo.title, description: page.seo.description, path: "/precios" });
 }
 
 /** Precios de referencia: tres reglas de cobro y una tabla por categoría. */

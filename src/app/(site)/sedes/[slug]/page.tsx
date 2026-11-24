@@ -15,9 +15,15 @@ import { getHomeContent } from "@/lib/content/home";
 import { osmEmbedUrl, osmPageUrl } from "@/lib/content/map";
 import { getSitePage, getTeamByLocation } from "@/lib/content/pages";
 import { getSiteShell } from "@/lib/content/site";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, openGraphFor } from "@/lib/seo";
 
 const DAY_IDS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const;
+
+/**
+ * Navegación que espera al servidor: así una dirección inexistente responde
+ * con un 404 real. Las páginas conocidas se generan al compilar y cargan igual de rápido.
+ */
+export const instant = false;
 
 export async function generateStaticParams() {
   const { locations } = await getSiteShell();
@@ -29,11 +35,13 @@ export async function generateMetadata({ params }: PageProps<"/sedes/[slug]">): 
   const { settings, locations } = await getSiteShell();
   const loc = locations.find((l) => l.slug === slug);
   if (!loc) return {};
+  const title = `${settings.labels.locationsHeading} ${loc.name}`;
+  const description = `${loc.address}, ${loc.district}. ${loc.reference}.`;
   return {
-    title: `${settings.labels.locationsHeading} ${loc.name}`,
-    description: `${loc.address}, ${loc.district}. ${loc.reference}.`,
+    title,
+    description,
     alternates: { canonical: `/sedes/${slug}` },
-    openGraph: loc.imagePath ? { images: [{ url: loc.imagePath }] } : undefined,
+    openGraph: openGraphFor(settings, { title, description }),
   };
 }
 

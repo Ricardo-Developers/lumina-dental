@@ -18,3 +18,42 @@ export function absoluteUrl(path: string): string {
 export function jsonLdString(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
+
+type OgInput = {
+  title: string;
+  description: string;
+  type?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
+};
+
+/**
+ * Tarjeta al compartir de una página. Next.js reemplaza (no combina) la de la
+ * raíz, así que aquí se repiten nombre del sitio, idioma e imagen.
+ */
+export function openGraphFor(settings: { name: string; locale: string }, input: OgInput) {
+  return {
+    siteName: settings.name,
+    locale: settings.locale.replace("-", "_"),
+    type: input.type ?? "website",
+    title: input.title,
+    description: input.description,
+    ...(input.publishedTime ? { publishedTime: input.publishedTime } : {}),
+    ...(input.modifiedTime ? { modifiedTime: input.modifiedTime } : {}),
+    images: [{ url: "/og", width: 1200, height: 630, alt: `${input.title} · ${settings.name}` }],
+  };
+}
+
+/** Metadatos completos de una página: título, descripción, ruta canónica y tarjeta al compartir. */
+export function pageMetadata(
+  settings: { name: string; locale: string },
+  { title, description, path }: { title: string; description: string; path: string },
+) {
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: { ...openGraphFor(settings, { title, description }), url: path },
+    twitter: { card: "summary_large_image" as const, title, description, images: ["/og"] },
+  };
+}

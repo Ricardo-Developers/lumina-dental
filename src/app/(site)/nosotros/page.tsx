@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageIntro } from "@/components/page/page-intro";
@@ -11,8 +12,8 @@ import { getSitePage } from "@/lib/content/pages";
 import { getCurrentYear, getSiteShell } from "@/lib/content/site";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const page = await getSitePage("nosotros");
-  return { title: page.seo.title, description: page.seo.description, alternates: { canonical: "/nosotros" } };
+  const [page, { settings }] = await Promise.all([getSitePage("nosotros"), getSiteShell()]);
+  return pageMetadata(settings, { title: page.seo.title, description: page.seo.description, path: "/nosotros" });
 }
 
 /** Nosotros: la historia, lo que no negociamos, la tecnología, las cifras y el equipo. */

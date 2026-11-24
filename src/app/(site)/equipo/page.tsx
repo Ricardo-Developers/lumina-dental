@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { MediaImage } from "@/components/site/media-image";
 import { PageIntro } from "@/components/page/page-intro";
@@ -10,8 +11,8 @@ import { getSiteShell } from "@/lib/content/site";
 const TINTS = ["var(--tint-1)", "var(--tint-2)", "var(--tint-3)"];
 
 export async function generateMetadata(): Promise<Metadata> {
-  const page = await getSitePage("equipo");
-  return { title: page.seo.title, description: page.seo.description, alternates: { canonical: "/equipo" } };
+  const [page, { settings }] = await Promise.all([getSitePage("equipo"), getSiteShell()]);
+  return pageMetadata(settings, { title: page.seo.title, description: page.seo.description, path: "/equipo" });
 }
 
 /** El equipo: retratos grandes sobre tonos suaves, con especialidad y presentación. */

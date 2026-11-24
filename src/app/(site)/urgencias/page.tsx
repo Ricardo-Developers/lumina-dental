@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowUpRight, Phone, TriangleAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -9,8 +10,8 @@ import { getSitePage } from "@/lib/content/pages";
 import { getSiteShell } from "@/lib/content/site";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const page = await getSitePage("urgencias");
-  return { title: page.seo.title, description: page.seo.description, alternates: { canonical: "/urgencias" } };
+  const [page, { settings }] = await Promise.all([getSitePage("urgencias"), getSiteShell()]);
+  return pageMetadata(settings, { title: page.seo.title, description: page.seo.description, path: "/urgencias" });
 }
 
 /**
@@ -48,16 +49,16 @@ export default async function EmergencyPage() {
       <section aria-labelledby="alarma" className="page-gutter pb-16 md:pb-24">
         <div
           data-reveal
-          className="page-container grid gap-6 rounded-[2rem] bg-[color-mix(in_oklab,var(--danger),var(--paper)_90%)] p-8 md:grid-cols-12 md:p-12"
+          className="page-container grid gap-6 rounded-[2rem] bg-[color-mix(in_oklab,var(--danger),var(--paper)_90%)] p-8 md:p-12 lg:grid-cols-12"
         >
-          <div className="md:col-span-5">
+          <div className="lg:col-span-5">
             <TriangleAlert aria-hidden className="size-7 text-danger" />
             <h2 id="alarma" className="mt-4 text-[clamp(1.75rem,1.3rem+1.4vw,2.5rem)] leading-tight">
               {page.warning.heading}
             </h2>
             <p className="mt-3 text-ink-soft">{page.warning.text}</p>
           </div>
-          <ul className="space-y-3 md:col-span-6 md:col-start-7 md:self-center">
+          <ul className="space-y-3 lg:col-span-6 lg:col-start-7 lg:self-center">
             {page.warning.items.map((item) => (
               <li key={item} className="flex gap-3 text-[1.0625rem]">
                 <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-danger" />

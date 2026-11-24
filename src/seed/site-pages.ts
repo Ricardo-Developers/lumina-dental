@@ -114,7 +114,7 @@ export const seedSitePages: SitePages = {
       ],
     },
     technology: {
-      heading: "Tecnología al servicio de la explicación",
+      heading: "Tecnología que explica",
       text: "Usamos el diagnóstico digital para ver mejor y, sobre todo, para que tú también veas.",
       items: [
         { title: "Escáner intraoral 3D", text: "Reemplaza las impresiones con pasta. En minutos tienes tu boca en la pantalla." },

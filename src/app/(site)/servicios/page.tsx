@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageIntro } from "@/components/page/page-intro";
 import { HelpBand } from "@/components/services/help-band";
 import { ServiceRow } from "@/components/services/service-row";
@@ -8,8 +9,8 @@ import { getServiceImages, getSitePage } from "@/lib/content/pages";
 import { getSiteShell } from "@/lib/content/site";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const page = await getSitePage("servicios");
-  return { title: page.seo.title, description: page.seo.description, alternates: { canonical: "/servicios" } };
+  const [page, { settings }] = await Promise.all([getSitePage("servicios"), getSiteShell()]);
+  return pageMetadata(settings, { title: page.seo.title, description: page.seo.description, path: "/servicios" });
 }
 
 /** Tratamientos: agrupados por categoría, con foto, duración y precio de referencia. */

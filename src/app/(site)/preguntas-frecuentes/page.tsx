@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { FaqSearch } from "@/components/faq/faq-search";
@@ -10,8 +11,8 @@ import { getSitePage } from "@/lib/content/pages";
 import { getSiteShell } from "@/lib/content/site";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const page = await getSitePage("preguntas");
-  return { title: page.seo.title, description: page.seo.description, alternates: { canonical: "/preguntas-frecuentes" } };
+  const [page, { settings }] = await Promise.all([getSitePage("preguntas"), getSiteShell()]);
+  return pageMetadata(settings, { title: page.seo.title, description: page.seo.description, path: "/preguntas-frecuentes" });
 }
 
 /** Preguntas frecuentes con buscador y filtro por categoría. */

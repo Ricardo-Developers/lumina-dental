@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PostCard } from "@/components/blog/post-card";
 import { PageIntro } from "@/components/page/page-intro";
 import { CtaSection } from "@/components/home/sections-c";
@@ -7,8 +8,8 @@ import { getPosts, getSitePage } from "@/lib/content/pages";
 import { getSiteShell } from "@/lib/content/site";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const page = await getSitePage("blog");
-  return { title: page.seo.title, description: page.seo.description, alternates: { canonical: "/blog" } };
+  const [page, { settings }] = await Promise.all([getSitePage("blog"), getSiteShell()]);
+  return pageMetadata(settings, { title: page.seo.title, description: page.seo.description, path: "/blog" });
 }
 
 /** Blog: el artículo más reciente destacado y el resto en rejilla. */

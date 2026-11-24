@@ -74,10 +74,11 @@ Marca las casillas al terminar cada tarea. Al cerrar una fase se hace un commit.
 ## Fase 4. Resto del sitio y SEO
 - [x] Servicios y detalle · Equipo y detalle · Sedes y detalle con mapa sin clave (OpenStreetMap)
 - [x] Precios orientativos · Nosotros · Blog · FAQ con buscador · Urgencias · Contacto (formulario con Zod, límite de envíos y campo trampa)
-- [ ] Privacidad · Términos · Aviso médico
+- [x] Privacidad · Términos · Aviso médico (base de ejemplo: revisar con abogado)
 - [x] Estado "Abierto ahora" por sede (sedes, contacto, urgencias y pie)
-- [ ] 404, error, esqueletos de carga, sitemap, robots, manifest, favicon, imágenes para compartir
-- [ ] Metadatos y datos estructurados · commit
+- [x] 404 (con 404 real), error, sitemap, robots, manifest, ícono SVG y para iPhone, imagen para compartir · cabeceras de seguridad
+- [ ] Reemplazar `favicon.ico` de ejemplo de Next.js por el de la marca (pendiente de permiso del dueño)
+- [x] Metadatos (canónica y tarjeta por página) y datos estructurados · commit
 
 ## Fase 5. Reservas
 - [ ] Asistente de 5 pasos pensado para teléfono

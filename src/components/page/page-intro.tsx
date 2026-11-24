@@ -23,10 +23,10 @@ export function PageIntro({
       <div className="page-container">
         <Breadcrumbs items={crumbs} label={crumbLabel} />
         <div className="mt-8 grid gap-6 md:mt-12 lg:grid-cols-12 lg:items-end lg:gap-8">
-          <h1 data-reveal className="max-w-[16ch] text-[clamp(2.75rem,1.4rem+4.6vw,5.5rem)] leading-[1.02] tracking-[-0.015em] lg:col-span-7">
+          <h1 data-reveal className="max-w-[20ch] text-[clamp(2.25rem,1.2rem+4.6vw,5.5rem)] leading-[1.02] tracking-[-0.015em] lg:col-span-8">
             {intro.title}
           </h1>
-          <div data-reveal className="lg:col-span-5 lg:pb-3">
+          <div data-reveal className="lg:col-span-4 lg:pb-3">
             <p className="max-w-[44ch] text-ink-soft md:text-[1.125rem]">{intro.lead}</p>
             {children ? <div className="mt-6">{children}</div> : null}
           </div>

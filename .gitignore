@@ -41,3 +41,4 @@ npm-debug.log*
 
 # antes/después ilustrativos: no se publican (ver CREDITS.md)
 /public/media/cases/
+/.taste-skill/inspect-int/

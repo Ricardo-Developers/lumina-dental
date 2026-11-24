@@ -7,6 +7,8 @@ import { StatsSection, TeamSection } from "@/components/home/sections-d";
 import { CtaSection, FaqSection, LocationsSection } from "@/components/home/sections-c";
 import { getDentistCards, getFaqs, getHomeContent, getTestimonials } from "@/lib/content/home";
 import { getCurrentYear, getSiteShell } from "@/lib/content/site";
+import { JsonLd } from "@/components/page/json-ld";
+import { absoluteUrl } from "@/lib/seo";
 
 /** Inicio: cada sección con una composición distinta (ver DESIGN.md §1). */
 export default async function HomePage() {
@@ -37,6 +39,29 @@ export default async function HomePage() {
       <FaqSection content={home.faq} faqs={faqs} />
       <LocationsSection content={home.locations} locations={locations} settings={settings} />
       <CtaSection content={home.cta} settings={settings} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Dentist",
+          name: settings.name,
+          description: settings.description,
+          slogan: settings.tagline,
+          url: absoluteUrl("/"),
+          logo: absoluteUrl("/icon.svg"),
+          image: absoluteUrl("/og"),
+          telephone: settings.contact.phone,
+          email: settings.contact.email,
+          sameAs: settings.social.map((s) => s.url),
+          department: locations.map((loc) => ({
+            "@type": "Dentist",
+            name: `${settings.name} ${loc.name}`,
+            url: absoluteUrl(`/sedes/${loc.slug}`),
+            telephone: loc.phone,
+            address: { "@type": "PostalAddress", streetAddress: loc.address, addressLocality: loc.district, addressCountry: settings.locale.split("-")[1] ?? "" },
+            geo: { "@type": "GeoCoordinates", latitude: loc.lat, longitude: loc.lng },
+          })),
+        }}
+      />
     </>
   );
 }

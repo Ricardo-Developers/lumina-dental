@@ -9,7 +9,7 @@ export function HelpBand({ help }: { help: SiteSettings["servicesHelp"] }) {
     <section aria-labelledby="ayuda-tratamiento" className="page-gutter pb-(--section)">
       <div data-reveal className="page-container grid gap-6 rounded-[2rem] bg-(--tint-3) p-8 md:grid-cols-12 md:items-center md:p-14">
         <div className="md:col-span-7">
-          <h2 id="ayuda-tratamiento" className="max-w-[20ch] text-head leading-[1.05]">
+          <h2 id="ayuda-tratamiento" className="max-w-[22ch] text-[clamp(1.75rem,1.2rem+2vw,2.75rem)] leading-[1.08]">
             {help.title}
           </h2>
           <p className="mt-4 max-w-[48ch] text-ink-soft md:text-[1.125rem]">{help.text}</p>

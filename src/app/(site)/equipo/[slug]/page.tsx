@@ -13,7 +13,13 @@ import { getDentistCards, getHomeContent } from "@/lib/content/home";
 import { groupHours, toWeeklyHours } from "@/lib/content/hours";
 import { getDentistDetail, getSitePage } from "@/lib/content/pages";
 import { getSiteShell } from "@/lib/content/site";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, openGraphFor } from "@/lib/seo";
+
+/**
+ * Navegación que espera al servidor: así una dirección inexistente responde
+ * con un 404 real. Las páginas conocidas se generan al compilar y cargan igual de rápido.
+ */
+export const instant = false;
 
 export async function generateStaticParams() {
   const dentists = await getDentistCards();
@@ -22,13 +28,15 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/equipo/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const d = await getDentistDetail(slug);
+  const [d, { settings }] = await Promise.all([getDentistDetail(slug), getSiteShell()]);
   if (!d) return {};
+  const title = `${d.title} ${d.name}, ${d.specialty}`;
+  const description = d.bio.slice(0, 160);
   return {
-    title: `${d.title} ${d.name}, ${d.specialty}`,
-    description: d.bio.slice(0, 160),
+    title,
+    description,
     alternates: { canonical: `/equipo/${slug}` },
-    openGraph: d.photoPath ? { images: [{ url: d.photoPath }] } : undefined,
+    openGraph: openGraphFor(settings, { title, description }),
   };
 }
 

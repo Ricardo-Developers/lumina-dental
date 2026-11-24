@@ -15,7 +15,13 @@ import { formatDuration, formatPrice, whatsappHref } from "@/lib/content/format"
 import { getHomeContent } from "@/lib/content/home";
 import { getServiceDetail, getServiceImages, getSitePage } from "@/lib/content/pages";
 import { getSiteShell } from "@/lib/content/site";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, openGraphFor } from "@/lib/seo";
+
+/**
+ * Navegación que espera al servidor: así una dirección inexistente responde
+ * con un 404 real. Las páginas conocidas se generan al compilar y cargan igual de rápido.
+ */
+export const instant = false;
 
 export async function generateStaticParams() {
   const { services } = await getSiteShell();
@@ -24,13 +30,13 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/servicios/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const service = await getServiceDetail(slug);
+  const [service, { settings }] = await Promise.all([getServiceDetail(slug), getSiteShell()]);
   if (!service) return {};
   return {
     title: service.name,
     description: service.summary,
     alternates: { canonical: `/servicios/${slug}` },
-    openGraph: service.imagePath ? { images: [{ url: service.imagePath }] } : undefined,
+    openGraph: openGraphFor(settings, { title: service.name, description: service.summary }),
   };
 }
 

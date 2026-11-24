@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ContactForm } from "@/components/contact/contact-form";
@@ -9,8 +10,8 @@ import { getSitePage } from "@/lib/content/pages";
 import { getSiteShell } from "@/lib/content/site";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const page = await getSitePage("contacto");
-  return { title: page.seo.title, description: page.seo.description, alternates: { canonical: "/contacto" } };
+  const [page, { settings }] = await Promise.all([getSitePage("contacto"), getSiteShell()]);
+  return pageMetadata(settings, { title: page.seo.title, description: page.seo.description, path: "/contacto" });
 }
 
 /** Contacto: canales directos a la izquierda y formulario a la derecha. */

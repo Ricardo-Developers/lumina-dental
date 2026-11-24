@@ -94,7 +94,7 @@ Titulares de dos líneas como máximo en cualquier ancho. Alineación a la izqui
 - **Barra (versión del cliente):** símbolo del logo (sol naciendo sobre una sonrisa, `LogoMark`) + nombre en serifa a la izquierda; enlaces centrados a 16 px en tinta suave (Servicios con desplegable, Equipo, Sedes, Precios, Nosotros, Blog); teléfono con icono (desde 1280 px) y "Reservar cita" en píldora con flecha en círculo.
 - **Cabecera:** aviso superior en campo verde (editable, se puede apagar) · barra fija en `--paper` con nombre, navegación y "Reservar cita". Servicios abre un panel a todo el ancho en `--paper-2`, una columna por categoría.
 - **Teléfono:** menú lateral (Radix Dialog: foco atrapado, Escape, bloqueo de scroll) + barra inferior fija con Llamar, WhatsApp y Reservar (56 px de alto, área segura del iPhone).
-- **Pie:** "el reverso de la tarjeta": panel claro con festón superior sobre el campo verde, sedes con "Abierto ahora" en vivo, servicios, legales y el nombre corto a todo lo ancho (tamaño calculado por número de letras).
+- **Pie (rediseño a pedido del cliente):** sobre el campo verde, un panel claro con esquinas de 32 px (sin festón). Arriba, "Te esperamos." con texto y botón de reserva; a la derecha, el contacto en tres filas grandes en serifa (etiqueta pequeña, valor grande, flecha en círculo; toda la fila se toca). Abajo, una ficha de tono por sede con nombre y estado en la misma línea, dirección, horario en una línea por grupo de días, teléfono y "Cómo llegar". Sobre el verde: servicios, legales y el nombre corto a todo lo ancho.
 
 ## 5c. Inicio (rediseño según el video de referencia del cliente)
 El cliente mostró en video el Inicio que quiere. Se siguió en orden y estructura; se omitió solo lo que choca con las reglas de la casa (ver DECISIONES). Orden actual:
@@ -103,7 +103,7 @@ El cliente mostró en video el Inicio que quiere. Se siguió en orden y estructu
 - **Servicios:** mosaico con variantes de tono, foto y ancho; duración con icono de reloj y precio "desde".
 - **Cifras:** años (desde el año de fundación) y conteos reales de especialistas, tratamientos y sedes, separados por espacio y una línea vertical suave.
 - **Equipo:** retratos sobre tonos suaves (el del centro más abajo) con nombre, especialidad y presentación.
-- **Tu primera visita:** pasos numerados en acordeón y clip del equipo.
+- **Tu primera visita:** en computadora (≥ 1024 × 700 px) la sección queda fija y el scroll activa los pasos del 1 al 4 (55 svh por paso); la línea vertical se llena con el avance y tocar un paso lleva el scroll hasta él. En teléfono y tablet no se fija: todos los textos visibles y cada paso se marca al pasar por el 60 % de la pantalla. Con movimiento reducido: acordeón con clic.
 - **Testimonios:** franja `--tint-3`, tarjetas claras en carrusel horizontal (deslizar o flechas, contador "n de total"). No avanza solo y no lleva estrellas.
 - **Formas de pago:** título a la izquierda; grupos (pago, convenios, financiamiento) con iniciales en círculos de tono.
 - **Preguntas:** título y "Ver todas las preguntas" a la izquierda; las primeras 6 en acordeón nativo con "+" que gira a "×". Sin líneas divisorias: se separan por espacio.

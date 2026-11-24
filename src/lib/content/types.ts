@@ -38,6 +38,8 @@ export type ContactInfo = {
   phoneDisplay: string;
   /** Número de WhatsApp solo con dígitos, con código de país (51…). */
   whatsapp: string;
+  /** Cómo se muestra el número de WhatsApp. */
+  whatsappDisplay: string;
   /** Mensaje inicial que se precarga al abrir WhatsApp. */
   whatsappMessage: string;
   email: string;
@@ -91,6 +93,8 @@ export type UiLabels = {
 export type FooterContent = {
   signoff: string;
   message: string;
+  /** Etiquetas de las filas de contacto del pie. */
+  contactLabels: { phone: string; whatsapp: string; email: string };
   legalLinks: NavLink[];
   /** Línea final tipo imprenta. Admite {year}. */
   imprint: string;

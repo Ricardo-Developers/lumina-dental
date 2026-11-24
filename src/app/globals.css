@@ -280,28 +280,6 @@
   }
 }
 
-@layer components {
-  /* Borde superior festoneado de la tarjeta del pie (máscara, sin imágenes) */
-  .footer-card {
-    --scallop: 3rem;
-    --scallop-mask: radial-gradient(circle at 50% 0, transparent calc(var(--scallop) / 2), #000 calc(var(--scallop) / 2 + 0.5px));
-    -webkit-mask-image: var(--scallop-mask);
-    mask-image: var(--scallop-mask);
-    -webkit-mask-size: var(--scallop) 100%;
-    mask-size: var(--scallop) 100%;
-    -webkit-mask-repeat: repeat-x;
-    mask-repeat: repeat-x;
-    -webkit-mask-position: 50% 0;
-    mask-position: 50% 0;
-    padding-top: calc(var(--scallop) / 2);
-  }
-  @media (min-width: 64rem) {
-    .footer-card {
-      --scallop: 6rem;
-    }
-  }
-}
-
 @layer utilities {
   .tabular {
     font-variant-numeric: tabular-nums;

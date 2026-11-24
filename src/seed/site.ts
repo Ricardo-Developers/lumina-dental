@@ -20,6 +20,7 @@ export const seedSettings: SiteSettings = {
     phone: "+5115550100",
     phoneDisplay: "(01) 555 0100",
     whatsapp: "51955500100",
+    whatsappDisplay: "+51 955 500 100",
     whatsappMessage: "Hola, Lumina Dental. Quisiera información para agendar una cita.",
     email: "hola@lumina-dental.example",
   },
@@ -44,6 +45,7 @@ export const seedSettings: SiteSettings = {
   footer: {
     signoff: "Te esperamos.",
     message: "Escríbenos o llámanos: respondemos el mismo día, de lunes a sábado. Si tienes dolor o una urgencia, dilo en tu primer mensaje y te priorizamos.",
+    contactLabels: { phone: "Llámanos", whatsapp: "Escríbenos por WhatsApp", email: "Correo" },
     legalLinks: [
       { label: "Privacidad", href: "/privacidad" },
       { label: "Términos", href: "/terminos" },

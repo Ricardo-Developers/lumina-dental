@@ -2,6 +2,8 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { createPublicClient } from "@/lib/supabase/public";
 import { toLocal } from "@/lib/time/opening";
+import { seedSettings } from "@/seed/site";
+import { withDefaults } from "./defaults";
 import type { Closure, LocationSummary, SiteSettings, SiteShell, Weekday, WeeklyHours } from "./types";
 
 /** Etiqueta de caché del contenido global: el panel la invalida al guardar. */
@@ -23,6 +25,13 @@ const emptyWeek = (): WeeklyHours => ({ 0: [], 1: [], 2: [], 3: [], 4: [], 5: []
  * un cambio (revalidateTag(SITE_TAG)) o pase una hora.
  */
 export async function getSiteShell(): Promise<SiteShell> {
+  // El respaldo se aplica fuera de la caché: aunque quede guardada una copia
+  // anterior a un dato nuevo, la página nunca recibe una clave vacía.
+  const shell = await readSiteShell();
+  return { ...shell, settings: withDefaults(seedSettings, shell.settings) };
+}
+
+async function readSiteShell(): Promise<SiteShell> {
   "use cache";
   cacheLife("hours");
   cacheTag(SITE_TAG);

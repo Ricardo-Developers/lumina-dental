@@ -474,11 +474,11 @@ Cada tratamiento se indica después de examinarte. Los resultados dependen de ca
       locations: "Ver sedes",
       emergency: "Qué hacer en una urgencia",
       service: "Ver {service}",
-      human: "Hablar con una persona",
+      human: "Contactar a un asesor(a)",
       faq: "Ver preguntas frecuentes",
     },
     human: {
-      heading: "Hablar con una persona",
+      heading: "Contactar a un asesor(a)",
       text: "Escríbenos por WhatsApp o llámanos. Si prefieres, déjanos tu número y te contactamos en horario de atención.",
       name: "Tu nombre",
       phone: "Tu teléfono",

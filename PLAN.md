@@ -116,6 +116,9 @@ Marca las casillas al terminar cada tarea. Al cerrar una fase se hace un commit.
 
 ## Fase 9. Entrega (en pausa)
 > 2026-11-24 · El dueño decidió no publicar: Lumina Dental es un modelo de prueba para reutilizar en sitios de otros negocios.
+> 2026-11-24 · Publicada como **demostración** en https://lumina-dental-sooty.vercel.app (Vercel del dueño, DEMO_MODE=1: fuera de Google). Lighthouse móvil publicado: Inicio 89, Servicios 91, Reservar 100; accesibilidad y buenas prácticas 100.
+- [ ] Cambiar las claves que se vieron en capturas (secreta de Supabase y OpenRouter), volver a publicar y borrar las viejas
+- [ ] Opcional: en Supabase > Auth > URL Configuration, poner la dirección de la demo para los correos de contraseña
 - [ ] `DEPLOY.md` paso a paso
 - [ ] `ENTREGA.md`: qué se construyó y qué contenido es inventado
 - [ ] Resumen final · commit

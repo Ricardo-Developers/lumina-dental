@@ -196,7 +196,7 @@ export default async function ServicePage({ params }: PageProps<"/servicios/[slu
               {d.faqHeading}
             </h2>
             <div data-reveal className="lg:col-span-7">
-              <FaqList items={service.details.faqs} />
+              <FaqList items={service.details.faqs} group="servicio-faq" />
             </div>
           </div>
         </section>

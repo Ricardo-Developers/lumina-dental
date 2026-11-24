@@ -10,7 +10,7 @@ const answerClass = "max-w-[60ch] pr-16 pb-5 text-ink-soft";
  * Preguntas en acordeón nativo (<details>: abre y cierra sin JavaScript y con
  * teclado). El "+" gira a "×" al abrir. Se separan por espacio, sin líneas.
  *
- * Con `group`, solo una pregunta queda abierta a la vez y la lista reserva el
+ * Con `group` (Inicio, Preguntas frecuentes y el detalle de cada tratamiento), solo una pregunta queda abierta a la vez y la lista reserva el
  * alto de la respuesta más larga: abrir una pregunta no empuja lo que viene
  * debajo. La reserva es una copia invisible de la lista (preguntas + todas las
  * respuestas apiladas en una misma celda), así que se ajusta sola al ancho de

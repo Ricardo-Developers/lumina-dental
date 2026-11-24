@@ -72,7 +72,7 @@ export function FaqSearch({ faqs, labels }: { faqs: (FaqItem & { category: strin
       <p aria-live="polite" className="mt-8 text-small text-ink-soft">
         {results.length > 0 ? fill(labels.resultsCount, { n: results.length }) : fill(labels.noResults, { q: query.trim() })}
       </p>
-      <FaqList items={results} className="mt-2" />
+      <FaqList items={results} className="mt-2" group="preguntas-faq" />
     </div>
   );
 }

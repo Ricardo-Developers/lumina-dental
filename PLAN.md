@@ -88,12 +88,12 @@ Marca las casillas al terminar cada tarea. Al cerrar una fase se hace un commit.
 - [x] Gestión de cita: ver, cancelar y reprogramar con código + token (`/reservar/cita/CÓDIGO?t=…`)
 - [x] Reglas: aviso mínimo, anticipación máxima, límite por teléfono, ventana de cancelación, confirmación automática (en la base)
 - [x] Límite de intentos por IP · teclado y accesibilidad · commit
-- Pendiente para el panel (fase 6): enviar el enlace de la cita por correo/WhatsApp automático (hoy el paciente lo guarda desde la confirmación)
+- Enlace de la cita: el equipo puede generar uno nuevo y enviarlo por WhatsApp desde la ficha (sin servicios de pago). Envío automático por correo: pendiente de elegir un proveedor gratuito
 
 ## Fase 6. Panel administrativo
 - [x] Acceso con correo y contraseña, roles (dueño, administrador, recepción, dentista), sin registro público · recuperar contraseña por correo · límite de intentos
 - [x] Inicio: hoy, 7 días, cancelaciones, ocupación, gráficas, alertas, puesta en marcha
-- [ ] Citas: lista, calendario día/semana/mes, arrastrar para reprogramar, filtros, búsqueda, exportar, imprimir, cita manual, tiempo real
+- [x] Citas: lista, calendario día/semana/mes, arrastrar para reprogramar, filtros, búsqueda, exportar, imprimir, cita manual, tiempo real · ficha con estado, notas, enlace para el paciente por WhatsApp e historial
 - [ ] Pacientes, Dentistas, Servicios, Sedes (horarios, vacaciones, cierres, feriados)
 - [ ] Sitio web: datos generales, logo, colores con revisión de contraste, tipografías, secciones, FAQs, testimonios, blog, medios
 - [ ] Mensajes, Asistente IA, Configuración de reservas, Usuarios, Registro de actividad

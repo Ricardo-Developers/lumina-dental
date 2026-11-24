@@ -27,7 +27,7 @@ export default async function PanelHome() {
     { label: P.home.stats.today, value: String(d.todayCount) },
     { label: P.home.stats.week, value: String(d.weekCount) },
     { label: P.home.stats.cancelled, value: String(d.cancelledLastWeek) },
-    { label: P.home.stats.occupancy, value: d.occupancy === null ? "—" : `${d.occupancy} %`, hint: P.home.stats.occupancyHint },
+    { label: P.home.stats.occupancy, value: d.occupancy === null ? P.home.stats.noSchedule : `${d.occupancy} %`, hint: P.home.stats.occupancyHint },
   ];
 
   const alerts = [

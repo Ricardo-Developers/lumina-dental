@@ -8,7 +8,7 @@ export type NavGroup = { label?: string; items: NavItem[] };
  * Menú del panel según el rol. Solo incluye páginas que existen (READY):
  * así nunca hay un enlace que no lleva a ningún lado.
  */
-export const READY = new Set<string>(["/panel"]);
+export const READY = new Set<string>(["/panel", "/panel/citas", "/panel/citas/nueva"]);
 
 export function navFor(role: StaffRole): NavGroup[] {
   const groups: NavGroup[] = [

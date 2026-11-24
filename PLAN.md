@@ -114,7 +114,8 @@ Marca las casillas al terminar cada tarea. Al cerrar una fase se hace un commit.
 - [x] Revisión visual en teléfono, tablet y computadora · commit
 - [ ] Pendiente: con letra del teléfono al 150 % algunas filas (botones largos, tabla de precios, titular de la portada) siguen más anchas que la pantalla
 
-## Fase 9. Entrega
+## Fase 9. Entrega (en pausa)
+> 2026-11-24 · El dueño decidió no publicar: Lumina Dental es un modelo de prueba para reutilizar en sitios de otros negocios.
 - [ ] `DEPLOY.md` paso a paso
 - [ ] `ENTREGA.md`: qué se construyó y qué contenido es inventado
 - [ ] Resumen final · commit

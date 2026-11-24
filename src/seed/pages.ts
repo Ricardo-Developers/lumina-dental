@@ -41,13 +41,17 @@ export const seedHome: HomeContent = {
     image: { src: "/media/stock/operatory-teal-cabinets.webp", alt: "Consultorio dental con pantalla de radiografías" },
   },
   services: {
-    heading: "Lo que hacemos, explicado sin rodeos",
-    text: "Doce tratamientos, cada uno con su duración y su precio orientativo. Si no sabes cuál necesitas, empieza por una evaluación: sales con un plan por escrito.",
-    tableLabel: "Tratamientos",
+    heading: "Lo que hacemos, de la limpieza al implante",
+    text: "Doce tratamientos con su duración y su precio de referencia. Elige el tuyo y reserva en línea.",
     linkLabel: "Ver todos los servicios",
     durationUnit: "min",
-    fromLabel: "desde",
-    image: { src: "/media/site/patient-checkup-blue-gloves.webp", alt: "Revisión dental con guantes azules" },
+    hoursUnit: "h",
+    fromLabel: "Desde",
+    featured: [
+      { slug: "limpieza-profunda", variant: "tint" },
+      { slug: "odontopediatria", variant: "photo", image: { src: "/media/site/kid-thumbs-up.webp", alt: "Niño sonriendo con el pulgar arriba en el consultorio" } },
+      { slug: "implantes", variant: "wide", image: { src: "/media/stock/implant-anatomy-model.webp", alt: "Maqueta de un implante dental junto a dientes naturales" } },
+    ],
   },
   technology: {
     heading: "Ves lo mismo que tu dentista",

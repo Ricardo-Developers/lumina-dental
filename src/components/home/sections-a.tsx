@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MediaImage } from "@/components/site/media-image";
 import type { HomeContent, ServiceCategory, ServiceSummary, SiteSettings } from "@/lib/content/types";
-import { formatPrice } from "@/lib/content/format";
+import { formatDuration, formatPrice } from "@/lib/content/format";
 
 /**
  * Declaración: la hoja que sube sobre la portada. Frase grande en serifa,
@@ -55,83 +55,137 @@ export function IntroSection({ content }: { content: HomeContent["intro"] }) {
   );
 }
 
+/** Duración y precio "desde" de un servicio, con icono de reloj. */
+function ServiceMeta({ service, content, settings, light }: { service: ServiceSummary; content: HomeContent["services"]; settings: SiteSettings; light?: boolean }) {
+  return (
+    <p className={`flex flex-wrap items-center gap-x-4 gap-y-1 text-small ${light ? "text-white/90" : "text-ink-soft"}`}>
+      <span className="inline-flex items-center gap-1.5">
+        <Clock aria-hidden className="size-4" />
+        {formatDuration(service.durationMinutes, content)}
+      </span>
+      {service.priceFrom !== null ? (
+        <span className={`font-medium ${light ? "text-white" : "text-ink"}`}>
+          {content.fromLabel} {formatPrice(service.priceFrom, settings)}
+        </span>
+      ) : null}
+    </p>
+  );
+}
+
 /**
- * Servicios: a la izquierda título, frase y foto, fijos mientras se recorre
- * la lista (sticky); a la derecha la lista completa agrupada por categoría,
- * con duración y precio "desde" en la misma línea.
+ * Servicios en mosaico (referencia del cliente): sobre un fondo de tono suave,
+ * tres tarjetas destacadas de estilos distintos (color, foto de fondo y ancha
+ * con foto y texto). Qué servicios y con qué estilo se elige en el panel.
  */
 export function ServicesSection({
   content,
-  categories,
   services,
   settings,
 }: {
   content: HomeContent["services"];
-  categories: ServiceCategory[];
+  categories?: ServiceCategory[];
   services: ServiceSummary[];
   settings: SiteSettings;
 }) {
-  const groups = categories
-    .map((c) => ({ ...c, items: services.filter((s) => s.categorySlug === c.slug) }))
-    .filter((g) => g.items.length > 0);
   const servicesHref = settings.nav.find((n) => n.menu === "services")?.href ?? "/servicios";
+  const featured = content.featured
+    .map((f) => ({ ...f, service: services.find((s) => s.slug === f.slug) }))
+    .filter((f): f is typeof f & { service: ServiceSummary } => Boolean(f.service));
+  const arrow = "grid size-10 shrink-0 place-items-center rounded-full transition-transform duration-(--dur-tap) group-hover:-translate-y-0.5 group-hover:translate-x-0.5";
 
   return (
-    <section aria-labelledby="inicio-servicios" className="page-gutter pb-(--section)">
+    <section aria-labelledby="inicio-servicios" className="page-gutter bg-paper-2 py-(--section)">
       <div className="page-container">
-        <h2 id="inicio-servicios" data-reveal className="max-w-[22ch] text-head leading-[1.05]">
-          {content.heading}
-        </h2>
-      </div>
-      <div className="page-container mt-10 grid gap-12 md:mt-14 md:grid-cols-12 md:gap-8">
-        <div className="md:col-span-5">
-          <div className="md:sticky md:top-[calc(var(--header-h)+2rem)]">
-            <p data-reveal className="max-w-[40ch]">{content.text}</p>
-            <Link
-              href={servicesHref}
-              className="mt-6 inline-flex min-h-11 items-center gap-2 font-medium underline-offset-4 hover:underline"
-            >
-              {content.linkLabel} <ArrowRight aria-hidden className="size-4" />
-            </Link>
-            <div data-reveal="image" className="photo-hover mt-8 hidden overflow-hidden md:block">
-              <MediaImage image={content.image} ratio="4/3" sizes="(min-width: 768px) 40vw, 0px" />
-            </div>
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+          <div>
+            <h2 id="inicio-servicios" data-reveal className="max-w-[20ch] text-head leading-[1.05]">
+              {content.heading}
+            </h2>
+            <p data-reveal className="mt-5 max-w-[52ch] text-ink-soft">
+              {content.text}
+            </p>
           </div>
+          <Link
+            href={servicesHref}
+            className="inline-flex min-h-11 items-center gap-2 font-medium text-brand underline decoration-1 underline-offset-[6px] hover:decoration-2"
+          >
+            {content.linkLabel} <ArrowUpRight aria-hidden className="size-4" />
+          </Link>
         </div>
 
-        <div className="md:col-span-7 lg:col-span-6 lg:col-start-7">
-          {groups.map((g, gi) => (
-            <div key={g.slug} data-reveal className={gi > 0 ? "mt-12" : ""}>
-              <h3 className="font-sans text-small font-medium tracking-normal text-ink-soft">{g.name}</h3>
-              <ul className="mt-2">
-                {g.items.map((s) => (
-                  <li key={s.slug}>
-                    <Link
-                      href={`/servicios/${s.slug}`}
-                      className="group -mx-3 flex items-baseline justify-between gap-6 rounded-md px-3 py-3.5 transition-colors duration-(--dur-tap) hover:bg-paper-2"
-                    >
-                      <span className="min-w-0">
-                        <span className="block text-[1.25rem] font-medium leading-snug group-hover:underline group-hover:underline-offset-4">
-                          {s.name}
-                        </span>
-                        <span className="mt-1 block text-small text-ink-soft">{s.summary}</span>
-                      </span>
-                      <span className="tabular shrink-0 text-right">
-                        {s.priceFrom !== null ? (
-                          <span className="block">
-                            {content.fromLabel} {formatPrice(s.priceFrom, settings)}
-                          </span>
-                        ) : null}
-                        <span className="block text-small text-ink-soft">
-                          {s.durationMinutes} {content.durationUnit}
-                        </span>
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        <div className="mt-12 grid gap-4 md:mt-16 md:grid-cols-12 md:gap-5">
+          {featured.map(({ service, variant, image }) => {
+            const href = `/servicios/${service.slug}`;
+
+            if (variant === "photo" && image) {
+              return (
+                <Link
+                  key={service.slug}
+                  href={href}
+                  data-reveal
+                  className="group photo-hover relative isolate flex min-h-[22rem] flex-col justify-end overflow-hidden rounded-[1.25rem] p-7 text-white md:col-span-7 md:min-h-[26rem] md:p-8"
+                >
+                  <MediaImage image={image} fill sizes="(min-width: 768px) 58vw, 100vw" className="-z-10" />
+                  <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-[rgb(8_18_13/0.78)] via-[rgb(8_18_13/0.35)] to-transparent" /* taste-skill-ignore: velo neutro bajo texto sobre foto */ />
+                  <span aria-hidden className={`${arrow} absolute top-6 right-6 bg-white/20 text-white`}>
+                    <ArrowUpRight className="size-4" />
+                  </span>
+                  <h3 className="text-[2rem] leading-tight text-white">{service.name}</h3>
+                  <p className="mt-2 max-w-[46ch] text-white/90">{service.summary}</p>
+                  <div className="mt-4">
+                    <ServiceMeta service={service} content={content} settings={settings} light />
+                  </div>
+                </Link>
+              );
+            }
+
+            if (variant === "wide" && image) {
+              return (
+                <Link
+                  key={service.slug}
+                  href={href}
+                  data-reveal
+                  className="group photo-hover grid overflow-hidden rounded-[1.25rem] bg-paper md:col-span-12 md:grid-cols-2"
+                >
+                  <div className="relative min-h-[16rem] overflow-hidden md:min-h-[20rem]">
+                    <MediaImage image={image} fill sizes="(min-width: 768px) 50vw, 100vw" />
+                  </div>
+                  <div className="relative flex flex-col p-7 md:p-10">
+                    <span aria-hidden className={`${arrow} absolute top-6 right-6 bg-paper-2 text-brand md:top-8 md:right-8`}>
+                      <ArrowUpRight className="size-4" />
+                    </span>
+                    <h3 className="pr-14 text-[2rem] leading-tight">{service.name}</h3>
+                    <p className="mt-3 max-w-[46ch] text-ink-soft">{service.summary}</p>
+                    <div className="mt-5">
+                      <ServiceMeta service={service} content={content} settings={settings} />
+                    </div>
+                  </div>
+                </Link>
+              );
+            }
+
+            return (
+              <Link
+                key={service.slug}
+                href={href}
+                data-reveal
+                className="group flex min-h-[22rem] flex-col justify-between rounded-[1.25rem] bg-paper-3 p-7 transition-colors duration-(--dur-in) hover:bg-[color-mix(in_oklab,var(--paper-3),var(--brand)_8%)] md:col-span-5 md:min-h-[26rem] md:p-8"
+              >
+                <div className="flex items-start justify-between gap-6">
+                  <h3 className="text-[clamp(2rem,1.4rem+1.6vw,2.75rem)] leading-[1.08]">{service.name}</h3>
+                  <span aria-hidden className={`${arrow} -mt-1 text-brand`}>
+                    <ArrowUpRight className="size-5" />
+                  </span>
+                </div>
+                <div>
+                  <p className="max-w-[40ch] text-ink-soft">{service.summary}</p>
+                  <div className="mt-4">
+                    <ServiceMeta service={service} content={content} settings={settings} />
+                  </div>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

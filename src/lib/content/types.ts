@@ -179,7 +179,16 @@ export type HomeContent = {
     values: { title: string; text: string }[];
     image: ImageRef;
   };
-  services: { heading: string; text: string; tableLabel: string; linkLabel: string; durationUnit: string; fromLabel: string; image: ImageRef };
+  services: {
+    heading: string;
+    text: string;
+    linkLabel: string;
+    durationUnit: string;
+    hoursUnit: string;
+    fromLabel: string;
+    /** Servicios destacados en mosaico: "tint" (color), "photo" (foto de fondo), "wide" (foto + texto). */
+    featured: { slug: string; variant: "tint" | "photo" | "wide"; image?: ImageRef }[];
+  };
   technology: {
     heading: string;
     background: ImageRef;

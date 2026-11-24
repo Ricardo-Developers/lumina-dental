@@ -29,3 +29,11 @@ export function formatPrice(amount: number, settings: { locale: string; currency
     .format(amount)
     .replace(/[\u00a0\u202f]/g, " "); // espacios duros de Intl -> espacios normales
 }
+
+/** Duración legible: 45 → "45 min", 90 → "1 h 30 min", 60 → "1 h". */
+export function formatDuration(minutes: number, units: { hoursUnit: string; durationUnit: string }): string {
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  if (h === 0) return `${m} ${units.durationUnit}`;
+  return m === 0 ? `${h} ${units.hoursUnit}` : `${h} ${units.hoursUnit} ${m} ${units.durationUnit}`;
+}

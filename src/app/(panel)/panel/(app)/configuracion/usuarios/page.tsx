@@ -7,6 +7,9 @@ import { createSessionClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: P.users.title };
 
+/** Datos privados y siempre frescos: la página espera sus datos (no se valida como instantánea). */
+export const instant = false;
+
 export default async function UsersPage() {
   const staff = await requireStaff();
   if (!CAN.manageUsers(staff.role)) return <p>{P.common.forbidden}</p>;

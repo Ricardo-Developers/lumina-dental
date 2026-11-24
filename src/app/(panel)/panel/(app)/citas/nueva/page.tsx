@@ -13,6 +13,9 @@ import { toLocal } from "@/lib/time/opening";
 
 export const metadata: Metadata = { title: P.appts.form.title };
 
+/** Datos privados y siempre frescos: la página espera sus datos (no se valida como instantánea). */
+export const instant = false;
+
 export default async function NewAppointmentPage() {
   const staff = await requireStaff();
   if (!CAN.manageAppointments(staff.role)) return <p>{P.common.forbidden}</p>;

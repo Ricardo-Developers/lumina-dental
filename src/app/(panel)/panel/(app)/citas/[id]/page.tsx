@@ -15,6 +15,9 @@ import { toLocal } from "@/lib/time/opening";
 
 export const metadata: Metadata = { title: P.appts.title };
 
+/** Datos privados y siempre frescos: la página espera sus datos (no se valida como instantánea). */
+export const instant = false;
+
 /** Ficha de una cita. */
 export default async function AppointmentDetailPage({ params }: PageProps<"/panel/citas/[id]">) {
   const staff = await requireStaff();

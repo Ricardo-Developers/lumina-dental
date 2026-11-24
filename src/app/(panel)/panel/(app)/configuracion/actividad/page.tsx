@@ -10,6 +10,9 @@ export const metadata: Metadata = { title: P.activity.title };
 
 const PAGE = 50;
 
+/** Datos privados y siempre frescos: la página espera sus datos (no se valida como instantánea). */
+export const instant = false;
+
 export default async function ActivityPage({ searchParams }: PageProps<"/panel/configuracion/actividad">) {
   const staff = await requireStaff();
   if (!CAN.viewActivity(staff.role)) return <p>{P.common.forbidden}</p>;

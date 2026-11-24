@@ -31,6 +31,9 @@ const prevMonth = (date: string) => {
   return m === 1 ? `${y - 1}-12-01` : `${y}-${String(m - 1).padStart(2, "0")}-01`;
 };
 
+/** Datos privados y siempre frescos: la página espera sus datos (no se valida como instantánea). */
+export const instant = false;
+
 /** Citas: lista, día (por especialista), semana y mes. Con filtros, búsqueda, exportar e imprimir. */
 export default async function AppointmentsPage({ searchParams }: PageProps<"/panel/citas">) {
   const staff = await requireStaff();

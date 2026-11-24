@@ -11,6 +11,9 @@ import { P } from "@/lib/panel/strings";
 
 export const metadata: Metadata = { title: P.nav.home };
 
+/** Datos privados y siempre frescos: la página espera sus datos (no se valida como instantánea). */
+export const instant = false;
+
 /** Inicio del panel: cifras de la semana, agenda de hoy, avisos y puesta en marcha. */
 export default async function PanelHome() {
   const staff = await requireStaff();

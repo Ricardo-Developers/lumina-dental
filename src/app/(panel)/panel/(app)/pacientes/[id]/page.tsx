@@ -12,6 +12,9 @@ import { createSessionClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: P.patients.title };
 
+/** Datos privados y siempre frescos: la página espera sus datos (no se valida como instantánea). */
+export const instant = false;
+
 export default async function PatientPage({ params }: PageProps<"/panel/pacientes/[id]">) {
   const staff = await requireStaff();
   if (!CAN.managePatients(staff.role)) return <p>{P.common.forbidden}</p>;

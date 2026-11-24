@@ -11,6 +11,9 @@ import { createSessionClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: P.patients.title };
 
+/** Datos privados y siempre frescos: la página espera sus datos (no se valida como instantánea). */
+export const instant = false;
+
 /** Pacientes: búsqueda por nombre o teléfono, con cantidad de citas y la última. */
 export default async function PatientsPage({ searchParams }: PageProps<"/panel/pacientes">) {
   const staff = await requireStaff();

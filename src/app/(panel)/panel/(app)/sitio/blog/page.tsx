@@ -13,6 +13,9 @@ export const metadata: Metadata = { title: P.content.posts.title };
 /** Publicado con fecha futura = programado (el panel siempre se arma al momento). */
 const isFuture = (iso: string) => new Date(iso).getTime() > Date.now();
 
+/** Datos privados y siempre frescos: la página espera sus datos (no se valida como instantánea). */
+export const instant = false;
+
 export default async function BlogAdmin() {
   const staff = await requireStaff();
   if (!CAN.manageSite(staff.role)) return <p>{P.common.forbidden}</p>;

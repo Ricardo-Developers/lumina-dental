@@ -11,6 +11,9 @@ export const metadata: Metadata = { title: P.messages.title };
 
 type Status = "new" | "read" | "archived";
 
+/** Datos privados y siempre frescos: la página espera sus datos (no se valida como instantánea). */
+export const instant = false;
+
 /** Bandeja de mensajes del formulario de contacto. */
 export default async function MessagesPage({ searchParams }: PageProps<"/panel/mensajes">) {
   const staff = await requireStaff();

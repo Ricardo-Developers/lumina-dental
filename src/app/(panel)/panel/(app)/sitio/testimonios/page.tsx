@@ -7,6 +7,9 @@ import { createSessionClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: P.content.testimonials.title };
 
+/** Datos privados y siempre frescos: la página espera sus datos (no se valida como instantánea). */
+export const instant = false;
+
 export default async function TestimonialsAdmin() {
   const staff = await requireStaff();
   if (!CAN.manageSite(staff.role)) return <p>{P.common.forbidden}</p>;

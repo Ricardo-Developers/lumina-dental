@@ -13,6 +13,9 @@ import { toLocal } from "@/lib/time/opening";
 
 export const metadata: Metadata = { title: P.content.posts.title };
 
+/** Datos privados y siempre frescos: la página espera sus datos (no se valida como instantánea). */
+export const instant = false;
+
 export default async function PostEdit({ params }: PageProps<"/panel/sitio/blog/[id]">) {
   const staff = await requireStaff();
   if (!CAN.manageSite(staff.role)) return <p>{P.common.forbidden}</p>;

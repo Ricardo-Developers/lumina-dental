@@ -179,7 +179,7 @@ export function FaqSection({ content, faqs }: { content: HomeContent["faq"]; faq
           </Link>
         </div>
         <div data-reveal className="lg:col-span-6 lg:-mt-4">
-          <FaqList items={faqs.slice(0, content.limit)} />
+          <FaqList items={faqs.slice(0, content.limit)} group="inicio-faq" />
         </div>
       </div>
     </section>

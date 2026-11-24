@@ -67,7 +67,7 @@ Marca las casillas al terminar cada tarea. Al cerrar una fase se hace un commit.
   - [x] 4 Tu primera visita (pasos en acordeón y clip)
   - [x] 5 Testimonios en carrusel y formas de pago
   - [x] 6 Preguntas frecuentes, sedes, cierre y tarjeta de ayuda en el menú de servicios
-- Para ENTREGA: año de fundación (2014), testimonios, convenios, teléfonos, direcciones, precios y la foto asignada a cada sede son de ejemplo
+- Para ENTREGA: año de fundación (2014), testimonios, convenios, teléfonos, direcciones, precios y la foto asignada a cada sede son de ejemplo; también los 3 artículos del blog, el detalle de los 12 tratamientos, la historia de Nosotros y los textos legales (revisar con abogado)
 - Pendiente: que el cliente ejecute /review-animations (solo puede iniciarlo el usuario)
 - [x] Prueba intermitente de reservas simultáneas: era un bloqueo mutuo real en la base; corregido con la migración 0006
 

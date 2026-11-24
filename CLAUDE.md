@@ -52,6 +52,7 @@ El avance está en `PLAN.md`, las decisiones en `DECISIONES.md` y el diseño en 
 - `supabase/` migraciones y `setup.sql` · `scripts/` utilidades · `tests/` pruebas
 - `assets-source/` materiales originales del cliente. **No va al repositorio.** Los optimizados van a `public/`.
 - Páginas interiores: textos en `pages` (tipos en `src/lib/content/page-types.ts`, semilla en `src/seed/site-pages.ts`), lectura con `getSitePage(clave)` en `src/lib/content/pages.ts`. Piezas comunes en `src/components/page/` (cabecera, ruta, texto Markdown, preguntas, persona, JSON-LD).
+- Reservas: asistente en `src/components/booking/`, acciones en `src/app/(reserva)/reservar/actions.ts` y `cita/actions.ts`, catálogo en `src/lib/booking/catalog.ts`, horas libres con `getAvailability` (`next-slot.ts`). Pruebas a mano con teléfonos `+51 900 000 101…104` (`npm test` los borra).
 - Metadatos: `pageMetadata` / `openGraphFor` en `src/lib/seo.ts` (cada página arma su tarjeta completa). Imagen al compartir: `src/app/og/route.tsx`.
 
 ## Reglas de oro

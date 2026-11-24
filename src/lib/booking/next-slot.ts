@@ -2,7 +2,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { addDays, toLocal } from "@/lib/time/opening";
-import { computeAvailability } from "./availability";
+import { computeAvailability, type DayAvailability } from "./availability";
 import { loadAvailabilityContext } from "./data";
 
 /** Etiqueta de caché de la disponibilidad: una reserva nueva la invalida. */
@@ -56,4 +56,30 @@ export async function getNextSlots(serviceSlug: string): Promise<NextSlot[]> {
   );
 
   return results.filter((r): r is NextSlot => r !== null).sort((a, b) => a.start.localeCompare(b.start));
+}
+
+export type PublicDay = { date: string; slots: { start: string; time: string }[] };
+
+/**
+ * Horas libres de un tratamiento en una sede, con un especialista o con
+ * cualquiera (null), entre dos fechas locales. Solo horas libres: nunca citas
+ * ni datos de pacientes. Caché de pocos segundos; una reserva la invalida.
+ */
+export async function getAvailability(
+  serviceSlug: string,
+  locationSlug: string,
+  dentistSlug: string | null,
+  from: string,
+  to: string,
+): Promise<PublicDay[] | null> {
+  "use cache";
+  cacheLife({ stale: 15, revalidate: 30, expire: 120 });
+  cacheTag(AVAILABILITY_TAG);
+  const db = createAdminClient();
+  const ctx = await loadAvailabilityContext(db, { serviceSlug, locationSlug, dentistSlug, from, to, now: new Date() });
+  if (!ctx) return null;
+  return computeAvailability(ctx.input).map((d: DayAvailability) => ({
+    date: d.date,
+    slots: d.slots.map((s) => ({ start: s.start, time: s.time })),
+  }));
 }

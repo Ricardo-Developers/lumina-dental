@@ -81,13 +81,14 @@ Marca las casillas al terminar cada tarea. Al cerrar una fase se hace un commit.
 - [x] Metadatos (canónica y tarjeta por página) y datos estructurados · commit
 
 ## Fase 5. Reservas
-- [ ] Asistente de 5 pasos pensado para teléfono
-- [ ] Endpoint de disponibilidad que solo devuelve franjas libres
-- [ ] Conflicto: aviso, recarga de franjas y conservar lo escrito
-- [ ] Confirmación con código, añadir al calendario, compartir por WhatsApp
-- [ ] Gestión de cita: ver, cancelar y reprogramar con código + token
-- [ ] Reglas: aviso mínimo, anticipación máxima, límite por teléfono, ventana de cancelación, confirmación automática
-- [ ] Límite de intentos por IP · teclado y accesibilidad · commit
+- [x] Asistente de 5 pasos pensado para teléfono (`/reservar`, plantilla propia sin menú ni pie)
+- [x] Disponibilidad por acción del servidor: solo horas libres, caché de segundos, invalidada al reservar
+- [x] Conflicto: aviso, recarga de franjas y conservar lo escrito (probado con dos navegadores)
+- [x] Confirmación con código, añadir al calendario (Google y .ics), compartir por WhatsApp
+- [x] Gestión de cita: ver, cancelar y reprogramar con código + token (`/reservar/cita/CÓDIGO?t=…`)
+- [x] Reglas: aviso mínimo, anticipación máxima, límite por teléfono, ventana de cancelación, confirmación automática (en la base)
+- [x] Límite de intentos por IP · teclado y accesibilidad · commit
+- Pendiente para el panel (fase 6): enviar el enlace de la cita por correo/WhatsApp automático (hoy el paciente lo guarda desde la confirmación)
 
 ## Fase 6. Panel administrativo
 - [ ] Acceso con correo y contraseña, roles (dueño, administrador, recepción, dentista), sin registro público

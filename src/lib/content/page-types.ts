@@ -139,6 +139,95 @@ export type SitePages = {
       };
     };
   };
+  reservar: {
+    seo: Seo;
+    title: string;
+    lead: string;
+    stepLabel: string;
+    steps: { service: string; location: string; dentist: string; time: string; details: string };
+    stepHeadings: { service: string; location: string; dentist: string; time: string; details: string };
+    back: string;
+    next: string;
+    change: string;
+    anyDentist: { title: string; text: string };
+    noDentists: string;
+    summary: { heading: string; empty: string; service: string; location: string; dentist: string; time: string; duration: string; price: string };
+    calendar: {
+      morning: string;
+      afternoon: string;
+      evening: string;
+      loading: string;
+      empty: string;
+      noSlotsDay: string;
+      moreDays: string;
+      slotsCount: string;
+      error: string;
+      retry: string;
+      selectedTime: string;
+    };
+    form: {
+      name: string;
+      phone: string;
+      phoneHint: string;
+      email: string;
+      emailHint: string;
+      notes: string;
+      notesHint: string;
+      optional: string;
+      consent: string;
+      consentLink: string;
+      submit: string;
+      submitting: string;
+      errors: { name: string; phone: string; email: string; consent: string };
+    };
+    errors: Record<
+      | "slot_unavailable"
+      | "too_soon"
+      | "too_far"
+      | "too_many_for_phone"
+      | "service_unavailable"
+      | "dentist_unavailable"
+      | "location_unavailable"
+      | "invalid_patient"
+      | "rate"
+      | "generic",
+      string
+    >;
+    help: { heading: string; text: string };
+  };
+  cita: {
+    seo: Seo;
+    bookedTitle: string;
+    bookedText: string;
+    title: string;
+    codeLabel: string;
+    status: Record<"pending" | "confirmed" | "cancelled" | "completed" | "no_show", string>;
+    whenLabel: string;
+    serviceLabel: string;
+    dentistLabel: string;
+    locationLabel: string;
+    addToCalendar: string;
+    googleCalendar: string;
+    downloadIcs: string;
+    share: string;
+    shareText: string;
+    saveLink: string;
+    reschedule: string;
+    rescheduleHeading: string;
+    rescheduleConfirm: string;
+    rescheduled: string;
+    cancel: string;
+    cancelHeading: string;
+    cancelText: string;
+    cancelReason: string;
+    cancelConfirm: string;
+    cancelKeep: string;
+    cancelled: string;
+    tooLate: string;
+    notFound: { title: string; text: string };
+    calendarTitle: string;
+    calendarDescription: string;
+  };
   privacidad: LegalPage;
   terminos: LegalPage;
   avisoMedico: LegalPage;
@@ -159,6 +248,8 @@ export const PAGE_SLUGS: Record<keyof SitePages, string> = {
   preguntas: "preguntas-frecuentes",
   urgencias: "urgencias",
   contacto: "contacto",
+  reservar: "reservar",
+  cita: "cita",
   privacidad: "privacidad",
   terminos: "terminos",
   avisoMedico: "aviso-medico",

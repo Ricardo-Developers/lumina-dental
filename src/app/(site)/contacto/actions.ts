@@ -1,18 +1,10 @@
 "use server";
 
-import { createHash } from "node:crypto";
-import { headers } from "next/headers";
+import { hitRateLimit } from "@/lib/security/rate-limit";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { contactSchema, type ContactErrorCode, type ContactFields, type ContactState } from "@/lib/contact/schema";
 
 const FIELDS: ContactFields[] = ["name", "phone", "email", "subject", "message"];
-
-/** Dirección de la conexión, cifrada: sirve para el límite de envíos sin guardar la IP real. */
-async function clientKey(): Promise<string> {
-  const h = await headers();
-  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "desconocida";
-  return createHash("sha256").update(`lumina-contacto:${ip}`).digest("hex").slice(0, 32);
-}
 
 /** Guarda un mensaje del formulario de contacto (validado y con límite de envíos). */
 export async function sendContactMessage(_prev: ContactState, formData: FormData): Promise<ContactState> {
@@ -31,10 +23,11 @@ export async function sendContactMessage(_prev: ContactState, formData: FormData
     return { status: "error", fieldErrors, values: raw };
   }
 
+  const limit = await hitRateLimit("contact", 5, 600);
+  if (limit === "error") return { status: "error", fieldErrors: {}, formError: "generic", values: raw };
+  if (limit === "limited") return { status: "error", fieldErrors: {}, formError: "rate", values: raw };
+
   const db = createAdminClient();
-  const allowed = await db.rpc("hit_rate_limit", { p_key: `contact:${await clientKey()}`, p_limit: 5, p_window_seconds: 600 });
-  if (allowed.error) return { status: "error", fieldErrors: {}, formError: "generic", values: raw };
-  if (allowed.data === false) return { status: "error", fieldErrors: {}, formError: "rate", values: raw };
 
   const v = parsed.data;
   const { error } = await db.from("messages").insert({

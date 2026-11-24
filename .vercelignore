@@ -1,0 +1,16 @@
+# Lo que NUNCA se sube a Vercel (además de lo que Vercel ya ignora).
+# Claves: van en Vercel > Settings > Environment Variables, no en archivos.
+.env*
+!.env.example
+# Materiales originales del cliente (los optimizados ya están en public/)
+assets-source/
+# Se generan en Vercel o son solo de esta computadora
+node_modules/
+.next/
+.vercel/
+.taste-skill/
+.claude/
+coverage/
+public/media/cases/
+*.tsbuildinfo
+.DS_Store

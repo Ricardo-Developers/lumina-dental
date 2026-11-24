@@ -4,6 +4,14 @@
  */
 
 /** URL pública del sitio, sin barra final (NEXT_PUBLIC_SITE_URL en producción). */
+/**
+ * Modo demostración (DEMO_MODE=1 en el hosting): el sitio se puede visitar, pero los buscadores
+ * no lo indexan. Sirve para mostrar un modelo (como Lumina) sin que aparezca en Google.
+ */
+export function isDemo(): boolean {
+  return process.env.DEMO_MODE === "1";
+}
+
 export function siteUrl(): string {
   return (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3700").replace(/\/$/, "");
 }

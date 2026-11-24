@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { fontVariables } from "@/config/fonts";
 import { themeStyle } from "@/lib/content/theme";
 import { getSiteShell } from "@/lib/content/site";
-import { siteUrl } from "@/lib/seo";
+import { isDemo, siteUrl } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { settings } = await getSiteShell();
@@ -19,6 +19,8 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: { type: "website", siteName: settings.name, locale: settings.locale.replace("-", "_"), title, description: settings.description, images: [image] },
     twitter: { card: "summary_large_image", title, description: settings.description, images: [image.url] },
     formatDetection: { telephone: false },
+    // Demostración: visible por enlace, pero fuera de Google
+    ...(isDemo() ? { robots: { index: false, follow: false } } : {}),
   };
 }
 

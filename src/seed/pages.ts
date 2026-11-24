@@ -64,24 +64,19 @@ export const seedHome: HomeContent = {
       actionLabel: "Reservar evaluación",
     },
   },
-  team: {
-    heading: "Quién te atiende",
-    lead: "Tres especialistas que comparten historias clínicas y se consultan entre sí. Si tu caso necesita a otro de ellos, lo sabrás en la primera cita, no en la quinta.",
-    image: { src: "/media/site/team-treatment-wide.webp", alt: "Dos especialistas de Lumina Dental atendiendo a un paciente" },
-    video: {
-      mp4: "/media/motion/team-at-work.mp4",
-      webm: "/media/motion/team-at-work.webm",
-      poster: "/media/motion/team-at-work-poster.webp",
-      label: "Especialistas de Lumina Dental atendiendo a un paciente",
-    },
-    overlay: "Cada plan de tratamiento lo revisan al menos dos especialistas antes de dártelo.",
-    facts: [
-      { label: "Especialidades", value: "Ortodoncia, implantes, estética y niños" },
-      { label: "Idiomas", value: "Español e inglés" },
-      { label: "Sedes", value: "Miraflores y San Isidro" },
-      { label: "Horario", value: "Lunes a sábado" },
+  stats: {
+    foundedYear: 2014,
+    items: [
+      { kind: "years", unit: "años", label: "de experiencia clínica", text: "Desde que abrimos la primera consulta en Miraflores." },
+      { kind: "dentists", unit: "especialistas", label: "en un mismo equipo", text: "Cada caso se revisa entre colegas antes de proponerte un plan." },
+      { kind: "services", unit: "tratamientos", label: "con precio de referencia", text: "De la limpieza al implante, todos con duración y precio publicados." },
+      { kind: "locations", unit: "sedes", label: "en Lima", text: "Miraflores y San Isidro, de lunes a sábado." },
     ],
-    linkLabel: "Conocer al equipo",
+  },
+  team: {
+    heading: "Tres especialistas, un mismo criterio",
+    text: "Cada caso se conversa en equipo. Tú eliges con quién atenderte.",
+    linkLabel: "Conoce al equipo",
   },
   howItWorks: {
     heading: "Reservar toma tres minutos",

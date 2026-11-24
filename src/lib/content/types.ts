@@ -194,14 +194,14 @@ export type HomeContent = {
     background: ImageRef;
     card: { title: string; line: string; fact: string; image: ImageRef; actionLabel: string };
   };
+  /** Cifras: los años salen del año de fundación; el resto se cuenta desde la base. */
+  stats: {
+    foundedYear: number;
+    items: { kind: "years" | "dentists" | "services" | "locations"; unit: string; label: string; text: string }[];
+  };
   team: {
     heading: string;
-    lead: string;
-    image: ImageRef;
-    /** Clip en bucle (sin sonido) que reemplaza a la foto si existe. */
-    video?: { mp4: string; webm?: string; poster: string; label: string };
-    overlay: string;
-    facts: { label: string; value: string }[];
+    text: string;
     linkLabel: string;
   };
   howItWorks: { heading: string; steps: { runIn: string; text: string; image: ImageRef }[] };

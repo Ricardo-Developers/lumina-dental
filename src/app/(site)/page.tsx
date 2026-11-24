@@ -1,18 +1,20 @@
 import { HomeHero } from "@/components/home/home-hero";
-import { IntroSection, ServicesSection, TechnologySection } from "@/components/home/sections-a";
-import { HowItWorksSection, TeamSection, TestimonialSection } from "@/components/home/sections-b";
+import { IntroSection, ServicesSection } from "@/components/home/sections-a";
+import { HowItWorksSection, TestimonialSection } from "@/components/home/sections-b";
+import { StatsSection, TeamSection } from "@/components/home/sections-d";
 import { CtaSection, FaqSection, LocationsSection } from "@/components/home/sections-c";
 import { getDentistCards, getFaqs, getHomeContent, getTestimonials } from "@/lib/content/home";
-import { getSiteShell } from "@/lib/content/site";
+import { getCurrentYear, getSiteShell } from "@/lib/content/site";
 
 /** Inicio: cada sección con una composición distinta (ver DESIGN.md §1). */
 export default async function HomePage() {
-  const [shell, home, dentists, faqs, testimonials] = await Promise.all([
+  const [shell, home, dentists, faqs, testimonials, year] = await Promise.all([
     getSiteShell(),
     getHomeContent(),
     getDentistCards(),
     getFaqs(),
     getTestimonials(),
+    getCurrentYear(),
   ]);
   const { settings, categories, services, locations } = shell;
 
@@ -21,7 +23,11 @@ export default async function HomePage() {
       <HomeHero content={home.hero} settings={settings} />
       <IntroSection content={home.intro} />
       <ServicesSection content={home.services} categories={categories} services={services} settings={settings} />
-      <TechnologySection content={home.technology} serviceSlug={home.hero.nextSlotService} />
+      <StatsSection
+        content={home.stats}
+        year={year}
+        counts={{ dentists: dentists.length, services: services.length, locations: locations.length }}
+      />
       <TeamSection content={home.team} dentists={dentists} />
       <HowItWorksSection content={home.howItWorks} />
       <TestimonialSection content={home.testimonial} testimonials={testimonials} />

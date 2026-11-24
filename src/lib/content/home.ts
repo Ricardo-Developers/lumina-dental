@@ -10,6 +10,7 @@ export type DentistCard = {
   name: string;
   title: string;
   specialty: string;
+  bio: string;
   photoPath: string | null;
 };
 
@@ -55,11 +56,11 @@ export async function getDentistCards(): Promise<DentistCard[]> {
   cacheTag(SITE_TAG, "dentists");
   const { data, error } = await createPublicClient()
     .from("dentists")
-    .select("slug, name, title, specialty, photo_path")
+    .select("slug, name, title, specialty, bio, photo_path")
     .eq("active", true)
     .order("sort_order");
   if (error) fail("el equipo", error.message);
-  return data.map((d) => ({ slug: d.slug, name: d.name, title: d.title, specialty: d.specialty, photoPath: d.photo_path }));
+  return data.map((d) => ({ slug: d.slug, name: d.name, title: d.title, specialty: d.specialty, bio: d.bio, photoPath: d.photo_path }));
 }
 
 export async function getFaqs(): Promise<Faq[]> {

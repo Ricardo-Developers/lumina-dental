@@ -28,6 +28,11 @@
   --line: #7d8a81;           /* solo bordes de campos y tablas */
   --danger: #a3271b;
 
+  /* Tonos suaves para fondos de retratos y tarjetas (derivados de la marca) */
+  --tint-1: color-mix(in oklab, var(--brand) 12%, var(--paper));
+  --tint-2: color-mix(in oklab, var(--gold) 22%, var(--paper));
+  --tint-3: color-mix(in oklab, var(--brand) 6%, #dfe7ec);
+
   /* Velo para texto sobre fotos */
   --scrim: rgb(8 18 13 / 0.5);
   --chart-1: #133621;

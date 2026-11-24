@@ -8,7 +8,7 @@ export type NavGroup = { label?: string; items: NavItem[] };
  * Menú del panel según el rol. Solo incluye páginas que existen (READY):
  * así nunca hay un enlace que no lleva a ningún lado.
  */
-export const READY = new Set<string>(["/panel", "/panel/citas", "/panel/citas/nueva", "/panel/pacientes", "/panel/especialistas", "/panel/tratamientos", "/panel/sedes", "/panel/sitio/paginas", "/panel/sitio/general", "/panel/sitio/preguntas", "/panel/sitio/testimonios", "/panel/sitio/blog", "/panel/sitio/imagenes", "/panel/mensajes", "/panel/configuracion/reservas", "/panel/configuracion/usuarios", "/panel/configuracion/actividad"]);
+export const READY = new Set<string>(["/panel", "/panel/citas", "/panel/citas/nueva", "/panel/pacientes", "/panel/especialistas", "/panel/tratamientos", "/panel/sedes", "/panel/sitio/paginas", "/panel/sitio/general", "/panel/sitio/preguntas", "/panel/sitio/testimonios", "/panel/sitio/blog", "/panel/sitio/imagenes", "/panel/mensajes", "/panel/configuracion/reservas", "/panel/configuracion/asistente", "/panel/configuracion/usuarios", "/panel/configuracion/actividad"]);
 
 export function navFor(role: StaffRole): NavGroup[] {
   const groups: NavGroup[] = [
@@ -53,6 +53,7 @@ export function navFor(role: StaffRole): NavGroup[] {
             label: P.nav.settings,
             items: [
               { href: "/panel/configuracion/reservas", label: P.nav.booking, icon: "settings" },
+              { href: "/panel/configuracion/asistente", label: P.nav.assistant, icon: "assistant" },
               ...(CAN.manageUsers(role) ? [{ href: "/panel/configuracion/usuarios", label: P.nav.users, icon: "shield" }] : []),
               ...(CAN.viewActivity(role) ? [{ href: "/panel/configuracion/actividad", label: P.nav.activity, icon: "activity" }] : []),
             ],

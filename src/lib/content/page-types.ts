@@ -235,6 +235,68 @@ export type SitePages = {
     notFound: { title: string; text: string; homeLabel: string; servicesLabel: string };
     error: { title: string; text: string; retryLabel: string; homeLabel: string };
   };
+  asistente: {
+    /** Botón flotante y ventana del chat. */
+    launcher: { label: string; open: string; close: string };
+    title: string;
+    subtitle: string;
+    greeting: string;
+    /** Aviso fijo bajo el título: información general, no diagnósticos. */
+    disclaimer: string;
+    quickReplies: string[];
+    placeholder: string;
+    send: string;
+    typing: string;
+    /** Se anuncia a lectores de pantalla cuando llega una respuesta. */
+    newReply: string;
+    /** Ninguna IA respondió o está apagada: solo preguntas frecuentes. */
+    basicMode: string;
+    errors: { rate: string; generic: string; tooLong: string; offline: string };
+    retry: string;
+    /** Respuestas por reglas. Llaves entre {} se reemplazan con datos de la clínica. */
+    answers: {
+      greeting: string;
+      thanks: string;
+      hours: string;
+      hoursClosed: string;
+      locations: string;
+      priceFrom: string;
+      priceOnEvaluation: string;
+      priceAsk: string;
+      priceQuestion: string;
+      priceNote: string;
+      booking: string;
+      bookingService: string;
+      emergency: string;
+      emergencySevere: string;
+      contact: string;
+      payments: string;
+      medical: string;
+      outOfScope: string;
+      fallback: string;
+    };
+    /** Textos de los botones que acompañan las respuestas. */
+    actions: { book: string; prices: string; locations: string; emergency: string; service: string; human: string; faq: string };
+    human: {
+      heading: string;
+      text: string;
+      name: string;
+      phone: string;
+      message: string;
+      optional: string;
+      consent: string;
+      consentLink: string;
+      submit: string;
+      submitting: string;
+      success: string;
+      back: string;
+      /** Asunto del mensaje que llega al panel. */
+      subject: string;
+      /** Encabezado de la conversación copiada en el mensaje. */
+      transcript: string;
+      errors: { name: string; phone: string; consent: string; rate: string; generic: string };
+    };
+  };
 };
 
 /** Fila de la tabla pages que guarda cada clave. */
@@ -254,4 +316,5 @@ export const PAGE_SLUGS: Record<keyof SitePages, string> = {
   terminos: "terminos",
   avisoMedico: "aviso-medico",
   errores: "errores",
+  asistente: "asistente",
 };

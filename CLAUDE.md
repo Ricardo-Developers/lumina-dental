@@ -42,9 +42,9 @@ El avance está en `PLAN.md`, las decisiones en `DECISIONES.md` y el diseño en 
 | `npm run build:hero` | Prepara los fotogramas de la portada (desde `assets-source/video` con ffmpeg o desde `assets-source/hero-frames`) |
 | `npm run build:images` | Optimiza las fotos de `assets-source/` hacia `public/media/` |
 | `npm run build:favicon` | Regenera `src/app/favicon.ico` (16, 32 y 48 px) con el símbolo de la marca |
+| `npm run ai:models` | Actualiza la lista de modelos gratuitos de OpenRouter en `src/config/ai-models.ts` (no necesita clave) |
 | http://localhost:3700/sistema | Muestrario del sistema de diseño (solo en desarrollo) |
 
-(Se irán sumando: modelos de IA.)
 
 ## Carpetas
 - `src/fonts/` fuentes alojadas · `src/config/fonts.ts` familias disponibles
@@ -53,6 +53,7 @@ El avance está en `PLAN.md`, las decisiones en `DECISIONES.md` y el diseño en 
 - `assets-source/` materiales originales del cliente. **No va al repositorio.** Los optimizados van a `public/`.
 - Páginas interiores: textos en `pages` (tipos en `src/lib/content/page-types.ts`, semilla en `src/seed/site-pages.ts`), lectura con `getSitePage(clave)` en `src/lib/content/pages.ts`. Piezas comunes en `src/components/page/` (cabecera, ruta, texto Markdown, preguntas, persona, JSON-LD).
 - Reservas: asistente en `src/components/booking/`, acciones en `src/app/(reserva)/reservar/actions.ts` y `cita/actions.ts`, catálogo en `src/lib/booking/catalog.ts`, horas libres con `getAvailability` (`next-slot.ts`). Pruebas a mano con teléfonos `+51 900 000 101…104` (`npm test` los borra).
+- Asistente: lógica en `src/lib/assistant/` (reglas, revisión de la IA, conexión con OpenRouter, `respond`), ruta `src/app/api/chat/route.ts`, burbuja en `src/components/assistant/`, configuración en `assistant_settings` y textos en la página "asistente". Sin clave de OpenRouter responde solo con reglas.
 - Metadatos: `pageMetadata` / `openGraphFor` en `src/lib/seo.ts` (cada página arma su tarjeta completa). Imagen al compartir: `src/app/og/route.tsx`.
 
 ## Reglas de oro

@@ -100,11 +100,12 @@ Marca las casillas al terminar cada tarea. Al cerrar una fase se hace un commit.
 - [x] Modo claro y oscuro, usable en teléfono, tablet y computadora · commit
 
 ## Fase 7. Asistente de IA
-- [ ] Lista vigente de modelos gratis de OpenRouter en `src/config/ai-models.ts` + script para refrescarla
-- [ ] Respuestas por reglas primero; IA solo para preguntas abiertas; caché
-- [ ] Respaldo entre modelos y modo básico sin IA
-- [ ] Burbuja con streaming, botones rápidos y "Hablar con una persona"
-- [ ] Seguridad: no diagnostica, no receta, no inventa precios, resiste manipulación · commit
+- [x] Lista vigente de modelos gratis de OpenRouter en `src/config/ai-models.ts` + script para refrescarla (`npm run ai:models`)
+- [x] Respuestas por reglas primero; IA solo para preguntas abiertas; caché
+- [x] Respaldo entre modelos y modo básico sin IA · configuración en el panel (Configuración > Asistente) y textos editables (Páginas > Asistente del sitio)
+- [x] Burbuja con streaming, botones rápidos y "Hablar con una persona" (llega a Mensajes)
+- [x] Seguridad: no diagnostica, no receta, no inventa precios, resiste manipulación · commit
+- [ ] Probar la IA real cuando el dueño ponga la clave de OpenRouter en `.env.local`
 
 ## Fase 8. Pulido y calidad
 - [ ] impeccable critique/audit/polish · animate + review-animations · break-ui · mobile-native

@@ -24,3 +24,17 @@ export async function hitRateLimit(scope: string, limit: number, windowSeconds: 
   if (error) return "error";
   return data === false ? "limited" : "ok";
 }
+
+/**
+ * Límite compartido por todo el sitio (no por conexión), por ejemplo el tope
+ * diario de respuestas con IA. Mismo contador de la base que `hitRateLimit`.
+ */
+export async function hitSharedLimit(key: string, limit: number, windowSeconds: number): Promise<"ok" | "limited" | "error"> {
+  const { data, error } = await createAdminClient().rpc("hit_rate_limit", {
+    p_key: `shared:${key}`,
+    p_limit: limit,
+    p_window_seconds: windowSeconds,
+  });
+  if (error) return "error";
+  return data === false ? "limited" : "ok";
+}

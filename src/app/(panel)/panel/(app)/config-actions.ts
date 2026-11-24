@@ -2,10 +2,14 @@
 
 import { updateTag } from "next/cache";
 import { z } from "zod";
+import { AI_MODELS } from "@/config/ai-models";
+import { pingModel, type AiAttempt } from "@/lib/assistant/openrouter";
+import { ASSISTANT_TAG, hasAiKey } from "@/lib/assistant/settings";
 import { CAN, requireStaff } from "@/lib/auth/staff";
 import { AVAILABILITY_TAG } from "@/lib/booking/next-slot";
-import { SITE_TAG } from "@/lib/content/site";
+import { SITE_TAG, getSiteShell } from "@/lib/content/site";
 import { logActivity } from "@/lib/panel/activity";
+import { hitRateLimit } from "@/lib/security/rate-limit";
 import { siteUrl } from "@/lib/seo";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createSessionClient } from "@/lib/supabase/server";
@@ -56,6 +60,46 @@ export async function saveBookingSettings(input: z.input<typeof bookingSchema>):
   updateTag(SITE_TAG);
   updateTag(AVAILABILITY_TAG);
   return { ok: true };
+}
+
+/* ---------- Asistente ---------- */
+
+const assistantSchema = z.object({
+  enabled: z.boolean(),
+  aiEnabled: z.boolean(),
+  models: z
+    .array(z.string().max(120))
+    .max(8)
+    .refine((ids) => ids.every((id) => AI_MODELS.some((m) => m.id === id)) && new Set(ids).size === ids.length),
+  dailyAiLimit: z.number().int().min(0).max(5000),
+});
+
+export async function saveAssistantSettings(input: z.input<typeof assistantSchema>): Promise<Result> {
+  const staff = await requireStaff();
+  if (!CAN.manageClinic(staff.role)) return { ok: false, error: "forbidden" };
+  const v = assistantSchema.safeParse(input);
+  if (!v.success) return { ok: false, error: "invalid" };
+  const db = await createSessionClient();
+  const { error, count } = await db
+    .from("assistant_settings")
+    .update({ enabled: v.data.enabled, ai_enabled: v.data.aiEnabled, models: v.data.models, daily_ai_limit: v.data.dailyAiLimit }, { count: "exact" })
+    .eq("id", 1);
+  if (error || !count) return { ok: false, error: "forbidden" };
+  await logActivity(staff, "assistant.updated", "assistant_settings", "1", v.data);
+  updateTag(ASSISTANT_TAG);
+  return { ok: true };
+}
+
+/** Prueba cada modelo con una pregunta mínima (en paralelo) y dice cuáles responden. */
+export async function testAiModels(input: { models: string[] }): Promise<{ ok: true; results: AiAttempt[] } | { ok: false; error: string }> {
+  const staff = await requireStaff();
+  if (!CAN.manageClinic(staff.role)) return { ok: false, error: "forbidden" };
+  const v = assistantSchema.shape.models.safeParse(input.models);
+  if (!v.success) return { ok: false, error: "invalid" };
+  if (!hasAiKey()) return { ok: false, error: "noKey" };
+  if ((await hitRateLimit("assistant-test", 10, 600)) !== "ok") return { ok: false, error: "rate" };
+  const { settings } = await getSiteShell();
+  return { ok: true, results: await Promise.all(v.data.map((id) => pingModel(id, settings.name))) };
 }
 
 /* ---------- Usuarios (solo dueño) ---------- */

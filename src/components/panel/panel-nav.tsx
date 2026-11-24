@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import {
   Activity,
+  MessageCircleQuestion,
   CalendarDays,
   ExternalLink,
   FileText,
@@ -49,6 +50,7 @@ const ICONS = {
   settings: Settings,
   shield: Shield,
   activity: Activity,
+  assistant: MessageCircleQuestion,
 } as const;
 
 type Props = { groups: NavGroup[]; name: string; roleLabel: string; badges: { messages: number }; dark: boolean };

@@ -18,7 +18,7 @@ import { seedSitePages } from "@/seed/site-pages";
 export const metadata: Metadata = { title: P.site.pages.title };
 
 /** Dirección pública de cada página (las que no son una página, como "errores", no tienen). */
-const PUBLIC: Record<string, string | null> = { inicio: "/", reservar: "/reservar", cita: null, errores: null };
+const PUBLIC: Record<string, string | null> = { inicio: "/", reservar: "/reservar", cita: null, errores: null, asistente: "/" };
 
 /** Datos privados y siempre frescos: la página espera sus datos (no se valida como instantánea). */
 export const instant = false;

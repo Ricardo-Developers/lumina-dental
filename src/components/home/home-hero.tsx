@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import heroManifest from "@/config/hero-manifest.json";
 import { getNextSlots } from "@/lib/booking/next-slot";
 import type { HeroChapter, HomeContent, SiteSettings } from "@/lib/content/types";
+import { HeroPresence } from "./hero-presence";
 import { HeroSequence } from "./hero-sequence";
 import { NextSlotLine } from "./next-slot-line";
 
@@ -97,6 +98,7 @@ export function HomeHero({ content, settings }: { content: HomeContent["hero"]; 
   return (
     <>
       <section id="portada" data-hero aria-labelledby="portada-titulo" className="relative -mt-(--header-h) h-svh [overflow-anchor:none]">
+        <HeroPresence />
         <div data-hero-media className="sticky top-0 h-svh overflow-hidden bg-paper-2">
           {/* Primer fotograma: imagen prioritaria (LCP). Vertical en teléfono, horizontal en el resto. */}
           <picture>

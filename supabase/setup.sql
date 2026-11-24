@@ -1417,6 +1417,52 @@ drop policy if exists "admin borra imágenes" on storage.objects;
 create policy "admin borra imágenes" on storage.objects for delete to authenticated
   using (bucket_id = 'media' and (select private.has_role(array['owner', 'admin']::public.staff_role[])));
 
+-- >>> 0008_assistant.sql
+-- =============================================================================
+-- Lumina Dental · 0008 · Asistente del sitio
+-- Configuración técnica del asistente (encendido, uso de IA, orden de modelos
+-- gratuitos de OpenRouter y límite diario). Sus textos viven en `pages`
+-- (slug "asistente") y se editan con el editor de páginas.
+-- El visitante NO lee esta tabla: la consulta el servidor con su clave.
+-- =============================================================================
+
+create table public.assistant_settings (
+  id smallint primary key default 1 check (id = 1),
+  enabled boolean not null default true,          -- muestra la burbuja en el sitio
+  ai_enabled boolean not null default true,       -- usa IA para preguntas abiertas (si no: solo reglas)
+  models text[] not null default '{}',            -- orden de prueba; vacío = orden sugerido del código
+  daily_ai_limit int not null default 50 check (daily_ai_limit between 0 and 5000),
+  updated_at timestamptz not null default now()
+);
+
+insert into public.assistant_settings (id) values (1) on conflict (id) do nothing;
+
+create trigger touch before update on public.assistant_settings
+  for each row execute function public.touch_updated_at();
+
+alter table public.assistant_settings enable row level security;
+
+create policy "equipo lee asistente" on public.assistant_settings for select to authenticated
+  using ((select private.is_staff()));
+create policy "admin edita asistente" on public.assistant_settings for update to authenticated
+  using ((select private.has_role(array['owner', 'admin']::public.staff_role[])));
+
+-- Permisos explícitos (el proyecto no concede nada por defecto)
+revoke all on public.assistant_settings from anon;
+grant select, update on public.assistant_settings to authenticated;
+grant all on public.assistant_settings to service_role;
+
+-- >>> 0009_assistant_daily_limit.sql
+-- =============================================================================
+-- Lumina Dental · 0009 · Tope diario del asistente en 50 respuestas con IA
+-- Una cuenta gratuita de OpenRouter tiene un cupo diario pequeño para modelos
+-- gratis: el asistente pasa al modo básico antes de que OpenRouter rechace.
+-- (0008 ya nace con 50; esto corrige bases creadas con el valor anterior.)
+-- =============================================================================
+
+alter table public.assistant_settings alter column daily_ai_limit set default 50;
+update public.assistant_settings set daily_ai_limit = 50 where id = 1 and daily_ai_limit = 300;
+
 -- >>> seed.sql
 -- =============================================================================
 -- Lumina Dental · Datos iniciales de EJEMPLO (generado por scripts/build-db.ts)
@@ -1625,3 +1671,4 @@ insert into public.pages (slug, title, sections, seo) values ('privacidad', 'Pol
 insert into public.pages (slug, title, sections, seo) values ('terminos', 'Términos de uso', '{"seo":{"title":"Términos de uso","description":"Condiciones de uso del sitio web y de las reservas en línea de Lumina Dental."},"title":"Términos de uso","updated":"Actualizados el 24 de noviembre de 2026","body":"Al usar este sitio y reservar en línea aceptas estas condiciones.\n\n## Reservas\n\n- La reserva en línea separa un horario con el especialista elegido. Recibes un código y un enlace para verla, cambiarla o cancelarla.\n- Puedes cambiar o cancelar hasta 24 horas antes. Con menos anticipación, llámanos o escríbenos.\n- Si llegas más de 15 minutos tarde, intentaremos atenderte ese día o te ofreceremos otra hora.\n\n## Precios\n\nLos precios publicados son de referencia y parten de la forma más simple de cada tratamiento. El presupuesto definitivo se entrega por escrito después de la evaluación.\n\n## Contenido del sitio\n\nLos textos del sitio y del blog son informativos y no reemplazan una consulta profesional."}'::jsonb, '{"title":"Términos de uso","description":"Condiciones de uso del sitio web y de las reservas en línea de Lumina Dental."}'::jsonb) on conflict (slug) do nothing;
 insert into public.pages (slug, title, sections, seo) values ('aviso-medico', 'Aviso médico', '{"seo":{"title":"Aviso médico","description":"La información de este sitio es orientativa y no reemplaza la evaluación de un profesional de la salud."},"title":"Aviso médico","updated":"Actualizado el 24 de noviembre de 2026","body":"La información de este sitio, incluido el blog y el asistente, es orientativa. No es un diagnóstico ni reemplaza la evaluación de un odontólogo.\n\nCada tratamiento se indica después de examinarte. Los resultados dependen de cada persona y de seguir las indicaciones del especialista.\n\n**Si tienes hinchazón en la cara, fiebre o dificultad para tragar o respirar, acude de inmediato a una emergencia hospitalaria.**"}'::jsonb, '{"title":"Aviso médico","description":"La información de este sitio es orientativa y no reemplaza la evaluación de un profesional de la salud."}'::jsonb) on conflict (slug) do nothing;
 insert into public.pages (slug, title, sections, seo) values ('errores', 'errores', '{"notFound":{"title":"No encontramos esta página","text":"Puede que el enlace haya cambiado. Desde aquí puedes volver al inicio o ver los tratamientos.","homeLabel":"Volver al inicio","servicesLabel":"Ver tratamientos"},"error":{"title":"Algo no cargó bien","text":"Fue un problema de nuestra parte. Vuelve a intentarlo; si sigue pasando, llámanos o escríbenos por WhatsApp.","retryLabel":"Intentar de nuevo","homeLabel":"Volver al inicio"}}'::jsonb, '{}'::jsonb) on conflict (slug) do nothing;
+insert into public.pages (slug, title, sections, seo) values ('asistente', 'Asistente de Lumina', '{"launcher":{"label":"Pregúntanos","open":"Abrir el asistente","close":"Cerrar el asistente"},"title":"Asistente de Lumina","subtitle":"Horarios, sedes, precios y citas al instante","greeting":"¡Hola! Soy el asistente de Lumina Dental. Pregúntame por horarios, sedes, precios o cómo reservar.","disclaimer":"Doy información general, no diagnósticos. Si tienes dolor fuerte o una urgencia, llámanos.","quickReplies":["¿Cuál es el horario?","¿Dónde están?","¿Cuánto cuesta una limpieza?","Quiero reservar una cita","Tengo una urgencia"],"placeholder":"Escribe tu pregunta","send":"Enviar","typing":"Escribiendo","newReply":"Nueva respuesta del asistente","basicMode":"Por ahora respondo las preguntas más frecuentes. Para algo más específico, te pongo en contacto con el equipo.","errors":{"rate":"Recibimos muchas preguntas seguidas desde tu conexión. Espera unos minutos o escríbenos por WhatsApp.","generic":"No pude responder ahora. Vuelve a intentarlo o escríbenos por WhatsApp.","tooLong":"Tu mensaje es muy largo. Resúmelo en pocas líneas, por favor.","offline":"Parece que no hay conexión a internet. Revisa tu conexión y vuelve a intentarlo."},"retry":"Intentar de nuevo","answers":{"greeting":"¡Hola! Cuéntame qué necesitas: horarios, sedes, precios o reservar una cita.","thanks":"¡Con gusto! Si necesitas algo más, aquí estoy.","hours":"Estos son nuestros horarios:","hoursClosed":"Aviso: {location} estará cerrada {dates} ({reason}).","locations":"Te esperamos en {count} sedes:","priceFrom":"{service}: desde {price}","priceOnEvaluation":"{service}: se cotiza después de una evaluación","priceAsk":"¿De qué tratamiento quieres saber el precio? Estos son algunos:","priceQuestion":"¿Cuánto cuesta {service}?","priceNote":"Son precios de referencia. El monto final se confirma en tu evaluación, sin compromiso.","booking":"Puedes reservar en línea en menos de un minuto: eliges tratamiento, sede, especialista y hora.","bookingService":"Te llevo directo a reservar {service}. Solo falta elegir sede y hora.","emergency":"Si tienes dolor fuerte, un golpe o una pieza rota, llámanos o escríbenos ahora: guardamos espacios cada día para urgencias.","emergencySevere":"Por lo que describes, ve ahora a una emergencia hospitalaria o llama al 106 (SAMU). La hinchazón que cierra el ojo o baja al cuello, la dificultad para tragar o respirar y la fiebre alta necesitan atención médica inmediata.","contact":"Puedes llamarnos al {phone}, escribirnos por WhatsApp al {whatsapp} o enviarnos un correo a {email}.","payments":"Sobre pagos:","medical":"No puedo dar diagnósticos ni indicar medicamentos por chat: eso necesita que un especialista te examine. Si quieres, te ayudo a reservar una evaluación.","outOfScope":"Solo puedo ayudarte con temas de Lumina Dental: tratamientos, precios, horarios, sedes y citas.","fallback":"No tengo una respuesta segura para eso. Una persona del equipo puede ayudarte."},"actions":{"book":"Reservar cita","prices":"Ver precios","locations":"Ver sedes","emergency":"Qué hacer en una urgencia","service":"Ver {service}","human":"Hablar con una persona","faq":"Ver preguntas frecuentes"},"human":{"heading":"Hablar con una persona","text":"Escríbenos por WhatsApp o llámanos. Si prefieres, déjanos tu número y te contactamos en horario de atención.","name":"Tu nombre","phone":"Tu teléfono","message":"¿Sobre qué quieres hablar?","optional":"opcional","consent":"Acepto que Lumina Dental use estos datos para contactarme.","consentLink":"Política de privacidad","submit":"Pedir que me llamen","submitting":"Enviando","success":"Listo, {name}. Te llamaremos en horario de atención.","back":"Volver al chat","subject":"Pide una llamada desde el asistente","transcript":"Lo que preguntó en el asistente:","errors":{"name":"Escribe tu nombre.","phone":"Escribe un teléfono válido.","consent":"Necesitamos tu autorización para contactarte.","rate":"Ya recibimos varios pedidos desde tu conexión. Escríbenos por WhatsApp, por favor.","generic":"No se pudo enviar. Escríbenos por WhatsApp o llámanos."}}}'::jsonb, '{}'::jsonb) on conflict (slug) do nothing;

@@ -15,7 +15,8 @@
     "db:seed": "tsx scripts/seed-db.ts",
     "seed:admin": "tsx scripts/seed-admin.ts",
     "build:hero": "node scripts/build-hero-frames.mjs",
-    "build:favicon": "tsx scripts/build-favicon.tsx"
+    "build:favicon": "tsx scripts/build-favicon.tsx",
+    "ai:models": "tsx scripts/refresh-ai-models.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

@@ -69,7 +69,7 @@ Marca las casillas al terminar cada tarea. Al cerrar una fase se hace un commit.
   - [x] 6 Preguntas frecuentes, sedes, cierre y tarjeta de ayuda en el menú de servicios
 - Para ENTREGA: año de fundación (2014), testimonios, convenios, teléfonos, direcciones, precios y la foto asignada a cada sede son de ejemplo
 - Pendiente: que el cliente ejecute /review-animations (solo puede iniciarlo el usuario)
-- Vigilar: una prueba de base de datos falló una vez (sin reproducirse en 5 corridas; probable corte de red)
+- [x] Prueba intermitente de reservas simultáneas: era un bloqueo mutuo real en la base; corregido con la migración 0006
 
 ## Fase 4. Resto del sitio y SEO
 - [ ] Servicios y detalle · Equipo y detalle · Sedes y detalle con mapa sin clave
